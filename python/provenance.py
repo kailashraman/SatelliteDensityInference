@@ -341,6 +341,7 @@ CONVENTION_BEARING_SCRIPTS = frozenset({
     'python/compute_weights.py',
     'python/compute_quantiles.py',
     'python/vcirc_scatter_300pc.py',
+    'python/concat_vcirc_scatter_300pc.py',
 })
 
 
@@ -382,6 +383,7 @@ def assert_single_version(paths, expected=None):
     seen = {}
     aliased = {}
     conventions = {}
+    vpeak_units = {}
     missing = []
     unstamped = []
     for path, record in zip(paths, records):
@@ -411,6 +413,11 @@ def assert_single_version(paths, expected=None):
         if record.get('script') in CONVENTION_BEARING_SCRIPTS:
             conventions.setdefault(
                 record.get('mstar_evolution'), []).append(str(path))
+            # Unit of the velocity fed to the Fattahi+18 SHMR. Products from
+            # before the kpc/Gyr -> km/s fix carry no field; None is its own
+            # class, as for mstar_evolution above.
+            vpeak_units.setdefault(
+                record.get('shmr_vpeak_units'), []).append(str(path))
 
     if missing:
         raise FileNotFoundError(
@@ -451,6 +458,17 @@ def assert_single_version(paths, expected=None):
             'Products stamped None predate the per-halo tidal mapping and '
             'carry a constant +1.2 dex offset. Regenerate the whole tree for '
             'this version rather than mixing.')
+    if len(vpeak_units) > 1:
+        detail = '\n'.join(
+            f'  {units!r}: {len(files)} file(s), e.g. {files[0]}'
+            for units, files in sorted(
+                vpeak_units.items(), key=lambda kv: str(kv[0])))
+        raise ValueError(
+            'inputs mix pre- and post-Fattahi-unit-fix products '
+            f'(shmr_vpeak_units):\n{detail}\n'
+            'Products stamped None predate the kpc/Gyr -> km/s fix at '
+            'logMstar_Fattahi18 and carry ~2% shifted Fattahi+18 velocities. '
+            'Regenerate the whole tree for this version rather than mixing.')
     if expected is not None and seen:
         found = next(iter(seen))
         resolved = config.sim_version(expected)

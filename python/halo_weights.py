@@ -15,6 +15,10 @@ from astropy.coordinates import SkyCoord
 
 import os
 
+# SatGen catalog velocities (tpeak_v_max, v_max) are in kpc/Gyr; the SHMRs below that
+# take a velocity (logMstar_Fattahi18) expect km/s.
+KPC_PER_GYR_TO_KM_S = (1 * u.kpc / u.Gyr).to_value(u.km / u.s)
+
 # The per-version h5 path constants that used to live here are now
 # config.H5_REGISTRY, so the version->file mapping has one home and an unknown
 # version fails with a message naming the valid keys. These aliases remain so
@@ -563,6 +567,8 @@ def logMstar_Moster18(logMvir, z, return_params=False, low_scatter=False):
         return np.random.normal(mean, scatter)
 
 def logMstar_Fattahi18(Vmax, return_params=False, low_scatter=False):
+    # Vmax must be in km/s (eta = Vmax/50; scatter thresholds 57, 88.6 km/s).
+    # Catalog velocities are kpc/Gyr: multiply by KPC_PER_GYR_TO_KM_S first.
     eta = Vmax/50
     logM0, alpha, mu = np.log10(3)+8, 3.36, -2.4
     mean = alpha * np.log10(eta) - (eta**mu)/np.log(10) + logM0      # fattahi provide no scatter

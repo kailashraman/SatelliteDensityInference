@@ -11,6 +11,12 @@ that triggered them.
 Entries describe the class, not the instance. Do not put the triggering
 `file:line` in the "what to flag" body.
 
+High-stakes paths: `python/compute_weights.py`, `python/halo_weights.py`,
+`python/compute_quantiles.py`, `python/save_contours.py`, `python/Jdwarf.py`,
+`python/fermi_*.py`, `python/vcirc_scatter_300pc.py`, `python/provenance.py`
+(guards), and any `python/plot_*.py` or `python/make_tables.py` change that
+alters a plotted or tabulated number.
+
 ---
 
 ## Silent SatGen version mixing
@@ -1593,3 +1599,134 @@ test; physical constants hard-coded in the test instead of taken from the
 library the code uses; fixtures whose per-instance or per-snapshot values are
 identical; output fields asserted only by shape. Mutate the code to check a
 test can fail.
+
+## Simulation-unit array passed to a literature relation calibrated in physical units
+
+**Where:** places where a catalog or simulation quantity stored in code units
+(kpc/Gyr velocities, internal mass or length units, h-scaled quantities) is
+fed to a fitting formula taken from a paper (SHMRs, scaling relations,
+concentration–mass laws) whose pivots, thresholds and normalisations are in
+observer units (km/s, Msun, kpc without h).
+
+**What goes wrong:** nothing raises. Both sides are bare floats, and when the
+two units are numerically close (1 kpc/Gyr ≈ 0.978 km/s) the output stays
+plausible. The error behaves like a shifted pivot, so it is largest where the
+relation is steepest. For a dwarf-galaxy SHMR this is low V_max, where a 2%
+velocity slip moves the mean log M★ by about a dex. Sibling relations in the
+same block often take a different array (a mass already in the right units),
+so the correct-looking neighbours hide the one that takes the velocity. A unit fix applied in one downstream module (one that wraps
+values in astropy units) does not reach other modules that read the same
+catalog field raw.
+
+**What to flag:**
+- A raw catalog read (`h5[...][()]`) passed straight into a function whose
+  body contains literal pivot or threshold constants.
+- Any literature relation without a stated input unit in its docstring.
+- The same catalog field converted with units in one module and used bare in
+  another.
+- Mixed-source inputs: Symphony-style reductions already in km/s next to
+  SatGen catalogs in kpc/Gyr. A conversion applied at the wrong layer
+  double-converts one of them.
+
+Ask for a test that drives the caller with a known code-unit value, or that
+structurally requires the conversion at every call site. A test of the
+relation alone cannot catch this.
+
+## Source-scan regression test that checks a token's presence, not its dataflow position
+
+**Where:** AST or grep tests that pin a fix inside module-level scripts that
+cannot be imported cheaply (heavy imports, catalog reads at import time), so
+the test inspects the source instead of running it.
+
+**What goes wrong:** the test asserts only that some assignment or call
+containing the right name exists. It stays green when the fix sits after its
+consumer (no effect), in the wrong branch (double-applying to an input that
+was already converted), or on the wrong operand. The test was confirmed to fail
+on the pre-fix code, which only shows it detects the fix's absence, not its
+misplacement. Mutation testing shows it green on broken code.
+
+**What to flag:**
+- A source-scan test that doesn't anchor the fix to its enclosing
+  control-flow node (the specific `if` body or `else` branch).
+- A source-scan test that doesn't check the fix's position: below the last
+  producer of the value and above its first consumer.
+- A source-scan test that doesn't check the fixed operand by name.
+- Any such test submitted without a mutation run (fix moved after the
+  consumer, into the sibling branch, or onto another variable) showing that
+  it fails.
+
+Prefer factoring a small pure function out and testing it behaviourally
+when that is cheap.
+
+## Source-scan test that finds its targets by literal name
+
+**Where:** AST or grep regression tests that locate call sites or assignments
+by matching a function or variable identifier across a fixed file glob.
+
+**What goes wrong:** some call sites never match the scan:
+- an aliased import (`import f as g`, `from m import f as g`);
+- a rebinding (`h = m.f`) or a `getattr` lookup;
+- a file outside the glob (subdirectories, `scripts/`, notebooks).
+
+The test stays green on exactly the new caller it exists to guard. Checking
+that it fails on the pre-fix code cannot reveal this, because the pre-fix
+call sites used the literal name.
+
+**What to flag:**
+- Call discovery by name that doesn't resolve import aliases and
+  assignment rebindings.
+- A glob that is non-recursive or limited to one directory when callers can
+  live elsewhere.
+- No mutation run that adds an aliased or new-directory caller and shows the
+  test failing.
+
+## Allowlist-conformance test strengthened before the listed producers conform
+
+**Where:** tests asserting that every member of an allowlist (convention-bearing
+scripts, registered producers) writes some field, when a change adds a new
+required field and the work is split into several commits.
+
+**What goes wrong:** the test lands in an early commit, while one listed
+producer gains the field only in a later commit. The intermediate commit is
+red, which breaks bisect. Its guard can also fire on correct, freshly
+regenerated data, because a producer it trusts doesn't yet write the field.
+
+**What to flag:**
+- A planned split where a test asserts a property of a script whose change
+  sits in a different commit.
+- Any "commit N alone is consistent" claim that wasn't checked by running
+  the suite on that commit's tree (a worktree or stash), as opposed to the
+  final tree.
+
+## Test skip guard naming an incidental dependency instead of the import chain
+
+**Where:** tests that `importorskip` one or two packages and then import a
+heavy module whose transitive imports aren't covered by the skip.
+
+**What goes wrong:** in an environment that has the named package but lacks
+the transitive ones, the test errors at collection, or fails in its body,
+instead of skipping. The default no-data tier goes red, or the import error
+is mistaken for a regression.
+
+**What to flag:** `importorskip(X)` followed by `import M`, where M doesn't
+import X directly or imports more than X. Prefer `importorskip` on the module
+actually imported, or on the repo's established sentinel.
+
+## Single-field provenance gate on a multi-variant input tree
+
+**Where:** a consumer that reads stamped products (often from a sibling repo)
+from a directory chosen by a CLI path or a config default, and guards them by
+checking one convention field, such as a unit or an evolution flag.
+
+**What goes wrong:** the gate checks the convention but not the product's
+identity (version, producing script, source catalog). Any variant built on the
+same catalog passes, because the array shapes match. Its output is labelled as
+the default variant. Reweighting variants of the same catalog (LMC selections,
+scatter variants, alternative samples) are exactly this kind of
+identical-shape sibling.
+
+**What to flag:**
+- A guard that reads a provenance record and checks fewer identity fields
+  than the record carries, especially when the input directory is
+  user-supplied and sits beside variants of identical shape.
+- No test that feeds a sibling variant's record and expects a refusal.

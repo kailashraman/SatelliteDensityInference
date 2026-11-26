@@ -370,6 +370,29 @@ def test_convention_mixing_is_caught(tmp_path):
         provenance.assert_single_version(paths)
 
 
+def _write_units(tmp_path, name, units=...):
+    """A convention-bearing product, optionally stamping shmr_vpeak_units."""
+    extra = {} if units is ... else {'shmr_vpeak_units': units}
+    record = provenance.stamp('python/compute_weights.py', version='Diemer',
+                              argv=['0', 'Diemer'],
+                              mstar_evolution='per_halo_tidal', **extra)
+    return provenance.savez(tmp_path / name, record, x=np.arange(3))
+
+
+def test_vpeak_units_mixing_is_caught(tmp_path):
+    """Products from before and after the Fattahi kpc/Gyr -> km/s fix must not mix."""
+    paths = [_write_units(tmp_path, 'a.npz', 'km/s'),
+             _write_units(tmp_path, 'b.npz')]
+    with pytest.raises(ValueError, match='pre- and post-Fattahi-unit-fix'):
+        provenance.assert_single_version(paths)
+
+
+def test_uniform_vpeak_units_pass(tmp_path):
+    paths = [_write_units(tmp_path, 'a.npz', 'km/s'),
+             _write_units(tmp_path, 'b.npz', 'km/s')]
+    assert provenance.assert_single_version(paths) == 'Diemer'
+
+
 def test_absent_convention_is_not_agreement(tmp_path):
     """Two migrated products agree with each other, not with a regenerated one."""
     paths = [_write_conv(tmp_path, 'a.npz', 'Diemer',
@@ -409,6 +432,9 @@ def test_convention_bearing_scripts_actually_stamp():
         path = root / script
         if not path.exists():
             pytest.fail(f'{script} is allowlisted but does not exist')
+        assert 'shmr_vpeak_units=' in path.read_text(), (
+            f'{script} is in CONVENTION_BEARING_SCRIPTS but never passes '
+            'shmr_vpeak_units= to provenance.stamp.')
         assert 'mstar_evolution=' in path.read_text(), (
             f'{script} is in CONVENTION_BEARING_SCRIPTS but never passes '
             'mstar_evolution= to provenance.stamp, so its products stamp as '

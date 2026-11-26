@@ -3,7 +3,9 @@
 # Migrated from SatGen_Dwarf/python/compute_weights.py. Path/import/provenance
 # edits only -- the version-dispatch logic (mass_floor, lmc_selection,
 # sim_version, logMhalf_scatter, lmc_max_distance, use_kd, use_mcdaniel) and
-# the SHMR list/order are unchanged; they set every downstream number.
+# the SHMR list/order are unchanged; they set every downstream number. One
+# numerics fix: the Fattahi+18 SHMR input is now km/s (catalog kpc/Gyr x
+# KPC_PER_GYR_TO_KM_S), stamped shmr_vpeak_units='km/s'.
 #
 # The `os.environ["PATH"] += ...texlive...` line from the source is dropped:
 # this script never imports matplotlib or renders any text, so there is
@@ -146,7 +148,7 @@ if not version in ['Symphony', 'MWest']:
         Behroozi13 = weights.evolved_Mstar(logMstar_B13(logMpeak, z))
         Moster13 = weights.evolved_Mstar(logMstar_Moster13(logMpeak, z))
         RodriguezPuebla17 = weights.evolved_Mstar(logMstar_RP17(logMpeak, z))
-        Fattahi18 = weights.evolved_Mstar(logMstar_Fattahi18(vpeak))
+        Fattahi18 = weights.evolved_Mstar(logMstar_Fattahi18(vpeak * KPC_PER_GYR_TO_KM_S))
         Moster18 = weights.evolved_Mstar(logMstar_Moster18(logMpeak, z))
         Behroozi19 = weights.evolved_Mstar(logMstar_Behroozi19(logMpeak, z))
         Munshi21 = weights.evolved_Mstar(logMstar_Munshi21(logMpeak))
@@ -202,7 +204,8 @@ mstar_evolution = ('per_halo_tidal' if not version in ['Symphony', 'MWest']
 
 record = provenance.stamp('python/compute_weights.py', version=version, argv=sys.argv[1:],
                           inputs=provenance_inputs, dwarf=dwarf,
-                          mstar_evolution=mstar_evolution, **stochastic_kwargs)
+                          mstar_evolution=mstar_evolution,
+                          shmr_vpeak_units='km/s', **stochastic_kwargs)
 if version == 'mhalf_scatter':
     provenance.savez(save_dir + dwarf, record, mstar_weights=mstar_weights, joint_weights=joint_weights, mhalf_weights=mhalf_weights, mdyn_errani_weights=mdyn_errani_weights)
 elif version == 'Symphony' or version == 'MWest':

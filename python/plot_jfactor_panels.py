@@ -137,6 +137,8 @@ def load_galactocentric(version=VERSION):
         Jquantiles_list.append(quantiles_file['J_quantiles'])
         theta95quantiles_list.append(quantiles_file['theta95_quantiles'])
 
+    provenance.assert_single_version(files, expected=version)
+
     Jquantiles = np.array(Jquantiles_list)
     J_16, J_50, J_84 = Jquantiles[:, 0], Jquantiles[:, 1], Jquantiles[:, 2]
     J_pos_err = J_84 - J_50

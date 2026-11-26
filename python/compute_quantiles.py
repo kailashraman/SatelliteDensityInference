@@ -2,7 +2,10 @@
 #
 # Migrated from SatGen_Dwarf/python/compute_quantiles.py. Path edits (save_dir,
 # the J-factor path, weights_dir, mhalf_folder -> config.*) plus one
-# correctness fix:
+# correctness fix (below), and a unit fix: the SatGen vmax_quantiles are now
+# stored in km/s (catalog kpc/Gyr x KPC_PER_GYR_TO_KM_S; stamped vmax_units),
+# and the Fattahi+18 weights it reads were drawn with a km/s input (the
+# kpc/Gyr -> km/s fix in compute_weights.py):
 #
 # In the Symphony/MWest branch, upstream reads
 #     Mhalf = 10**(sats['logMhalf'][dwarf][()])
@@ -55,6 +58,7 @@ import pandas as pd
 
 # import stellar mass halo mass relations
 from halo_weights import *
+from halo_weights import KPC_PER_GYR_TO_KM_S
 import config
 import provenance
 
@@ -241,6 +245,10 @@ if not version in ['Symphony', 'MWest']:
     # physical concentration parameter
     cV = 2 * (vmax * u.kpc / u.Gyr / (rmax * u.kpc * (col_co.H0 * u.km / u.s / u.Mpc).to(1 / u.Gyr))) ** 2
 
+    # catalog v_max is kpc/Gyr; stored vmax_quantiles are km/s (as for Symphony/MWest).
+    # Must follow cV above, which takes kpc/Gyr.
+    vmax = vmax * KPC_PER_GYR_TO_KM_S
+
 ###-----------------------###
 
 def quantile(values, weights=None, quantiles=0.5):
@@ -323,11 +331,17 @@ if weights_source == 'published':
 else:
     mstar_evolution = provenance.read(
         weights_dir / (dwarf + '.npz')).get('mstar_evolution')
+# Likewise the unit of the velocity the weights fed to the Fattahi+18 SHMR;
+# None (absent) for weights that predate the kpc/Gyr -> km/s fix.
+shmr_vpeak_units = (provenance.read(weights_dir / (dwarf + '.npz')) or {}).get(
+    'shmr_vpeak_units')
 
 record = provenance.stamp('python/compute_quantiles.py', version=version, argv=sys.argv[1:],
                           inputs=provenance_inputs, dwarf=dwarf,
                           mstar_evolution=mstar_evolution,
                           weights_source=weights_source,
+                          shmr_vpeak_units=shmr_vpeak_units,
+                          vmax_units='km/s',
                           weights_dir=str(weights_dir))
 if has_J:
     provenance.savez(save_dir / dwarf, record, rho150_infall_quantiles=rho150_infall_quantiles, cV_infall_quantiles=cV_infall_quantiles, rho150_quantiles=rho150_quantiles, cV_quantiles=cV_quantiles, J_quantiles=J_quantiles, theta95_quantiles=theta95_quantiles, Mvir_quantiles=Mvir_quantiles, Mpeak_quantiles=Mpeak_quantiles, Mloss_quantiles=Mloss_quantiles, rmax_quantiles=rmax_quantiles, vmax_quantiles=vmax_quantiles, Mhalf_quantiles=Mhalf_quantiles, dispersion_quantiles=dispersion_quantiles)

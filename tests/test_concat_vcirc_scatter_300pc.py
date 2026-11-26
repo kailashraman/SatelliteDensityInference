@@ -68,6 +68,7 @@ def _row(base, shmr, dwarf_idx, dwarf_name, write_sidecar=True,
         record = provenance.stamp('python/vcirc_scatter_300pc.py', version=VERSION,
                                   dwarf=dwarf_name, shmr=shmr,
                                   mstar_evolution='per_halo_tidal',
+                                  shmr_vpeak_units='km/s',
                                   **stamp_kwargs)
         record.update(stamp_overrides)
         provenance.stamp_existing(row_path, record)
@@ -129,6 +130,8 @@ def test_happy_path_byte_exact_output_and_sidecar(tree):
     assert record is not None, 'no provenance sidecar written'
     assert record['n_rows'] == len(DWARF_NAMES)
     assert record['source_array_job_ids'] == ['12345']
+    assert record['shmr_vpeak_units'] == 'km/s'
+    assert record['mstar_evolution'] == 'per_halo_tidal'
     assert record['n_rows_missing_array_job_id'] == 0
     assert record['n_rows_null_array_job_id'] == 0
 
@@ -284,6 +287,17 @@ def test_refuses_sidecar_with_wrong_dwarf(tree):
 def test_refuses_sidecar_with_wrong_mstar_evolution(tree):
     _fill_shmr(tree, SHMR_A)
     _row(tree, SHMR_B, 0, DWARF_NAMES[0], mstar_evolution='legacy_constant_offset')
+    _fill_shmr(tree, SHMR_B, dwarf_names=DWARF_NAMES[1:], start=1)
+
+    with pytest.raises(SystemExit) as excinfo:
+        _run()
+    assert excinfo.value.code == 1
+    assert not _out_path(tree, SHMR_A).exists()
+
+
+def test_refuses_sidecar_without_shmr_vpeak_units(tree):
+    _fill_shmr(tree, SHMR_A)
+    _row(tree, SHMR_B, 0, DWARF_NAMES[0], shmr_vpeak_units=None)
     _fill_shmr(tree, SHMR_B, dwarf_names=DWARF_NAMES[1:], start=1)
 
     with pytest.raises(SystemExit) as excinfo:

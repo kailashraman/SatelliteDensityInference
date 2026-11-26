@@ -62,6 +62,24 @@ mstar_evolution   the infall -> z=0 stellar-mass convention evolved_Mstar used,
                   vanish the next time that quantiles product is itself
                   embedded as an input -- e.g. in a figure manifest -- because
                   that embedding strips quantiles' `inputs[]` wholesale.
+shmr_vpeak_units  the unit of the velocity fed to logMstar_Fattahi18, always
+                  'km/s' on a post-fix product (the SatGen catalog velocity
+                  is kpc/Gyr and is converted with KPC_PER_GYR_TO_KM_S).
+                  Written by compute_weights.py and vcirc_scatter_300pc.py.
+                  compute_quantiles.py inherits it from its weights record
+                  (a published-source run reads the migrated weights, which
+                  carry none, so it stamps None); concat_vcirc_scatter_300pc.py
+                  refuses rows without 'km/s' and so guarantees it on its
+                  aggregate (with `mstar_evolution` = 'per_halo_tidal').
+                  Absence means "predates the fix" and is its own class in
+                  `assert_single_version`, which raises if convention-bearing
+                  inputs mix values (None included), as for `mstar_evolution`.
+vmax_units        'km/s' -- the unit of the stored `vmax_quantiles`
+                  (compute_quantiles.py). Absent on products from before the
+                  fix, whose SatGen `vmax_quantiles` are raw kpc/Gyr.
+                  make_tables.py requires BOTH `vmax_units` and
+                  `shmr_vpeak_units` to be 'km/s' on its quantiles input and
+                  raises otherwise.
 weights_source    'seeded' | 'published' -- which conditioning weights fed the
                   product (`--weights-source`). 'published' is the unseeded
                   data/halo_weights_published/ draw behind the paper's SHMR

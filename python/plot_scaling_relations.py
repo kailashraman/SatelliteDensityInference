@@ -321,13 +321,16 @@ def _shmr_fattahi_kim(version, mass_floor):
     figure, which was made under the old constant +1.2 dex convention -- an
     order of magnitude larger. That is the measured cause of L_vs_Mpeak.pdf
     differing from published by 12.1% of pixels and L_vs_rho150.pdf by 6.8%.
+    NOTE: that attribution and those pixel numbers predate the Fattahi+18
+    kpc/Gyr -> km/s input fix, which also moves the F18 band; re-measure
+    them after regeneration.
     """
     logMpeak200 = np.log10(np.load(config.SATGEN_CATALOGS_DIR / f'{version}_Mvir200.npz')['Mvir200'])
     logrho150 = np.log10(np.load(config.SATGEN_CATALOGS_DIR / f'{version}_rho150.npz')['rho150'])
     with halo_weights.ResampleMstar(version=version, mass_floor=mass_floor) as weights:
         logMpeak = weights.logMpeak
         vpeak = weights.h5['tpeak_v_max'][()]
-        Fattahi18 = weights.evolved_Mstar(halo_weights.logMstar_Fattahi18(vpeak))
+        Fattahi18 = weights.evolved_Mstar(halo_weights.logMstar_Fattahi18(vpeak * halo_weights.KPC_PER_GYR_TO_KM_S))
         Kim24 = weights.evolved_Mstar(halo_weights.logMstar_Kim24(logMpeak200))
     return logMpeak, logrho150, Fattahi18, Kim24
 

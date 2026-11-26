@@ -223,6 +223,10 @@ for shmr in SHMR_NAMES:
         if record.get('mstar_evolution') != 'per_halo_tidal':
             refuse(f'{row}: mstar_evolution={record.get("mstar_evolution")!r}, '
                    "expected 'per_halo_tidal'; refusing to write")
+        if record.get('shmr_vpeak_units') != 'km/s':
+            refuse(f'{row}: shmr_vpeak_units={record.get("shmr_vpeak_units")!r}, '
+                   "expected 'km/s' (row predates the Fattahi unit fix); "
+                   'refusing to write')
         if record.get('satgen_version') != version:
             refuse(f'{row}: satgen_version={record.get("satgen_version")!r}, '
                    f'expected {version!r}; refusing to write')
@@ -312,7 +316,9 @@ try:
             version=version, argv=sys.argv[1:], inputs=row_files, shmr=shmr,
             n_rows=len(row_files), source_array_job_ids=sorted_job_ids,
             n_rows_missing_array_job_id=n_missing_field,
-            n_rows_null_array_job_id=n_explicit_null)
+            n_rows_null_array_job_id=n_explicit_null,
+            # guaranteed by the per-row refusals above
+            mstar_evolution='per_halo_tidal', shmr_vpeak_units='km/s')
 except BaseException:
     for tmp_path in created_tmp_paths:
         tmp_path.unlink(missing_ok=True)

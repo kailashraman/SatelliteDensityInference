@@ -5,7 +5,8 @@ Migrated from SatGen_Dwarf/python/vcirc_scatter_300pc.py. The three hardcoded
 absolute SatGen_Dwarf paths (BASE, MASSPROF, MVIR200) are replaced with
 config-derived paths (VCIRC_SCATTER_DIR/<version>,
 PAPER_MASSPROFILE_DIR/<version>/massProfile.npz,
-SATGEN_CATALOGS_DIR/<version>_Mvir200.npz). The numerics are otherwise unchanged:
+SATGEN_CATALOGS_DIR/<version>_Mvir200.npz). The numerics are otherwise unchanged apart from the Fattahi+18 SHMR input now
+being km/s (catalog kpc/Gyr x KPC_PER_GYR_TO_KM_S; stamped shmr_vpeak_units):
 N_MC, NARROW_SIGMA, R_TARGET_KPC, SEED, the SHMR_NAMES list and its order (the
 task decomposition below depends on that order), the SHMR dispatch chain, and
 the CSV field order/format specifiers are all as upstream. N_MC, NARROW_SIGMA,
@@ -169,7 +170,7 @@ elif shmr_name == 'Moster13':
 elif shmr_name == 'RodriguezPuebla17':
     logMstar_infall = halo_weights.logMstar_RP17(logMpeak, z_in)
 elif shmr_name == 'Fattahi18':
-    logMstar_infall = halo_weights.logMstar_Fattahi18(vpeak)
+    logMstar_infall = halo_weights.logMstar_Fattahi18(vpeak * halo_weights.KPC_PER_GYR_TO_KM_S)
 elif shmr_name == 'Moster18':
     logMstar_infall = halo_weights.logMstar_Moster18(logMpeak, z_in)
 elif shmr_name == 'Behroozi19':
@@ -251,6 +252,7 @@ record = provenance.stamp('python/vcirc_scatter_300pc.py', version=VERSION,
                           argv=sys.argv[1:], inputs=provenance_inputs,
                           dwarf=name, shmr=shmr_name,
                           mstar_evolution='per_halo_tidal',
+                          shmr_vpeak_units='km/s',
                           massprofile_coverage_verified=massprofile_coverage_verified,
                           # A run token, so a stale survivor of a future rerun
                           # is distinguishable from a fresh row: the other

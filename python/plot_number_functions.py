@@ -525,6 +525,8 @@ def build_inference_rho150():
             continue
         dwarfs_50.append(name)
 
+    provenance.assert_single_version(
+        [weights_path(version, name) for name in dwarfs_50], expected=version)
     weight_keys = [('mhalf_weights', None), ('mstar_weights', 3), ('mstar_weights', 9)]
     w_mhalf, w_f18, w_k24 = load_dwarf_weights(dwarfs_50, weight_keys)
 
@@ -611,6 +613,8 @@ def build_jfactors_all():
         log_obs_list.append(arr)
         sorted_idcs_list.append(np.argsort(arr))
 
+    provenance.assert_single_version(
+        [weights_path(version, name) for name in dwarfs_all], expected=version)
     weight_keys = [('mhalf_weights', None), ('mstar_weights', 3)]
     w_mhalf, w_f18 = load_dwarf_weights(dwarfs_all, weight_keys)
 

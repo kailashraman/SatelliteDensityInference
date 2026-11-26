@@ -46,9 +46,14 @@ both this repo and SatGen_Dwarf (confirmed by search). The only available
 ground truth is each cell's CACHED notebook output. Two distinct kinds of
 divergence from that cached output are expected, not both a bug:
   - mhalf-derived and observational columns (d, r_1/2, sigma_los, logL_V,
-    logM_1/2, and the M_1/2-weighted rmax/vmax/J) are deterministic given the
+    logM_1/2, and the M_1/2-weighted rmax/J) are deterministic given the
     pinned LVDB/KDSA snapshot and this repo's compute_quantiles.py output,
-    and should match the cached output to the last printed digit.
+    and should match the cached output to the last printed digit. The vmax
+    columns (both weightings) do NOT: the arXiv v1 table printed catalog
+    kpc/Gyr values under a km/s header, and they are now converted, so
+    they are 2.2% lower than the v1 table (the 2.2% applies to the
+    M_1/2-weighted vmax column; the F18-weighted r_max and v_max columns also
+    move because of the Fattahi kpc/Gyr -> km/s input fix).
   - SHMR/M_star-derived columns (rmax/vmax M_star-weighted, and the Fattahi
     Jeans-prior J) are expected to differ for two independent reasons: (1)
     mstar_weights is an unseeded draw (see docs/migration-notes.md), so this
@@ -97,6 +102,19 @@ def _quantiles_path(dwarf):
     return config.PAPER_QUANTILES_DIR / 'galactocentric' / VERSION / f'{dwarf}.npz'
 
 
+def _require_km_s(path):
+    """Raise unless the quantiles at `path` carry the vmax and Fattahi-velocity
+    unit fixes. Absence of either stamp counts as a failure."""
+    record = provenance.read(path) or {}
+    bad = {k: record.get(k) for k in ('vmax_units', 'shmr_vpeak_units')
+           if record.get(k) != 'km/s'}
+    if bad:
+        raise ValueError(
+            f'{path}: quantiles predate the unit fixes ({bad}, expected '
+            "'km/s' for both); rerun compute_quantiles (after "
+            'compute_weights) for this version')
+
+
 def build_dwarf_observables():
     """Row strings and the quantile npz files read, for dwarf-observables.tex."""
     index_list = _table_order()
@@ -124,6 +142,7 @@ def build_dwarf_observables():
 
         path = _quantiles_path(dwarf)
         files.append(path)
+        _require_km_s(path)
         quantiles_file = np.load(path)
         rmax_quantiles = quantiles_file['rmax_quantiles']
         vmax_quantiles = quantiles_file['vmax_quantiles']
