@@ -43,13 +43,11 @@ in the repository runs past a few unit tests without it. It has two tiers:
   and table reads. With it, each figure redraws in minutes, no cluster needed.
   `jeans_corner.pdf` cannot be redrawn from it (it is drawn by
   DwarfJeansAnalysis; see `zenodo/README_DATA.md` for redrawing it from that
-  repository's record). The supplementary rmax/vmax figures can be
-  redrawn only after recomputing from `inputs`; the supplementary
-  ρ₁₅₀–M_peak figures for all dwarfs except Draco, Hydrus I and Segue 1
-  cannot be reproduced from the record. Use the published PDFs in `plots/`.
-- **`inputs`** (about 22 GB download, 33 GB unpacked; `all` is about 40 GB
-  download): the SatGen halo catalogs, the frozen published
-  SHMR weight draw, the Fermi-LAT data and a DwarfJeansAnalysis results
+  repository's record). The supplementary rmax/vmax and ρ₁₅₀–M_peak figures
+  can be redrawn only after recomputing from `inputs` (the published PDFs
+  are in `plots/`).
+- **`inputs`** (about 12 GB download, 13 GB unpacked; `all` is about 30 GB
+  download): the SatGen halo catalogs, the Fermi-LAT data and a DwarfJeansAnalysis results
   snapshot, from which the pipeline recomputes the paper results on a
   cluster.
 
@@ -88,7 +86,7 @@ packing and upload tools; a user does not need them.
   elsewhere, and don't submit cluster jobs without the user's say-so. Run
   `python/<name>.py` directly with the arguments the launcher's last line
   passes, including the environment variables it reads (`VERSION`,
-  `WEIGHTS_SOURCE`, `VARIANTS`). For most array stages the task index is the dwarf index (0–42);
+  `VARIANTS`). For most array stages the task index is the dwarf index (0–42);
   `Jdwarf`, `Jhalopos`, `massProfile` and `vcirc_scatter_300pc` use other
   index spaces and argument orders, documented in each header. Leave the
   `--array` line of `vcirc_scatter_300pc.sh` unchanged: the Python reads it.
@@ -108,11 +106,9 @@ packing and upload tools; a user does not need them.
   as `lmc`). Mixing versions corrupts results silently.
 - **Dwarf names contain spaces** (`Ursa Major II`, `Segue 1`) and appear
   verbatim in filenames. Quote paths; don't sanitize names.
-- **Two SHMR weight realizations.** `data/halo_weights_published/` is an
-  unseeded draw that cannot be regenerated; the SHMR contours and Fermi
-  products use it (`--weights-source published`). The quantiles, tables and
-  most other figures use the seeded `data/halo_weights/`, which
-  `compute_weights.py` regenerates exactly.
+- **One SHMR weight realization.** Every stage reads the seeded
+  `data/halo_weights/`, which `compute_weights.py` regenerates exactly. The
+  contour and Fermi stages overwrite their products in place when rerun.
 - **Not everything reproduces bit for bit**: the Fermi Monte Carlo bands, the
   halo-position J-factors and the scatter in two scaling-relation figures are
   statistical. `zenodo/README_DATA.md` ("Reproducibility notes") lists what

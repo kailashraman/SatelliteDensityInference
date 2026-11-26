@@ -60,8 +60,7 @@ an unstamped file is rejected outright, so a tree copied in wholesale needs a
 stamp before that guard can be turned on for the scripts that read it.
 
 The `weights_gc` tree option handles config.WEIGHTS_DIR (data/halo_weights/)
-only; no tree option reaches data/halo_weights_published/ (pre-existing;
-documented here, not fixed).
+only.
 
 `paper_quantiles` covers `results/paper_quantiles/galactocentric/<version>/
 <dwarf>.npz` (compute_quantiles.py), copied in the same way.
@@ -226,7 +225,7 @@ MIGRATED_FROM_OVERRIDES = {
 
 GLOBAL_QUANTITIES = ('rho30', 'M30', 'rho150', 'Mvir200')
 
-# Upstream SatGen_Dwarf weights_gc/** (local data/halo_weights/, data/halo_weights_published/)
+# Upstream SatGen_Dwarf weights_gc/** (local data/halo_weights/)
 # and paper_quantiles/** hold mstar_weights/joint_weights (or,
 # for paper_quantiles, quantile columns built from them): draws through
 # halo_weights.py's unseeded global NumPy RNG (SHMR scatter), taken before
@@ -234,7 +233,7 @@ GLOBAL_QUANTITIES = ('rho30', 'M30', 'rho150', 'Mvir200')
 # stage treated as a deterministic function of its inputs". That fix makes
 # *future* runs of compute_weights.py reproducible; it cannot recover a draw
 # made before the seed existed, so these migrated bytes are the only route
-# back to the published realization. mhalf_weights (and the mhalf-only
+# back to the pre-seed realization. mhalf_weights (and the mhalf-only
 # quantile rows) are a pure function of the catalog and reproduce bit-exact.
 STOCHASTIC_ARRAYS = ('mstar_weights', 'joint_weights')
 STOCHASTIC_CAVEAT = (

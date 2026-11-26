@@ -284,6 +284,8 @@ diff cannot catch a defect shared by both sides.
 
 ### SHMR weights are one unseeded realization, not a function of the catalog
 
+> The `--weights-source` option and `galactocentric_published` were removed on 2026-11-26; the text below is the migration record.
+
 `halo_weights.py` applies each SHMR's intrinsic scatter through the global NumPy
 RNG with no seed in the module — nine live draw sites (`stats.norm.rvs` in
 `logMstar_Kim24`; `np.random.normal` in `logMstar_B13`, `_RP17`, `_Moster13`,
@@ -302,10 +304,10 @@ bytes.** Every sidecar under it records `migrated_from: null` and
 `mstar_evolution: per_halo_tidal`, so the tree is reproducible by rerunning
 `compute_weights.py` at the same (version, dwarf) — but it is *not* the
 realization behind the reference SHMR numbers. That realization survives only
-as the migrated copy in `data/halo_weights_published/`. Nothing regenerates the
+as the migrated copy in `data/halo_weights_published/`. Nothing regenerated the
 published draw, but four stages read it (`--weights-source published`). A value
-drawn from `mstar_weights` or `joint_weights` in `data/halo_weights/` is this
-repository's seeded realization; the published tree holds the reference one.
+drawn from `mstar_weights` or `joint_weights` in `data/halo_weights/` was this
+repository's seeded realization; the published tree held the reference one.
 
 The contour stage inherits
 the same split, measured on one task (`Segue 1`, `Diemer`, `z0`): `_unweighted`
@@ -313,13 +315,13 @@ and `_mhalf` exact on all eight arrays; `_F18`, `_K24`, `_joint_F18` exact in
 `X_hist`/`Y_hist`/`X_kde`/`Y_kde` while `hist_hist`/`hist_kde` differ 3–11% and
 contour levels 3e-3 to 1.2e-2.
 Running `save_contours.py ... --weights-source published` (which
-`scripts/save_contours.sh` passes) reads `data/halo_weights_published/` instead
-and reproduces the stored contours bit-exactly on all arrays of the products
+`scripts/save_contours.sh` passed) read `data/halo_weights_published/` instead
+and reproduced the stored contours bit-exactly on all arrays of the products
 verified: Segue 1, Diemer, z0 (8 products), plus the Draco mass_floor_7 weighted
-products. Other dwarfs/versions have not been checked. For this stage (and
-`fermi_reweighting`, `fermi_expected_limits`) `published` is the default, and
-`--weights-source seeded` raises unless `SDI_RESULTS_DIR` is redirected, because
-seeded and published runs write the same tree and `results/` holds the
+products. Other dwarfs/versions were not checked. For this stage (and
+`fermi_reweighting`, `fermi_expected_limits`) `published` was the default, and
+`--weights-source seeded` raised unless `SDI_RESULTS_DIR` was redirected, because
+seeded and published runs wrote the same tree and `results/` held the
 published-draw products.
 
 **Seeded from here on.** `compute_weights.py` seeds the global RNG once, after the
@@ -465,6 +467,8 @@ audit's currency before quoting anything from that chain.
 
 ### The stored fermi_reweighting tree is superseded, not a parity baseline
 
+> The `--weights-source` option and `galactocentric_published` were removed on 2026-11-26; the text below is the migration record.
+
 A single-task check (`Antlia II`, `--variants mhalf`) shows `TS_array` differing
 from the copied product by 1.7138e-04 relative, with `mass_vec`/`sigmav_vec`
 exact. The port itself is exact: the code this was ported from, run today against
@@ -492,17 +496,17 @@ byte-identical `galactocentric_published` tree gave the *identical* 1.7138e-04.
 
 `--weights-source published` (the default for the Fermi stages; passed by
 `scripts/fermi_reweighting_update.sh` and `scripts/fermi_expected_limits.sh`)
-reads the `galactocentric_published` quantiles tree. In the update tree
-(`results/fermi_reweighting_update`) the mhalf/F18/K24 products reproduce
+read the `galactocentric_published` quantiles tree. In the update tree
+(`results/fermi_reweighting_update`) the mhalf/F18/K24 products reproduced
 bit-exactly from `galactocentric_published/Diemer` (verified for Draco and
 Antlia II). The 1.7138e-4 TS delta above is for the legacy
 `results/fermi_reweighting` tree, which is superseded.
-`compute_quantiles.py --weights-source published` regenerates the quantiles from
+`compute_quantiles.py --weights-source published` regenerated the quantiles from
 `data/halo_weights_published/` bit-exactly for Diemer, Zhao and mass_floor_7
-(verified on Segue 1); the alias versions (mhalf_scatter, lmc, lvdb) differ by
+(verified on Segue 1); the alias versions (mhalf_scatter, lmc, lvdb) differed by
 up to ~1e-3 relative in `J_quantiles`, because the migrated references were
-built from an older `paper_Js`. It refuses to overwrite an output whose sidecar
-has `migrated_from` set; redirect `SDI_RESULTS_DIR` for such runs.
+built from an older `paper_Js`. It refused to overwrite an output whose sidecar
+had `migrated_from` set; `SDI_RESULTS_DIR` was redirected for such runs.
 
 Separately unresolved: `paper_quantiles/galactocentric` regenerated here differs
 from `galactocentric_published` by up to 4.5e-2 relative (`cV_quantiles` 4.5e-2,

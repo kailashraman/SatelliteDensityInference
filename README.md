@@ -41,10 +41,7 @@ from; the code here imports upstream SatGen from conda-forge.
 - **117 supplementary figures** under `plots/supplementary/` — the rmax/vmax
   and ρ₁₅₀–M_peak figures for all 39 dwarfs, not only the handful the papers
   show. Most of their inputs are not in the Zenodo record's `figures` tier.
-  The rmax/vmax set can be redrawn after recomputing from the `inputs` tier.
-  The ρ₁₅₀–M_peak figures for 36 of the 39 dwarfs read `mass_floor_7`
-  contours built from the published weight draw, whose `mass_floor_7` part is
-  deposited only for Draco, Hydrus I and Segue 1, so they cannot be redrawn from the record (see
+  Both sets can be redrawn after recomputing from the `inputs` tier (see
   `zenodo/README_DATA.md`).
 - **A provenance record beside the products.** Each figure, table and final
   intermediate carries a `.prov.json` sidecar naming the SatGen realization,
@@ -125,8 +122,7 @@ change every downstream number.
 Two upstream dependencies sit outside the chain: the SatGen trees
 (`TREES_DIR`) and the DwarfJeansAnalysis results (`DJA_RESULTS_DIR`), each a
 single constant in `python/config.py` overridable by environment variable.
-Two deposited inputs also cannot be rebuilt here: the `mass_floor_7` catalog
-and the published SHMR weight draw.
+One deposited input also cannot be rebuilt here: the `mass_floor_7` catalog.
 
 ### Zenodo deposition
 
@@ -137,7 +133,7 @@ The data needed to reproduce both papers is in a single Zenodo record,
 
 - **figures**: the intermediates every paper figure and table reads (except
   `jeans_corner.pdf`, see above), so each one redraws in minutes.
-- **inputs**: the SatGen halo catalogs, the frozen published SHMR weight draw,
+- **inputs**: the SatGen halo catalogs,
   the Fermi-LAT data and a DwarfJeansAnalysis results snapshot, from which the
   pipeline recomputes the paper results.
 
@@ -153,22 +149,16 @@ figure input is missing from the deposit, checking identity by size);
 
 ### Reproducibility caveats
 
-- **The paper uses two SHMR weight realizations.** The SHMR contours and the
-  Fermi recast were built from an unseeded draw migrated from the original
-  analysis (`data/halo_weights_published/`), which cannot be regenerated. It
-  is deposited as a frozen input for `Diemer` (all dwarfs) and `mass_floor_7`
-  (Draco, Hydrus I, Segue 1). The contour stage reads it directly
-  (`--weights-source published`, its default), and the Fermi stages read
-  quantiles built from it (`compute_quantiles.sh` with
-  `WEIGHTS_SOURCE=published`). Rerunning on it reproduced the stored Segue 1
-  contours and Draco `mass_floor_7` contours bit for bit. Of the Fermi
-  products the figures use, only `mhalf` was compared (Draco, Antlia II); the
-  plotted SHMR variant `F18_MC` reproduces only statistically (see
-  `zenodo/README_DATA.md`).
-  The stellar-mass
-  quantiles, tables and the figures built on them use the seeded weights
-  `compute_weights.py` regenerates exactly. Quantities conditioned on the
-  half-light mass draw no random numbers and are identical in both.
+- **One SHMR weight realization.** Every stage reads the seeded weights
+  `compute_weights.py` regenerates exactly, and the contour and Fermi stages
+  overwrite their products in place when rerun. The SHMR-weighted products
+  (the F18/K24 contours, the `F18_MC` bands, the `mass_floor_7` SHMR contours,
+  and the `satgen_shmr` Jeans priors with their Fermi limits) differ
+  systematically from the arXiv v1 figures, not only statistically: the weights
+  are a seeded redraw, the Fattahi+18 velocity unit is fixed (km/s), and
+  stellar-mass evolution is per-halo tidal. Quantities conditioned on the
+  half-light mass draw no random numbers. `F18_MC` additionally varies from run
+  to run statistically (see `zenodo/README_DATA.md`).
 - **The Fermi Monte Carlo bands** were drawn with a per-process `hash()` seed
   and reproduce only statistically. The code now seeds them deterministically
   (`fermi_funcs.mc_seed`), so reruns from here on are reproducible.

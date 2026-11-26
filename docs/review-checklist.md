@@ -1730,3 +1730,35 @@ identical-shape sibling.
   than the record carries, especially when the input directory is
   user-supplied and sits beside variants of identical shape.
 - No test that feeds a sibling variant's record and expects a refusal.
+
+## Number re-anchored when its sentence is rewritten
+
+**Where:** doc and docstring edits that remove a feature's clause from a
+sentence quoting a measured delta ("differs from X by 1.7e-4", "agrees with
+Y to 0.01 dex").
+
+**What goes wrong:** the clause that named the comparison baseline goes out
+with the removed feature. The surviving number then silently attaches to a
+different pair of products. The sentence stays plausible and specific, so
+readers trust a comparison nobody made.
+
+**What to flag:** any edited sentence that keeps a numeric delta while its
+"from X" or "against Y" clause changed. Require the baseline to be re-read
+from the source note, not inferred from what remains of the sentence.
+
+## Sibling-repo artifact provenance asserted in prose
+
+**Where:** recompute recipes and data READMEs that say which inputs built a
+deposited artifact from another repository (prior tables, posterior
+snapshots).
+
+**What goes wrong:** the sentence is written from the intended state, not
+read from the artifact's own record. Users then skip a rebuild and consume an
+artifact built from retired or buggy inputs. The local guards never see it,
+because it enters through the sibling's output.
+
+**What to flag:**
+- Any "X was built from Y" sentence about a cross-repo or deposited artifact
+  that doesn't cite that artifact's stamp or build summary.
+- Any packing step that bundles such an artifact without checking the stamp
+  the prose relies on.

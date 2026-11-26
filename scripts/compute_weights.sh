@@ -18,7 +18,7 @@
 #   Diemer's).
 #
 # Regenerating changes mstar_weights and joint_weights relative to the
-# migrated halo_weights_published/ products, dominantly because ResampleMstar.evolved_Mstar
+# pre-seed products migrated from SatGen_Dwarf, dominantly because ResampleMstar.evolved_Mstar
 # now maps each halo's infall stellar mass to z=0 with its own Errani+18 tidal
 # ratio (read off stellar_mass/tpeak_stellar_mass) instead of the old constant
 # +1.2 dex offset -- see halo_weights.py and tests/test_evolved_mstar.py. Two

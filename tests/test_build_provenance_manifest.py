@@ -26,7 +26,7 @@ bpm = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(bpm)
 
 OLD_ROOT = Path('/nonexistent/old_root/SatelliteDensityInference')
-DERIVED_DIRS = ['satgen_catalogs', 'mhalf', 'halo_weights', 'halo_weights_published']
+DERIVED_DIRS = ['satgen_catalogs', 'mhalf', 'halo_weights']
 RAW_DIRS = list(bpm.RAW_DATA_SUBDIRS)
 
 
@@ -48,7 +48,6 @@ def fake_repo(tmp_path, monkeypatch):
     monkeypatch.setattr(config, 'SATGEN_CATALOGS_DIR', data / 'satgen_catalogs')
     monkeypatch.setattr(config, 'MHALF_DIR', data / 'mhalf')
     monkeypatch.setattr(config, 'WEIGHTS_DIR', data / 'halo_weights')
-    monkeypatch.setattr(config, 'WEIGHTS_PUBLISHED_DIR', data / 'halo_weights_published')
     return root
 
 

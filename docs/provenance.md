@@ -67,8 +67,7 @@ shmr_vpeak_units  the unit of the velocity fed to logMstar_Fattahi18, always
                   is kpc/Gyr and is converted with KPC_PER_GYR_TO_KM_S).
                   Written by compute_weights.py and vcirc_scatter_300pc.py.
                   compute_quantiles.py inherits it from its weights record
-                  (a published-source run reads the migrated weights, which
-                  carry none, so it stamps None); concat_vcirc_scatter_300pc.py
+                  (None if the weights predate the fix); concat_vcirc_scatter_300pc.py
                   refuses rows without 'km/s' and so guarantees it on its
                   aggregate (with `mstar_evolution` = 'per_halo_tidal').
                   Absence means "predates the fix" and is its own class in
@@ -80,23 +79,10 @@ vmax_units        'km/s' -- the unit of the stored `vmax_quantiles`
                   make_tables.py requires BOTH `vmax_units` and
                   `shmr_vpeak_units` to be 'km/s' on its quantiles input and
                   raises otherwise.
-weights_source    'seeded' | 'published' -- which conditioning weights fed the
-                  product (`--weights-source`). 'published' is the unseeded
-                  data/halo_weights_published/ draw behind the paper's SHMR
-                  products. Stamped by compute_quantiles.py and
-                  save_contours.py (galactocentric and rho150_mpeak groups)
-                  and by the Fermi stages on products reading quantiles.
-                  Absent on older products = seeded/unknown. A published
-                  compute_quantiles product stamps `mstar_evolution` =
-                  'published_unseeded' (the migrated weights sidecar carries
-                  none and the draw cannot be regenerated), so the mix guard
-                  flags combining it with seeded quantiles, naming the
-                  weights source.
 weights_dir       the weights directory actually read (compute_quantiles.py,
                   save_contours.py)
-quantiles_tree    'galactocentric' | 'galactocentric_published' -- the
-                  paper_quantiles subtree a Fermi product read
-                  (fermi_reweighting.py, fermi_expected_limits.py)
+quantiles_tree    'galactocentric' -- the paper_quantiles subtree a Fermi
+                  product read (fermi_reweighting.py, fermi_expected_limits.py)
 ```
 
 `inputs` embeds each input's stamp but not *its* inputs. Part II's aggregation

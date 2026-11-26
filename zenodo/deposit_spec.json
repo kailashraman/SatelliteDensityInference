@@ -14,15 +14,6 @@
       "include": ["data/halo_weights/Diemer/**"]
     },
     {
-      "name": "sdi_halo_weights_published.tar.gz",
-      "compression": "gzip",
-      "tiers": ["inputs"],
-      "include": [
-        "data/halo_weights_published/Diemer/**",
-        "data/halo_weights_published/mass_floor_7/{Draco,Hydrus I,Segue 1}.*"
-      ]
-    },
-    {
       "name": "sdi_fermi_legacy.tar.gz",
       "compression": "gzip",
       "tiers": ["inputs"],

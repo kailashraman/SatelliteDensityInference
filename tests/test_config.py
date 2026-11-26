@@ -180,8 +180,7 @@ def test_empty_dja_override_is_rejected():
     assert 'SDI_DJA_RESULTS_DIR is set but empty' in result.stderr
 
 
-# data/additional/ was split into satgen_catalogs/, mhalf/, halo_weights/ and
-# halo_weights_published/. A reference to the old layout that survives in code
+# data/additional/ was split into satgen_catalogs/, mhalf/ and halo_weights/. A reference to the old layout that survives in code
 # fails only when that path is actually hit -- or, for a writer that mkdirs its
 # output, never fails and silently recreates data/additional/. Paths into the
 # upstream SatGen_Dwarf tree legitimately keep the old names (that is where the
@@ -211,8 +210,7 @@ _OLD_LAYOUT_ALLOWED = [
     (_STAMP, "parser.add_argument('tree', choices=['paper_Js', 'weights_gc', 'mhalf', 'globals',"),
     (_STAMP, "elif args.tree == 'weights_gc':"),
     # config comment naming the upstream directory
-    ('python/config.py', '# additional/ (satgen_catalogs, mhalf, halo_weights <- additional/weights_gc,'),
-    ('python/config.py', '# halo_weights_published <- additional/weights_gc_published).'),
+    ('python/config.py', '# additional/ (satgen_catalogs, mhalf, halo_weights <- additional/weights_gc).'),
     # the manifest-builder tests deliberately name the retired directory
     ('tests/test_build_provenance_manifest.py', "for d in RAW_DIRS + ['additional', 'somethingnew']:"),
     ('tests/test_build_provenance_manifest.py', "@pytest.mark.parametrize('d', ['additional', 'somethingnew'])"),
@@ -253,7 +251,7 @@ def test_no_code_references_old_data_additional_layout():
 @pytest.mark.needs_data
 def test_data_dirs_exist_and_old_layout_is_gone():
     for path in (config.SATGEN_CATALOGS_DIR, config.MHALF_DIR,
-                 config.WEIGHTS_DIR, config.WEIGHTS_PUBLISHED_DIR):
+                 config.WEIGHTS_DIR):
         assert path.is_dir(), path
     assert not (config.DATA_DIR / 'additional').exists()
 

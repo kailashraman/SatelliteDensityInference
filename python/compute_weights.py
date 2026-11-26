@@ -23,9 +23,9 @@
 # mhalf_weights does not draw from the RNG at all and is unaffected.
 #
 # This makes *future* runs of this script reproducible; it cannot recover a
-# draw made before the seed existed. Products in halo_weights_published/ (the
-# pre-seed draws migrated from SatGen_Dwarf) are a different, unrecoverable realization of mstar_weights and
-# joint_weights -- see scripts/stamp_migrated.py's STOCHASTIC_CAVEAT, mirrored
+# draw made before the seed existed. The pre-seed draws migrated from
+# SatGen_Dwarf are a different, unrecoverable realization of mstar_weights and
+# joint_weights, and are not part of this repository's data -- see scripts/stamp_migrated.py's STOCHASTIC_CAVEAT, mirrored
 # below in this script's own provenance record.
 #
 # Seeding on (version, dsph_idx) rather than on version alone is a deliberate

@@ -28,20 +28,18 @@ Usage, unchanged from upstream:
     python fermi_reweighting.py <dsph_idx>
     python fermi_reweighting.py <dsph_idx> --variants name1,name2,...
     python fermi_reweighting.py <dsph_idx> --legacy-version {legacy,update}
-    python fermi_reweighting.py <dsph_idx> --weights-source {seeded,published}
 
---weights-source (default published) picks the quantiles tree read:
-paper_quantiles/galactocentric_published (published: the unseeded SHMR draw that
-built the paper's mhalf/F18/K24 products) or paper_quantiles/galactocentric
-(seeded). The output tree is the same either way and results/ holds the
-published-draw products, so seeded raises unless SDI_RESULTS_DIR redirects away
-from <repo>/results. With --legacy-version update, the mhalf/F18/K24 products
-in results/fermi_reweighting_update reproduce bit-exactly from
-galactocentric_published/Diemer (verified for Draco and Antlia II). The stored
-legacy tree results/fermi_reweighting does not: it differs by 1.7138e-4 in TS
-(see docs/migration-notes.md) and is superseded. There is no published mcdaniel
-tree, so mhalf_mcdaniel with published raises FileNotFoundError naming
-galactocentric_published/mcdaniel, with no fallback to the seeded tree.
+The quantiles read are paper_quantiles/galactocentric/<version> (built from the
+seeded weights by compute_quantiles.py). Rerunning overwrites the products in
+place. SDI_RESULTS_DIR redirects them, and also moves this stage's inputs
+(paper_quantiles, paper_Js), so a redirected run needs those copied or linked
+in. Quantiles whose provenance lacks vmax_units and shmr_vpeak_units == 'km/s'
+are refused. The stored legacy tree
+results/fermi_reweighting differs from a fresh rerun of the same legacy stage by
+1.7138e-4 (relative TS, mhalf product, Antlia II; see docs/migration-notes.md)
+and is superseded. There is no mcdaniel quantiles tree,
+so mhalf_mcdaniel raises FileNotFoundError naming galactocentric/mcdaniel, with
+no fallback.
 
 --legacy-version keeps upstream's default ('legacy'): the drafts cite
 Circiello:2026inp and the production launcher (fermi_reweighting_update.sh)
@@ -74,8 +72,7 @@ Path/provenance changes:
   - Every '../results/paper_quantiles/galactocentric/<version>/<name>.npz'
     read is config.PAPER_QUANTILES_DIR / QUANTILES_TREE / version / f'{name}.npz'
     (config.PAPER_QUANTILES_DIR already existed), where QUANTILES_TREE is
-    'galactocentric_published' (default) or 'galactocentric' (see
-    --weights-source below).
+    'galactocentric'.
 
 Every output .npz is stamped with provenance, following massProfile.py's
 provenance.savez pattern rather than save_contours.py's raw-np.savez +
@@ -138,8 +135,7 @@ ALL_VARIANTS = (
 
 # mhalf weighted with McDaniel 2023 sigma_los. Excluded from ALL_VARIANTS (and
 # so from a default, no-flag run): results/paper_quantiles/galactocentric/
-# holds nine versions and 'mcdaniel' is not among them (nor is it in
-# galactocentric_published) -- its weights (17 GB)
+# holds nine versions and 'mcdaniel' is not among them -- its weights (17 GB)
 # were deliberately not migrated, and there is no in-repo producer for the
 # quantiles this variant reads. See docs/migration-notes.md, "Products removed
 # as stale or orphaned rather than migrated". Reachable only via an explicit
@@ -173,13 +169,9 @@ if '--legacy-version' in rest:
 else:
     legacy_version = 'legacy'
 
-# --weights-source selects which quantiles tree is read: published (default) ->
-# paper_quantiles/galactocentric_published (built from
-# data/halo_weights_published/ by compute_quantiles.py --weights-source
-# published), seeded -> paper_quantiles/galactocentric. Every token must be a
-# known flag or that flag's value, and --weights-source may appear once, so a
-# typo cannot silently run with the wrong source. Parsed before any data read.
-KNOWN_FLAGS = ('--variants', '--legacy-version', '--weights-source')
+# Every token must be a known flag or that flag's value, so a typo cannot
+# silently run with the wrong setting. Parsed before any data read.
+KNOWN_FLAGS = ('--variants', '--legacy-version')
 _i = 0
 while _i < len(rest):
     _t = rest[_i]
@@ -187,22 +179,7 @@ while _i < len(rest):
     if _t not in KNOWN_FLAGS:
         raise ValueError(f'unrecognized argument {_t!r}; known flags: {KNOWN_FLAGS}')
     _i += 1  # the flag's value (validated where it is parsed)
-if rest.count('--weights-source') > 1:
-    raise ValueError('--weights-source given more than once')
-if '--weights-source' in rest:
-    wi = rest.index('--weights-source')
-    if wi + 1 >= len(rest):
-        raise ValueError("--weights-source requires 'seeded' or 'published'")
-    weights_source = rest[wi + 1]
-    if weights_source not in ('seeded', 'published'):
-        raise ValueError(f"unknown --weights-source {weights_source!r}; choose 'seeded' or 'published'")
-else:
-    weights_source = 'published'
-if weights_source == 'seeded' and config.RESULTS_DIR_IS_DEFAULT:
-    raise ValueError(
-        'results/ holds the published-draw products; seeded runs of this stage '
-        'must write to a redirected SDI_RESULTS_DIR')
-QUANTILES_TREE = 'galactocentric_published' if weights_source == 'published' else 'galactocentric'
+QUANTILES_TREE = 'galactocentric'
 
 dwarf_names = obs.dwarf_names
 if legacy_version == 'update':
@@ -258,6 +235,7 @@ version = 'Diemer'
 if needs_quantiles:
     quantiles_path = config.PAPER_QUANTILES_DIR / QUANTILES_TREE / version / f'{name}.npz'
     provenance.assert_single_version([quantiles_path], expected=version)
+    provenance.require_fattahi_kms(quantiles_path)
     quantiles_file = np.load(quantiles_path)
     # assert_single_version's alias check only fires when the raw
     # satgen_version differs from the resolved sim_version, so a plain
@@ -280,7 +258,7 @@ if needs_quantiles:
     diemer_record = provenance.stamp(
         'python/fermi_reweighting.py', version=version, argv=sys.argv[1:],
         inputs=[quantiles_path], dwarf=name, legacy_version=legacy_version,
-        weights_source=weights_source, quantiles_tree=QUANTILES_TREE,
+        quantiles_tree=QUANTILES_TREE,
         array_job_id=array_job_id, array_task_id=array_task_id)
 
 idcs = np.array([0, 4, 10])
@@ -291,6 +269,7 @@ weight_names = np.array(['mhalf', 'F18', 'K24'])
 if needs_scatter:
     scatter_path = config.PAPER_QUANTILES_DIR / QUANTILES_TREE / 'mhalf_scatter' / f'{name}.npz'
     provenance.assert_single_version([scatter_path], expected='mhalf_scatter')
+    provenance.require_fattahi_kms(scatter_path)
     scatter_file = np.load(scatter_path)
     # Same rationale as the Diemer check above: mhalf_scatter quantiles carry
     # one additional column (mdyn_errani, index 21) beyond Diemer's 21, for 22
@@ -311,8 +290,23 @@ if needs_scatter:
     scatter_record = provenance.stamp(
         'python/fermi_reweighting.py', version='mhalf_scatter', argv=sys.argv[1:],
         inputs=[scatter_path], dwarf=name, legacy_version=legacy_version,
-        weights_source=weights_source, quantiles_tree=QUANTILES_TREE,
+        quantiles_tree=QUANTILES_TREE,
         array_job_id=array_job_id, array_task_id=array_task_id)
+
+# mcdaniel quantiles: read and checked here with the other shared inputs, before
+# any product is written (the variant itself is computed further below).
+if needs_mcdaniel:
+    mcdaniel_path = config.PAPER_QUANTILES_DIR / QUANTILES_TREE / 'mcdaniel' / f'{name}.npz'
+    if not mcdaniel_path.exists():
+        raise FileNotFoundError(
+            f'{mcdaniel_path} does not exist: paper_quantiles/{QUANTILES_TREE}/mcdaniel '
+            "was deliberately not migrated (its 17 GB of weights were excluded; "
+            'no in-repo producer) -- see docs/migration-notes.md, "Products '
+            'removed as stale or orphaned rather than migrated". '
+            f'{MCDANIEL_VARIANT!r} cannot be built in this repository.')
+    provenance.assert_single_version([mcdaniel_path], expected='mcdaniel')
+    provenance.require_fattahi_kms(mcdaniel_path)
+    mcd_quantiles = np.load(mcdaniel_path)
 
 if needs_dwarf:
     dwarf = obs.Dwarf(name)
@@ -372,7 +366,7 @@ if 'Jeans_mhalf_err' in variants:
     record = provenance.stamp(
         'python/fermi_reweighting.py', version=version, argv=sys.argv[1:],
         inputs=[quantiles_path], dwarf=name, legacy_version=legacy_version,
-        weights_source=weights_source, quantiles_tree=QUANTILES_TREE,
+        quantiles_tree=QUANTILES_TREE,
         dja_prior=(config.DJA_PRIOR if jeans_source == 'dja_posterior' else None),
         jeans_source=jeans_source, jeans_sigma_source='mhalf_error',
         array_job_id=array_job_id, array_task_id=array_task_id)
@@ -524,16 +518,6 @@ if needs_mc:
 # mhalf-weighted TS array using McDaniel 2023 sigma_los
 # ============================================================
 if needs_mcdaniel:
-    mcdaniel_path = config.PAPER_QUANTILES_DIR / QUANTILES_TREE / 'mcdaniel' / f'{name}.npz'
-    if not mcdaniel_path.exists():
-        raise FileNotFoundError(
-            f'{mcdaniel_path} does not exist: paper_quantiles/{QUANTILES_TREE}/mcdaniel '
-            "was deliberately not migrated (its 17 GB of weights were excluded; "
-            'no in-repo producer) -- see docs/migration-notes.md, "Products '
-            'removed as stale or orphaned rather than migrated". '
-            f'{MCDANIEL_VARIANT!r} cannot be built in this repository.')
-    provenance.assert_single_version([mcdaniel_path], expected='mcdaniel')
-    mcd_quantiles = np.load(mcdaniel_path)
     mcd_logJ = np.log10(mcd_quantiles['J_quantiles'])
     mcd_logJ_50 = mcd_logJ[1, 0]
     mcd_logJ_err = np.average([mcd_logJ[2, 0] - mcd_logJ[1, 0],
@@ -545,7 +529,7 @@ if needs_mcdaniel:
     record = provenance.stamp(
         'python/fermi_reweighting.py', version='mcdaniel', argv=sys.argv[1:],
         inputs=[mcdaniel_path], dwarf=name, legacy_version=legacy_version,
-        weights_source=weights_source, quantiles_tree=QUANTILES_TREE,
+        quantiles_tree=QUANTILES_TREE,
         array_job_id=array_job_id, array_task_id=array_task_id)
     provenance.savez(f'{save_dir}mhalf_mcdaniel', record,
                      mass_vec=mass_vec, sigmav_vec=sigmav_vec, TS_array=TS_array)

@@ -42,6 +42,8 @@ def world(tmp_path, monkeypatch):
     write(repo / 'results/prod/r.npz', b'R')
     write(repo / 'results/prod/r.npz.prov.json', b'{}')
     write(dja / 'foo_1/loguniform/derived.npz', b'D')
+    write(dja / 'data/satgen_prior/s1/build_summary.json', json.dumps(
+        [{'study_name': 'Foo', 'weights_shmr_vpeak_units': 'km/s'}]).encode())
     manifest = {'inputs': [
         {'path': f'{OLD}/data/additional/cat.h5'},            # remapped
         {'path': f'{OLD}/data/additional/weights_gc/Diemer/Foo Bar.npz'},
@@ -102,6 +104,29 @@ def test_remap_old_paths():
         ('dja', 'a_1/loguniform/derived.npz')
     assert zp.remap('/new/dja/a_1/p/derived.npz', r, d) == ('dja', 'a_1/p/derived.npz')
     assert zp.remap('/elsewhere/file', r, d)[0] == 'other'
+
+
+def test_deposit_spec_has_no_published_weights_archive():
+    spec = json.loads((config.REPO_ROOT / 'zenodo' / 'deposit_spec.json').read_text())
+    for archive in spec['archives']:
+        assert 'halo_weights_published' not in archive['name']
+        assert not any('halo_weights_published' in inc for inc in archive.get('include', []))
+
+
+@pytest.mark.parametrize('entry', [{'study_name': 'Foo'},
+                                   {'study_name': 'Foo', 'weights_shmr_vpeak_units': 'kpc/Gyr'}])
+def test_dja_prior_summary_without_km_s_stamp_refuses_to_pack(world, capsys, entry):
+    write(world['dja'] / 'data/satgen_prior/s1/build_summary.json',
+          json.dumps([{'study_name': 'Ok', 'weights_shmr_vpeak_units': 'km/s'}, entry]).encode())
+    assert go(world, world['tmp'] / 'o', dry_run=True) == 1
+    assert 'weights_shmr_vpeak_units' in capsys.readouterr().out
+    assert go(world, world['tmp'] / 'o') == 1 and not (world['tmp'] / 'o').exists()
+
+
+def test_dja_prior_summaries_missing_refuses_to_pack(world, capsys):
+    (world['dja'] / 'data/satgen_prior/s1/build_summary.json').unlink()
+    assert go(world, world['tmp'] / 'o', dry_run=True) == 1
+    assert 'build_summary.json' in capsys.readouterr().out
 
 
 def test_build_members_and_sha(world):

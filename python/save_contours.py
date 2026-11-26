@@ -7,16 +7,12 @@ _compute_contour_level now live in contour_io.py (see that module's
 docstring for why); this is the entry point, taking its parameters as CLI
 args exactly as upstream did, in the same order:
 
-    python save_contours.py <dsph_idx> <version> <redshift> [--weights-source {seeded,published}]
+    python save_contours.py <dsph_idx> <version> <redshift>
 
---weights-source (default published) selects the conditioning weights read:
-    published  -> config.WEIGHTS_PUBLISHED_DIR / version (the unseeded draw
-                  that built the paper's SHMR contours; verified bit-exact on
-                  Segue 1, Diemer, z0, all 8 products)
-    seeded     -> config.WEIGHTS_DIR / version. Output paths are the same
-                  either way and results/ holds the published-draw products,
-                  so seeded raises unless SDI_RESULTS_DIR redirects away from
-                  <repo>/results.
+It reads the seeded conditioning weights in config.WEIGHTS_DIR / version and
+writes under config.PAPER_CONTOURS_DIR; rerunning overwrites the products in
+place (SDI_RESULTS_DIR redirects them, see config.py). Weights whose provenance
+lacks shmr_vpeak_units == 'km/s' are refused.
 
 The '_unweighted' prior contours use get_mask(..., lmc_selection=True) for
 mass_floor_7 and no host selection otherwise; both records stamp
@@ -43,7 +39,7 @@ module this script actually uses, so the star import's namespace pollution
 is gone.
 
 The four hardcoded absolute SatGen_Dwarf paths become config-derived:
-    weights_dir            -> config.WEIGHTS_PUBLISHED_DIR / version (config.WEIGHTS_DIR with --weights-source seeded)
+    weights_dir            -> config.WEIGHTS_DIR / version
     save_dir                -> config.PAPER_CONTOURS_DIR / 'galactocentric' / redshift / version
     rho150_mpeak_save_dir    -> config.PAPER_CONTOURS_DIR / 'rho150_mpeak' / version
     jeans_base                -> config.PAPER_CONTOURS_DIR
@@ -124,23 +120,9 @@ dwarf_names = obs.dwarf_names
 dsph_idx = int(sys.argv[1])
 version = sys.argv[2]
 redshift = sys.argv[3]
-# Optional trailing `--weights-source {seeded,published}` (default published:
-# this stage writes the same product tree either way, and results/ holds the
-# published-draw products). Parsed before any data read; any other extra token
-# (including a repeated flag) is rejected.
-_extra = sys.argv[4:]
-weights_source = 'published'
-if _extra and _extra[0] == '--weights-source':
-    if len(_extra) < 2 or _extra[1] not in ('seeded', 'published'):
-        raise ValueError("--weights-source requires 'seeded' or 'published'")
-    weights_source = _extra[1]
-    _extra = _extra[2:]
-if _extra:
-    raise ValueError(f'unrecognized arguments: {_extra}')
-if weights_source == 'seeded' and config.RESULTS_DIR_IS_DEFAULT:
-    raise ValueError(
-        'results/ holds the published-draw products; seeded runs of this stage '
-        'must write to a redirected SDI_RESULTS_DIR')
+# Any trailing token is rejected, before any data read.
+if sys.argv[4:]:
+    raise ValueError(f'unrecognized arguments: {sys.argv[4:]}')
 
 # Validated FIRST, before any directory is built from it: the only branch
 # that actually reads `redshift` (below, choosing xvals/yvals) is an
@@ -153,8 +135,7 @@ if redshift not in ('z0', 'infall'):
     raise ValueError(
         f"unknown redshift {redshift!r}; must be one of ('z0', 'infall')")
 
-weights_dir = str((config.WEIGHTS_PUBLISHED_DIR if weights_source == 'published'
-                   else config.WEIGHTS_DIR) / version) + '/'
+weights_dir = str(config.WEIGHTS_DIR / version) + '/'
 save_dir = str(config.PAPER_CONTOURS_DIR / 'galactocentric' / redshift / version) + '/'
 rho150_mpeak_save_dir = str(config.PAPER_CONTOURS_DIR / 'rho150_mpeak' / version) + '/'
 jeans_priors = ['loguniform', 'satgen', 'satgen_box',
@@ -171,6 +152,7 @@ dwarf = dwarf_names[dsph_idx]
 print(dwarf)
 weights_path = weights_dir + dwarf + '.npz'
 weights_file = np.load(weights_path)
+provenance.require_fattahi_kms(weights_path, keys=('shmr_vpeak_units',))
 this_dwarf = obs.Dwarf(dwarf)
 
 if version == 'cut_m9':
@@ -240,7 +222,7 @@ with ResampleMstar(version = version, mass_floor=mass_floor, cut='distance') as 
     galactocentric_record = provenance.stamp(
         'python/save_contours.py', version=version, argv=sys.argv[1:],
         inputs=provenance_inputs, dwarf=dwarf, redshift=redshift,
-        weights_source=weights_source, weights_dir=weights_dir,
+        weights_dir=weights_dir,
         prior_lmc_selection=prior_lmc_selection)
 
     save_contour(np.log10(xvals), np.log10(yvals), mhalf_weights, dwarf + '_mhalf', save_dir, galactocentric_record, level=0.68, kde_bw=kde_bw)
@@ -295,7 +277,7 @@ with ResampleMstar(version = version, mass_floor=mass_floor, cut='distance') as 
     rho150_mpeak_record = provenance.stamp(
         'python/save_contours.py', version=version, argv=sys.argv[1:],
         inputs=provenance_inputs, dwarf=dwarf,
-        weights_source=weights_source, weights_dir=weights_dir,
+        weights_dir=weights_dir,
         prior_lmc_selection=prior_lmc_selection)
 
     xvals = 10**logrho150

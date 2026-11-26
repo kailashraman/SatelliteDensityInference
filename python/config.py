@@ -38,8 +38,7 @@ DATA_DIR = REPO_ROOT / 'data'
 # WEIGHTS_DIR / MHALF_DIR (data/{halo_weights,mhalf}), which this does NOT
 # move. A parity rerun of either stage therefore overwrites the very baseline
 # it is checked against; copy those subtrees by hand first, the override will
-# not protect them. (The unrecoverable unseeded realization lives in
-# WEIGHTS_PUBLISHED_DIR, which no stage writes.)
+# not protect them.
 #
 # Empty and relative values are rejected rather than accepted: `export
 # SDI_RESULTS_DIR=` or `sbatch --export=ALL,SDI_RESULTS_DIR=` yields '', and
@@ -52,10 +51,6 @@ if _results_override is not None and not _results_override.strip():
         f'{REPO_ROOT / "results"}, or set it to an absolute path')
 RESULTS_DIR = (Path(_results_override).expanduser().resolve()
                if _results_override else REPO_ROOT / 'results')
-# True when RESULTS_DIR is the repo's own results/ (no redirect, or one that
-# resolves to it). Stages whose seeded and published runs write the same product
-# tree use this to refuse a seeded run that would overwrite published-draw products.
-RESULTS_DIR_IS_DEFAULT = RESULTS_DIR.resolve() == (REPO_ROOT / 'results').resolve()
 PLOTS_DIR = REPO_ROOT / 'plots'
 DOCS_DIR = REPO_ROOT / 'docs'
 # The paper sources are not part of this repository; figure_registry parses
@@ -72,12 +67,9 @@ DRAFTS_DIR = (Path(_drafts_override).expanduser().resolve()
               if _drafts_override else REPO_ROOT / 'drafts_temp')
 
 # Halo-level products under data/, renamed from upstream SatGen_Dwarf's
-# additional/ (satgen_catalogs, mhalf, halo_weights <- additional/weights_gc,
-# halo_weights_published <- additional/weights_gc_published).
-# WEIGHTS_PUBLISHED_DIR is read (never written) by compute_quantiles, save_contours, fermi_reweighting and fermi_expected_limits under `--weights-source published`.
+# additional/ (satgen_catalogs, mhalf, halo_weights <- additional/weights_gc).
 SATGEN_CATALOGS_DIR = DATA_DIR / 'satgen_catalogs'
 WEIGHTS_DIR = DATA_DIR / 'halo_weights'
-WEIGHTS_PUBLISHED_DIR = DATA_DIR / 'halo_weights_published'
 MHALF_DIR = DATA_DIR / 'mhalf'
 # results/ products keep their SatGen_Dwarf names so migrated code moves with
 # minimal edits.

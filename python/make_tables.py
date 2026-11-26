@@ -55,13 +55,14 @@ divergence from that cached output are expected, not both a bug:
     M_1/2-weighted vmax column; the F18-weighted r_max and v_max columns also
     move because of the Fattahi kpc/Gyr -> km/s input fix).
   - SHMR/M_star-derived columns (rmax/vmax M_star-weighted, and the Fattahi
-    Jeans-prior J) are expected to differ for two independent reasons: (1)
-    mstar_weights is an unseeded draw (see docs/migration-notes.md), so this
-    repo's realization is not the one that produced the cached output, and
-    (2) these quantities sit on the corrected infall->z=0 evolved_Mstar
-    tidal-ratio mapping, which the cached output predates (see
-    provenance.py's CONVENTION_BEARING_SCRIPTS docstring) -- so on top of
-    realization noise there is a real, expected systematic shift.
+    Jeans-prior J) are expected to differ for three independent reasons:
+    (1) the cached output came from an unseeded mstar_weights draw (see
+    docs/migration-notes.md), while this repo uses its own seeded
+    realization; (2) these quantities sit on the corrected infall->z=0
+    evolved_Mstar tidal-ratio mapping, which the cached output predates
+    (see provenance.py's CONVENTION_BEARING_SCRIPTS docstring); and (3) the
+    Fattahi+18 SHMR now receives V_peak in km/s rather than kpc/Gyr -- so on
+    top of realization noise there is a real, expected systematic shift.
 
 Usage:
     conda activate J_calc
@@ -105,14 +106,8 @@ def _quantiles_path(dwarf):
 def _require_km_s(path):
     """Raise unless the quantiles at `path` carry the vmax and Fattahi-velocity
     unit fixes. Absence of either stamp counts as a failure."""
-    record = provenance.read(path) or {}
-    bad = {k: record.get(k) for k in ('vmax_units', 'shmr_vpeak_units')
-           if record.get(k) != 'km/s'}
-    if bad:
-        raise ValueError(
-            f'{path}: quantiles predate the unit fixes ({bad}, expected '
-            "'km/s' for both); rerun compute_quantiles (after "
-            'compute_weights) for this version')
+    provenance.require_fattahi_kms(
+        path, hint='rerun compute_quantiles (after compute_weights) for this version')
 
 
 def build_dwarf_observables():

@@ -18,6 +18,10 @@ Checks (always, also with --dry-run); any failure is a hard failure:
     (deposit_spec.json, README_DATA.md, metadata.json, this script) are tracked
     and equal to HEAD (same override);
   - every include pattern alternative matches at least one file;
+  - when a DJA snapshot archive is in the spec, every entry of the DJA
+    checkout's data/satgen_prior/*/build_summary.json (found at or above the DJA
+    results dir) records weights_shmr_vpeak_units == 'km/s', i.e. the satgen_shmr
+    posteriors being packed were built from post-unit-fix weights;
   - every input recorded in every paper-figure manifest (inputs, DJA snapshot
     files, top-level h5_fingerprint) is, after the remap, a member of an
     archive whose tiers include "figures", or a git-tracked file (it ships with
@@ -246,6 +250,35 @@ def resolve_from_manifests(cfg, inputs, repo_root, dja_dir):
     else:
         raise ValueError(f"unknown from_figure_manifests source {cfg['source']!r}")
     return with_sidecars(files)
+
+
+def check_satgen_prior_units(dja_dir):
+    """Problems with the DJA checkout's satgen_prior build summaries: none found,
+    unreadable, or any entry lacking weights_shmr_vpeak_units == 'km/s'."""
+    dja_dir = Path(dja_dir)
+    root = next((p / 'data' / 'satgen_prior' for p in [dja_dir, *dja_dir.parents[:4]]
+                 if (p / 'data' / 'satgen_prior').is_dir()), None)
+    if root is None:
+        return [f'no data/satgen_prior/ at or above {dja_dir}; cannot check the DJA '
+                'satgen_shmr prior tables for weights_shmr_vpeak_units']
+    summaries = sorted(root.glob('*/build_summary.json'))
+    if not summaries:
+        return [f'no build_summary.json under {root}']
+    problems = []
+    for path in summaries:
+        try:
+            entries = json.loads(path.read_text())
+        except ValueError as exc:
+            problems.append(f'{path}: unreadable ({exc})')
+            continue
+        bad = [e.get('study_name') for e in entries
+               if not isinstance(e, dict) or e.get('weights_shmr_vpeak_units') != 'km/s']
+        if bad:
+            problems.append(
+                f"{path}: {len(bad)} of {len(entries)} entries lack "
+                f"weights_shmr_vpeak_units == 'km/s' (e.g. {bad[0]!r}); rebuild the "
+                'DJA prior tables and production from the fixed weights')
+    return problems
 
 
 def resolve_archives(spec, repo_root, dja_dir, names=None):
@@ -552,6 +585,8 @@ def run(out_dir, spec_path=SPEC_PATH, repo_root=None, dja_dir=None, names=None,
 
     resolved, inputs, sizes, problems = resolve_archives(spec, repo_root, dja_dir, names)
     problems = early + problems
+    if any((a.get('from_figure_manifests') or {}).get('source') == 'dja' for a in spec):
+        problems += check_satgen_prior_units(dja_dir)
     tracked = tracked_files(repo_root)
     uncovered = check_coverage(spec, resolved, inputs, tracked)
     problems += check_identity(spec, resolved, inputs, sizes, tracked,

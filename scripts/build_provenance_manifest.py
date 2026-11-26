@@ -49,7 +49,7 @@ running this script, not designed in advance:
      So: an input under one of the raw-input subdirectories of DATA_DIR
      listed in RAW_DATA_SUBDIRS (an explicit allow-list) is "not applicable";
      a null-provenance input anywhere else (results/, the derived-product
-     subtrees satgen_catalogs/, mhalf/, halo_weights/, halo_weights_published/,
+     subtrees satgen_catalogs/, mhalf/, halo_weights/,
      or any directory not on the list) is "unknown" -- a real gap. A new raw
      source must be added to RAW_DATA_SUBDIRS, else it is reported (fail-loud).
      Paths recorded under a former root of this repository (it moved under
@@ -167,7 +167,7 @@ def _rebase_onto_repo(path, recorded_root, size=None):
 # by provenance.py by design. This is an allow-list: a new raw source added
 # under data/ must be added here or its inputs are reported as provenance gaps
 # (fail-loud by design). Derived products under data/ (satgen_catalogs/, mhalf/,
-# halo_weights/, halo_weights_published/) and any unknown directory are gaps.
+# halo_weights/) and any unknown directory are gaps.
 RAW_DATA_SUBDIRS = ('literature', 'kinematics', 'lvdb', 'symphony',
                     'fermi_legacy', 'fermi_legacy_update')
 

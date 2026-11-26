@@ -16,27 +16,27 @@ cloning for an exact match) and, per archive, the commit it was built at.
 ## Two ways to use it
 
 **`figures` — redraw every paper figure and table** (except `jeans_corner.pdf`,
-see "Reproducibility notes") from the intermediates
-the figures were made from. Minutes per figure; needs the Python environment
+see "Reproducibility notes") from the deposited
+intermediates (recomputed from seeded weights; the SHMR-weighted ones differ
+systematically from the arXiv v1 figures, see "Reproducibility notes"). Minutes per figure; needs the Python environment
 and a LaTeX installation, not a cluster. It covers the figures and tables in
 the papers, not the repository's `plots/supplementary/` figures for the other
 dwarfs, whose inputs are not deposited. The supplementary rmax/vmax figures
-can be redrawn after step 5's `Diemer` contour run in the `inputs` recipe
-below (not checked against the published PDFs); the supplementary
-ρ₁₅₀–M_peak figures for dwarfs other than Draco, Hydrus I and Segue 1 cannot
-be reproduced from this record (see step 5). Their published PDFs are in
-the repository.
+and ρ₁₅₀–M_peak figures can be redrawn after step 5's contour runs in the
+`inputs` recipe below. They are not checked against, and the SHMR-weighted
+ones differ systematically from, the published PDFs (see "Reproducibility
+notes"); the published PDFs are in the repository.
 
 **`inputs` — recompute the paper results** from the minimal inputs: halo
-catalogs, the frozen SHMR weight draw, Fermi-LAT data and the Jeans-analysis
+catalogs, Fermi-LAT data and the Jeans-analysis
 results. The pipeline stages are SLURM array jobs over 10⁵–10⁶ halos per
 dwarf (hundreds of CPU-hours in total).
 
 | tier | download | unpacked |
 |---|---|---|
 | `figures` | about 27 GB | about 27 GB |
-| `inputs` | about 22 GB | about 33 GB |
-| `all` (the fetch's default) | about 40 GB | about 51 GB |
+| `inputs` | about 12 GB | about 13 GB |
+| `all` (the fetch's default) | about 30 GB | about 31 GB |
 
 The fetch stages one archive at a time under `--dest` (or `--tmp DIR`), so
 allow about 10 GB more than the unpacked size.
@@ -80,7 +80,7 @@ specific to that machine, so they will not run unmodified anywhere else. Each
 launcher runs a `python/` entry point with the arguments on its last line
 (`fermi_reweighting_update.sh` runs `fermi_reweighting.py` with an `ARGS`
 array built above it, and several launchers take settings from environment
-variables with defaults, e.g. `VERSION`, `WEIGHTS_SOURCE`; `VARIANTS` is
+variables with defaults, e.g. `VERSION`; `VARIANTS` is
 optional); their order differs between stages (e.g. `<version> <task>` for `Jdwarf`, `<index>
 <version>` for `compute_weights`). Its header documents the array size and what
 the task index means, which also differs by stage (a dwarf
@@ -108,7 +108,6 @@ there, so build strings may differ. It does not include LaTeX or GNU
 |---|---|---|
 | `sdi_satgen_catalogs.tar` | `data/satgen_catalogs/`: the SatGen halo catalogs (`.h5`), their per-halo ρ₁₅₀ and M200c arrays, and two reduced N-body catalogs (Symphony, Milky Way-est); see "Catalogs" below | figures, inputs |
 | `sdi_halo_weights_seeded.tar.gz` | `data/halo_weights/Diemer/`: seeded per-dwarf conditioning weights, read directly by four figures (`plot_number_functions.py`, `plot_powerlaw.py`) | figures |
-| `sdi_halo_weights_published.tar.gz` | `data/halo_weights_published/`: the unseeded SHMR weight draw the published contours and Fermi results were built from (Diemer, all dwarfs; mass_floor_7 for Draco, Hydrus I and Segue 1) | inputs |
 | `sdi_fermi_legacy.tar.gz` | `data/fermi_legacy/`: Fermi-LAT dwarf and blank-field SEDs and TS profiles (McDaniel et al. 2024), and the PPPC4DM spectra. The blank fields, most of the volume, are read only by `fermi_expected_limits.py`, which no paper figure needs | inputs |
 | `sdi_fermi_legacy_update.tar.gz` | `data/fermi_legacy_update/`: updated dwarf SEDs and TS profiles (Circiello et al. 2026) | figures, inputs |
 | `sdi_results.tar` | `results/`: every intermediate a paper figure or table reads, with its provenance sidecar | figures |
@@ -197,54 +196,73 @@ code elsewhere"):
    keys than the record; the figures read only their ρ₁₅₀ quantiles. The four
    reweighting variants read `Diemer`'s J-factors, and the Fermi stage needs
    them for `Diemer`. Run step 3 before step 4.
-4. `compute_quantiles.sh` (seeded) for all nine versions, and once more for
-   `VERSION=Diemer` with `WEIGHTS_SOURCE=published`.
-5. `save_contours.sh` for `Diemer` (all dwarfs), and for `mass_floor_7` only
-   for Draco, Segue 1 and Hydrus I (dwarf indices 11, 27 and 39, e.g.
-   `--array=11,27,39`; only these have deposited `mass_floor_7` weights, and the
-   other tasks fail). The `Diemer` run also writes the `Jeans_<prior>`
-   contours, so with it the supplementary rmax/vmax figures can be redrawn
-   (`python python/plot_rmax_vmax.py --supplementary`; it overwrites the
-   committed PDFs in `plots/supplementary/`). The supplementary ρ₁₅₀–M_peak
-   figures for the other 36 dwarfs read `mass_floor_7` contours built from the
-   published (unseeded) weight draw, which is deposited only for those three
-   dwarfs; neither tier reproduces them, and the seeded `mass_floor_7`
-   weights from step 2 are no substitute (they use a different
-   stellar-mass evolution convention, so their SHMR contours differ
-   systematically; see `docs/migration-notes.md` in the repository). Their
-   published PDFs are in the repository. Then `fermi_reweighting_update.sh`,
-   which reads the published-draw quantiles from step 4. The paper's Fermi
+4. `compute_quantiles.sh` for all nine versions.
+4b. The DwarfJeansAnalysis (DJA) satgen_shmr priors, which the `Jeans_satgen_shmr_*`
+   contours and Fermi variants read. The DJA snapshot's
+   `data/satgen_prior/*/build_summary.json` records the weights each table was
+   built from (`weights_file`, `weights_shmr_vpeak_units`); this step is
+   required whenever `weights_shmr_vpeak_units` is not `'km/s'`. To recompute,
+   use a DwarfJeansAnalysis checkout beside this one, with DJA's own Zenodo
+   record fetched into it first (it supplies the loguniform, satgen and
+   satgen_box posteriors; see its `zenodo/README_DATA.md`). Build the four
+   prior tables from `data/halo_weights/Diemer` (step 2); the builder refuses
+   weights without the `shmr_vpeak_units='km/s'` stamp. If this clone is not a
+   sibling named `SatelliteDensityInference`, pass `--h5` and `--weights-dir`
+   to the builder:
+
+   ```bash
+   cd ../DwarfJeansAnalysis && conda activate DwarfJeans
+   for s in fattahi18 kim24 danieli23_const moster18; do
+     python scripts/build_satgen_shmr_prior_tables.py --shmr $s
+   done
+   ```
+
+   Do not pass `--only`: a full rebuild is required. Then commit the tables
+   (`data/satgen_prior`) and run DJA production for the four satgen_shmr
+   priors over all 39 dwarfs (SLURM array jobs):
+
+   ```bash
+   for s in fattahi18 kim24 danieli23_const moster18; do
+     bash scripts/submit_batch.sh --prior satgen_shmr --shmr $s
+   done
+   ```
+
+   Step 5's `Jeans_*` contours and the Fermi stages read these posteriors
+   through `SDI_DJA_RESULTS_DIR` (set it to that checkout's `results/production`).
+5. `save_contours.sh` for `Diemer` and for `mass_floor_7` (all dwarfs; the
+   `mass_floor_7` weights come from step 2, its per-dwarf half-light masses
+   from step 1, and its `rho150` array is in `sdi_satgen_catalogs.tar`; the
+   `rho30` and `M30` arrays are not read). The `Diemer` run also writes the
+   `Jeans_<prior>` contours, so with it the supplementary rmax/vmax figures
+   can be redrawn (`python python/plot_rmax_vmax.py --supplementary`; it
+   overwrites the committed PDFs in `plots/supplementary/`). Then
+   `fermi_reweighting_update.sh`, which reads the quantiles from step 4. The paper's Fermi
    figures use nine variants, which must be passed explicitly:
-   `python python/fermi_reweighting.py <dwarf_index> --legacy-version update --weights-source published --variants Jeans,Jeans_satgen,Jeans_satgen_box,Jeans_satgen_shmr_fattahi18,Jeans_satgen_shmr_kim24,Jeans_satgen_shmr_danieli23_const,Jeans_satgen_shmr_moster18,mhalf,F18_MC`
+   `python python/fermi_reweighting.py <dwarf_index> --legacy-version update --variants Jeans,Jeans_satgen,Jeans_satgen_box,Jeans_satgen_shmr_fattahi18,Jeans_satgen_shmr_kim24,Jeans_satgen_shmr_danieli23_const,Jeans_satgen_shmr_moster18,mhalf,F18_MC`
    (through the launcher, set `VARIANTS` as an environment prefix rather than
    with `sbatch --export`, which splits on commas). The six dwarfs with no
    Fermi data (indices 13, 20, 21, 23, 26, 41) fail by design. Without
    `--variants` (or `VARIANTS`) the default list also includes
    `mhalf_scatter` and `mdyn_errani`, which read
-   `paper_quantiles/galactocentric_published/mhalf_scatter/`; that cannot be
-   built from this record, so a default run fails every task before writing
-   anything.
+   `paper_quantiles/galactocentric/mhalf_scatter/`, which steps 2 and 4 build.
 6. The figure and table drivers: `python/plot_*.py` and
    `python/make_tables.py` (launchers `scripts/plot_*.sh` and
    `make_tables.sh`).
 
 ## Reproducibility notes
 
-- **Two SHMR weight draws.** The stellar-mass-conditioned quantiles, tables
-  and the figures built on them use the seeded weights, which
-  `compute_weights.py` regenerates exactly. The r_max–v_max and ρ₁₅₀–M_peak
-  contours and the Fermi recast were built from an earlier unseeded draw that
-  cannot be regenerated; it is deposited as a frozen input. Rerunning the
-  current code on it reproduced the stored Segue 1 contours and Draco
-  `mass_floor_7` weighted contours bit for bit. For the Fermi stage, Draco
-  and Antlia II were rerun with the `mhalf`, `F18` and `K24` variants; of
-  these only `mhalf` appears in the figures, and it uses no random draw. The
-  SHMR variant the figures plot, `F18_MC`, reproduces only statistically
-  (below). Other dwarfs were not individually compared, except the
-  `mass_floor_7` prior contours below. The sidecars of these products predate these
-  checks and still record `"verified": false`. Weights
-  conditioned on the half-light mass involve no randomness and are identical
-  in both.
+- **Seeded SHMR weights.** `compute_weights.py` seeds its random draws from
+  the version and dwarf index, so it regenerates the weights exactly, and
+  the quantiles, tables, contours and Fermi recast all read them. Weights
+  conditioned on the half-light mass involve no randomness. For the Fermi
+  stage, `mhalf` uses no random draw; the SHMR variant the figures plot,
+  `F18_MC`, additionally varies statistically from run to run (below).
+  The SHMR-weighted products (the F18/K24 contours, the `F18_MC` bands, the
+  `mass_floor_7` SHMR contours, and the `satgen_shmr` Jeans priors with their
+  Fermi limits) differ *systematically* from the arXiv v1 figures, not only
+  statistically: the weights are a seeded redraw, the Fattahi+18 velocity unit
+  is fixed (km/s), and stellar-mass evolution is per-halo tidal. Nothing here
+  claims agreement with the published bands.
 - **The `mass_floor_7` prior contours** (`*_unweighted` under
   `results/paper_contours/rho150_mpeak/mass_floor_7/`; the gray contours in
   the ρ₁₅₀–M_peak figures) use a host selection: keep hosts with any
@@ -256,8 +274,8 @@ code elsewhere"):
   calls matched all 43 dwarfs exactly.
 - **The Fermi Monte Carlo bands** (`*_MC` products) were drawn with a
   per-process random seed. The code now seeds them deterministically, so a
-  rerun reproduces the published bands statistically, not bit for bit. The
-  deposited `results/` products are the published draws.
+  rerun is a new statistical realization, not a bit-for-bit repeat (and the
+  SHMR-weighted bands also differ systematically, as noted above).
 - **`L_vs_Mpeak.pdf` and `L_vs_rho150.pdf`** draw their Fattahi+18 and
   Kim+24 bands with unseeded random scatter (about 0.02 dex), so a redraw
   differs slightly from the published figure, as much as two redraws differ
@@ -287,7 +305,8 @@ code elsewhere"):
 
 ## How this record was checked
 
-Before publication, from a fresh clone of the repository (with the code of
+This is the check of the v1 record, to be redone for the new version.
+Before publication of v1, from a fresh clone of the repository (with the code of
 commit ad78489; the later fetch hardening, commit 2f7dfc7, was checked by its
 unit tests, not by a rerun on the full record) holding only this record's
 archives (unpacked with `zenodo_fetch.py`) and an environment built
