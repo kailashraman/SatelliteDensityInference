@@ -1762,3 +1762,42 @@ because it enters through the sibling's output.
   that doesn't cite that artifact's stamp or build summary.
 - Any packing step that bundles such an artifact without checking the stamp
   the prose relies on.
+
+## Literature relation coded from the wrong table or a superseded version
+
+**Where:** hand-coded fits to published relations (SHMRs, mass–concentration,
+scaling relations), especially those ported from older notebooks with no
+table or equation reference beside the coefficients.
+
+**What goes wrong:** the coefficients come from a neighbouring table of the
+cited paper that parametrizes a different quantity with the same functional
+form (e.g. a star-formation efficiency fit used as a stellar-to-halo mass
+relation), or from a preprint version superseded by the published one. Mean
+and scatter can even come from different tables. The relation evaluates
+smoothly and plausibly, so nothing downstream fails; only a comparison
+against the source catches it. Units can all be right while the relation is
+off by dex in the regime of interest.
+
+**What to flag:**
+- Any literature coefficient set without a comment naming the paper, version
+  (arXiv vN or journal), table or equation, and row.
+- Mean and scatter parameters cited to different tables.
+- A citation key pointing at the journal version while the numbers match an
+  earlier preprint.
+- Ask for one spot value checked against a figure or table in the source.
+
+## Fixed upstream bug surviving in a cross-repo consumer
+
+**Where:** a fix in one repository whose outputs are read by another
+(prior tables, posterior chains, derived products built in a sibling repo
+and read back).
+
+**What goes wrong:** the fix and its local guards cover the producing repo,
+and maybe the sibling's intermediate tables, but the sibling's final products
+(posteriors fit under the old tables) are never stamped or checked. Figures
+then mix fixed and unfixed results while every local check passes.
+
+**What to flag:** any fix whose outputs cross a repo boundary. Require the
+consumer to check a stamp on the final product it reads, not only on the
+intermediate the sibling built, and require the rerun plan to order the
+sibling's rebuild before the consumer's stages.
