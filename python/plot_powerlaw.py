@@ -63,12 +63,40 @@ most-massive halo per host and additionally folds in the per-dwarf distance
 cut and mass floor -- the two do not agree, so this module does not call
 `get_mask` and reimplements cell 124's standalone mask instead.
 
+`--report` (opt-in) ports the notebook's quoted-number cells and writes
+`powerlaw_report.json` (+ .prov.json) next to the figures: cell 128 (beta
+tension, P(beta_meas > beta_SHMR) -> norm.ppf), cell 130 (rescale to
+alpha_100, `tension_sigma` Mahalanobis test over the four SHMRs of
+app:SHMR) and the alpha_100 medians (the notebook never printed alpha_100:
+cell 129 prints the un-rescaled alpha at 1 kpc; here it is 10**(log alpha
+- beta) from the rescaled samples, cell 130/131). It needs the Moster18 and
+Danieli23_const theory fits of cell 127 that the figures do not use.
+`--variant` ports the notebook's sample toggles (the `continue` filters of
+cell 126 and its two commented-out exclusion blocks) for the sample-variant
+betas in sec:vcirc_rhalf; a variant run writes only a report, never figures.
+Cell 127's seed is the same for every fit, so reports are reproducible only
+under the pinned environment (see above). The pure-math pieces live in
+`powerlaw_stats.py` (numpy/scipy only).
+
+NOT ported: the abstract's "~2.4sigma across all systematic variations" has no
+producer, in the notebook or here. Only the fiducial K24 beta tension is 2.4
+sigma (per the notebook's stored outputs, the variants span ~1.0-3.4); only Diemer has vcirc/massProfile inputs,
+so no other version can be run either.
+
+Order before a live `--report` run (it reads the products of all three, and
+must run WITHOUT bypassing `provenance.assert_single_version`, which rejects
+stale mixes): compute_weights -> compute_quantiles (Diemer) ->
+vcirc_scatter_300pc + concat_vcirc_scatter_300pc. Pre-fix stored scatter
+sidecars carry no `mstar_evolution` and fail that guard until regenerated.
+
 config constants reused: config.PAPER_MASSPROFILE_DIR, config.WEIGHTS_DIR,
 config.PAPER_QUANTILES_DIR, config.VCIRC_SCATTER_DIR, config.PLOTS_DIR. No new
 config constant was needed.
 """
 import argparse
+import json
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -86,6 +114,8 @@ import corner
 
 import config
 import provenance
+from powerlaw_stats import (VARIANTS, MSTAR_WEIGHT_IDX, EXTRA_SHMRS, include_dwarf,
+                            rescale_to_100pc as _rescale_to_100pc, make_report)
 import Jdata as obs
 import halo_weights
 import dwarf_categories as dc
@@ -163,15 +193,17 @@ def _weighted_median_per_r(profile, weights):
     return medians
 
 
-def _collect_data(version):
+def _collect_data(version, variant='fiducial', extra_shmrs=False):
     """Cell 126, narrowed to the Fattahi18/Kim24 theory curves and the
     measured Vcirc-rhalf data -- see the module docstring for what was
-    dropped (Moster18/Danieli23_const feed no output of this step)."""
+    dropped (Moster18/Danieli23_const feed no figure of this step; they are
+    collected only when `extra_shmrs`, for `--report`)."""
     mask = _lmc_mask(version)
     r_grid, vcircProfile, vcirc_median_interp, massprofile_path = _load_satgen_curve(version, mask)
 
-    FATTAHI_W_IDX, KIM_W_IDX = 3, 9  # mstar_weights index
-    FATTAHI_IDX, KIM_IDX = 4, 10  # dispersion_quantiles index (= 1 + mstar_weights index)
+    FATTAHI_W_IDX, KIM_W_IDX = MSTAR_WEIGHT_IDX['Fattahi18'], MSTAR_WEIGHT_IDX['Kim24']
+    # dispersion_quantiles column 0 is M1/2, so SHMR columns are offset by one.
+    FATTAHI_IDX, KIM_IDX = 1 + FATTAHI_W_IDX, 1 + KIM_W_IDX
 
     scatter_f_path = config.VCIRC_SCATTER_DIR / version / 'Fattahi18' / 'scatter_300pc.txt'
     scatter_k_path = config.VCIRC_SCATTER_DIR / version / 'Kim24' / 'scatter_300pc.txt'
@@ -184,12 +216,21 @@ def _collect_data(version):
     ys_f, log_yerr_f = [], []
     ys_k, log_yerr_k = [], []
     log_vmed_f_per_dwarf, log_vmed_k_per_dwarf = [], []
+    dwarfs_used = []
     inputs = [massprofile_path, scatter_f_path, scatter_k_path]
 
+    extra = {}
+    if extra_shmrs:
+        for key, shmr in EXTRA_SHMRS.items():
+            path = config.VCIRC_SCATTER_DIR / version / shmr / 'scatter_300pc.txt'
+            df = pd.read_csv(path, comment='#')
+            extra[key] = dict(sigma=dict(zip(df['dwarf_name'], df['sigma_dex'])),
+                              log_yerr=[], log_vmed=[])
+            inputs.append(path)
+
     for name in dc.dwarf_names:
-        if name in dc.dwarf_names[dc.problem_idcs]:
-            continue
-        if name in dc.dwarf_names[dc.classical_idcs]:
+        if not include_dwarf(name, variant, dc.dwarf_names[dc.problem_idcs],
+                             dc.dwarf_names[dc.classical_idcs]):
             continue
 
         dwarf = obs.Dwarf(name)
@@ -227,6 +268,14 @@ def _collect_data(version):
         log_vmed_f_per_dwarf.append(np.log10(vmed_f))
         log_vmed_k_per_dwarf.append(np.log10(vmed_k))
 
+        for key, shmr in (EXTRA_SHMRS.items() if extra_shmrs else ()):
+            w_x = weights_file['mstar_weights'][MSTAR_WEIGHT_IDX[shmr]][mask]
+            vmed_x = _weighted_median_per_r(vcircProfile, w_x)
+            vmed_x = np.where(vmed_x > 0, vmed_x, np.nan)
+            extra[key]['log_vmed'].append(np.log10(vmed_x))
+            extra[key]['log_yerr'].append(extra[key]['sigma'][name])
+
+        dwarfs_used.append(name)
         xs.append(x)
         ys.append(y)
         log_xerr_list.append(log_xerr_i)
@@ -252,7 +301,12 @@ def _collect_data(version):
     log_vmed_f_per_dwarf = np.array(log_vmed_f_per_dwarf)
     log_vmed_k_per_dwarf = np.array(log_vmed_k_per_dwarf)
 
+    for key in extra:
+        extra[key] = dict(log_yerr=np.array(extra[key]['log_yerr']),
+                          log_vmed_per_dwarf=np.array(extra[key]['log_vmed']))
+
     return dict(
+        extra=extra, dwarfs=dwarfs_used,
         xs=xs, ys=ys, log_x=log_x, log_y=log_y, log_xerr=log_xerr, log_yerr=log_yerr,
         log_yerr_f=log_yerr_f, log_yerr_k=log_yerr_k,
         log_vmed_f_per_dwarf=log_vmed_f_per_dwarf, log_vmed_k_per_dwarf=log_vmed_k_per_dwarf,
@@ -342,13 +396,6 @@ def _fit_pymc_theory(log_x, log_xerr, log_yerr, log_vmed_grid, log_r_grid, label
     sigma_int_s = 10 ** trace.posterior['log_sigma_int'].values.flatten()
     flat = np.column_stack([log_alpha_s, beta_s, sigma_int_s])
     return flat, summary
-
-
-def _rescale_to_100pc(flat):
-    """Cells 130/131: log alpha_100 = log alpha + beta * log10(0.1) = log alpha - beta."""
-    out = flat.copy()
-    out[:, 0] = flat[:, 0] - flat[:, 1]
-    return out
 
 
 def make_posteriors_figure(flat_m, flat_f, flat_k, out_dir):
@@ -469,9 +516,20 @@ def make_fit_figure(data, flat_m, flat_f, flat_k, out_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--version', default=VERSION)
+    parser.add_argument('--report', action='store_true',
+                        help='also fit Moster18/Danieli23 and write powerlaw_report.json '
+                             '(beta tension, alpha_100, Mahalanobis test)')
+    parser.add_argument('--variant', default='fiducial', choices=list(VARIANTS),
+                        help='sample variant (cell 126 toggles); anything but fiducial '
+                             'writes only powerlaw_report_<variant>.json and needs --report')
+    parser.add_argument('--out-dir', default=None,
+                        help='output directory (default plots/powerlaw)')
     args = parser.parse_args()
+    if args.variant != 'fiducial' and not args.report:
+        parser.error('--variant other than fiducial requires --report')
 
-    data = _collect_data(args.version)
+    data = _collect_data(args.version, variant=args.variant,
+                         extra_shmrs=args.report and args.variant == 'fiducial')
     log_r_grid = np.log10(data['r_grid']).astype('float64')
 
     flat_m, summary_m = _fit_pymc(data['log_x'], data['log_y'], data['log_xerr'],
@@ -486,8 +544,14 @@ def main():
         'fattahi18': _summary_dict(summary_f),
         'kim24': _summary_dict(summary_k),
     }
+    fits = {'measured': flat_m, 'Fattahi18': flat_f, 'Kim24': flat_k}
+    for key, ex in data['extra'].items():
+        fit, summary = _fit_pymc_theory(data['log_x'], data['log_xerr'], ex['log_yerr'],
+                                        ex['log_vmed_per_dwarf'], log_r_grid, label=key)
+        fits[key] = fit
+        diagnostics[key] = _summary_dict(summary)
 
-    out_dir = config.PLOTS_DIR / 'powerlaw'
+    out_dir = (config.PLOTS_DIR / 'powerlaw') if args.out_dir is None else Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     inputs = [config.h5_path(args.version)] + data['inputs']
@@ -500,6 +564,21 @@ def main():
         package_versions=PACKAGE_VERSIONS,
         sampler_diagnostics=diagnostics,
     )
+
+    if args.report:
+        report = make_report(fits)
+        report_name = ('powerlaw_report.json' if args.variant == 'fiducial'
+                       else f'powerlaw_report_{args.variant}.json')
+        report_path = out_dir / report_name
+        text = json.dumps(report, indent=2, allow_nan=False)  # fail before writing
+        report_path.write_text(text)
+        provenance.figure_manifest(report_path, 'python/plot_powerlaw.py', inputs,
+                                   version=args.version, variant=args.variant,
+                                   dwarfs=data['dwarfs'], **manifest_extra)
+        print(text)
+        print('wrote', report_path)
+        if args.variant != 'fiducial':
+            return
 
     posteriors_path = make_posteriors_figure(flat_m, flat_f, flat_k, out_dir)
     provenance.figure_manifest(posteriors_path, 'python/plot_powerlaw.py', inputs,

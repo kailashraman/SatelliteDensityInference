@@ -76,3 +76,15 @@ def test_mdyn_errani_lands_in_column_21():
     only in the mhalf_scatter-version quantiles file."""
     names = _extract_shmr_names(COMPUTE_QUANTILES)
     assert 1 + 2 * len(names) == 21
+
+
+def test_powerlaw_stats_mstar_weight_indices_match_shmr_names():
+    """plot_powerlaw's --report reads mstar_weights[idx] with these literals
+    (notebook cell 126); they must be the SHMR_names positions."""
+    import sys
+    sys.path.insert(0, str(REPO_ROOT / 'python'))
+    import powerlaw_stats
+    names = _extract_shmr_names(COMPUTE_WEIGHTS)
+    for shmr, idx in powerlaw_stats.MSTAR_WEIGHT_IDX.items():
+        assert names[idx] == shmr
+    assert set(powerlaw_stats.EXTRA_SHMRS.values()) <= set(powerlaw_stats.MSTAR_WEIGHT_IDX)
