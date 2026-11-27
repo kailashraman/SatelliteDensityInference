@@ -19,7 +19,7 @@ and Jeans overlay are otherwise character-identical to upstream:
 
   * Output basenames gain an `rmax_vmax_` prefix (upstream saved bare
     `{name}{suffix}.pdf`); the .tex includegraphics calls need
-    `rmax_vmax_<dwarf>_{no,with}_Jeans.pdf`.
+    `rmax_vmax_<dwarf>_{no,with}_Jeans.pdf` (dwarf spaces as underscores).
   * Dropped: `jval_grid`, `cV_grid`, `rho150_grid` (and the `d`, `psimax`,
     and first-pass `rs_grid`/`a_grid` that only fed them) and the unused
     `mean_level`. Traced through upstream's control flow: `rs_grid` and
@@ -304,7 +304,8 @@ def plot_dwarf(name, no_jeans, version=VERSION, redshift=REDSHIFT, argv=None,
     suffix = '_no_Jeans' if no_jeans else '_with_Jeans'
     out_dir = out_dir if out_dir is not None else config.PLOTS_DIR / 'rmax_vmax'
     out_dir.mkdir(parents=True, exist_ok=True)
-    fname = f'rmax_vmax_{name}{suffix}.pdf' if prefix else f'{name}{suffix}.pdf'
+    stem = config.plot_basename(name)
+    fname = f'rmax_vmax_{stem}{suffix}.pdf' if prefix else f'{stem}{suffix}.pdf'
     out_path = out_dir / fname
     plt.savefig(out_path)
     plt.close(fig)
@@ -329,7 +330,7 @@ def main():
     parser.add_argument('--supplementary', action='store_true',
                         help='Produce BOTH the no_Jeans and with_Jeans variants for every '
                              'dwarf in dwarf_categories.idcs (the 39-dwarf paper sample), '
-                             "written to plots/supplementary/rmax_vmax/<dwarf>_{no,with}_"
+                             "written to plots/supplementary/rmax_vmax/rmax_vmax_<dwarf_with_underscores>_{no,with}_"
                              'Jeans.pdf instead of the four draft figures. Ignores any '
                              'positional dwarf args and --no-jeans. A dwarf missing required '
                              'contour files is reported, not silently skipped, and the '

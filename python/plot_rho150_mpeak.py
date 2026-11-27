@@ -4,9 +4,9 @@ Migrated from ../SatGen_Dwarf/jupyter/PaperPlots.ipynb cell 198 (the
 per-dwarf plotting loop), which consumes the NFW helpers defined in cells
 196-197 -- already lifted into nfw.py, imported here rather than re-pasted.
 Draft target: drafts_temp/temp_part1.tex's fig:rho150_vs_Mpeak
-(``rho150_mpeak_Draco.pdf``, ``rho150_mpeak_Segue 1.pdf``,
-``rho150_mpeak_Hydrus I.pdf`` -- dwarf names contain spaces and are kept
-verbatim, matching the .tex \\includegraphics basenames).
+(``rho150_mpeak_Draco.pdf``, ``rho150_mpeak_Segue_1.pdf``,
+``rho150_mpeak_Hydrus_I.pdf`` -- spaces in dwarf names become underscores
+in plots/ basenames, matching the journal draft's \\includegraphics names).
 
 Scope decisions flagged, not made silently:
 
@@ -262,7 +262,8 @@ def make_figure(dwarf, version, grid, h5_inputs, out_dir=None, prefix=True):
 
     out_dir = out_dir if out_dir is not None else config.PLOTS_DIR / 'rho150_mpeak'
     out_dir.mkdir(parents=True, exist_ok=True)
-    fname = f'rho150_mpeak_{dwarf}.pdf' if prefix else f'{dwarf}.pdf'
+    stem = config.plot_basename(dwarf)
+    fname = f'rho150_mpeak_{stem}.pdf' if prefix else f'{stem}.pdf'
     out_path = out_dir / fname
     plt.savefig(out_path)
     plt.close(fig)

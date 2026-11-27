@@ -267,3 +267,45 @@ def test_relative_dja_override_is_resolved_once(tmp_path):
         cwd=str(tmp_path), capture_output=True, text=True, env=env)
     assert result.returncode == 0, result.stderr
     assert Path(result.stdout.strip()) == (tmp_path / 'rel' / 'production').resolve()
+
+
+def test_plot_basename_replaces_spaces():
+    assert config.plot_basename('Ursa Major II') == 'Ursa_Major_II'
+    assert config.plot_basename('Segue 1') == 'Segue_1'
+    assert config.plot_basename('Draco') == 'Draco'
+
+
+def test_plot_drivers_build_basenames_with_helper():
+    """The two drivers that embed a dwarf name in a plots/ basename must route
+    it through config.plot_basename, never the raw name."""
+    import re
+    from pathlib import Path
+    root = Path(config.__file__).parent
+    for mod, pat in (('plot_rho150_mpeak.py', r"f'rho150_mpeak_\{(\w+)\}"),
+                     ('plot_rmax_vmax.py', r"f'rmax_vmax_\{(\w+)\}")):
+        src = (root / mod).read_text()
+        var = re.search(pat, src).group(1)
+        assert var == 'stem', f'{mod} builds a plots/ basename from {var!r}'
+        assert 'stem = config.plot_basename(' in src
+
+
+def test_no_spaced_basenames_under_plots():
+    from pathlib import Path
+    plots = Path(config.PLOTS_DIR)
+    bad = [p for p in plots.rglob('*')
+           if ' ' in p.name and '.ipynb_checkpoints' not in p.parts]
+    assert not bad, f'plots/ basenames must use underscores: {bad[:5]}'
+
+
+def test_journal_draft_basenames_are_literal_underscored():
+    """figure_registry normalizes spaces for the older arXiv drafts, so the
+    authoritative journal draft's literal spelling is pinned here."""
+    import pytest
+    from pathlib import Path
+    tex = Path(config.DRAFTS_DIR) / 'temp_part1_journal.tex'
+    if not tex.exists():
+        pytest.skip('drafts_temp/ snapshot not present')
+    names = re.findall(r'\\includegraphics(?:\[[^\]]*\])?\{([^}]*)\}', tex.read_text())
+    assert names
+    spaced = [n for n in names if ' ' in n.rsplit('/', 1)[-1]]
+    assert not spaced, spaced

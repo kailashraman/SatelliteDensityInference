@@ -105,7 +105,9 @@ packing and upload tools; a user does not need them.
   `Zhao`, `m2e12`, `Diemer_0p12`, `mass_floor_7`, and reweighting variants such
   as `lmc`). Mixing versions corrupts results silently.
 - **Dwarf names contain spaces** (`Ursa Major II`, `Segue 1`) and appear
-  verbatim in filenames. Quote paths; don't sanitize names.
+  verbatim in `data/` and `results/` filenames. Quote paths; don't sanitize
+  names there. Figure basenames under `plots/` use underscores instead
+  (`rmax_vmax_Ursa_Major_II_no_Jeans.pdf`).
 - **One SHMR weight realization.** Every stage reads the seeded
   `data/halo_weights/`, which `compute_weights.py` regenerates exactly. The
   contour and Fermi stages overwrite their products in place when rerun.

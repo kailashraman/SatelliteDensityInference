@@ -268,7 +268,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:51:14+00:00"
     },
-    "rho150_mpeak/rho150_mpeak_Hydrus I.pdf": {
+    "rho150_mpeak/rho150_mpeak_Hydrus_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -282,7 +282,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:51:17+00:00"
     },
-    "rho150_mpeak/rho150_mpeak_Segue 1.pdf": {
+    "rho150_mpeak/rho150_mpeak_Segue_1.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -296,7 +296,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:51:15+00:00"
     },
-    "rmax_vmax/rmax_vmax_Antlia II_with_Jeans.pdf": {
+    "rmax_vmax/rmax_vmax_Antlia_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -310,7 +310,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:49:57+00:00"
     },
-    "rmax_vmax/rmax_vmax_Crater II_with_Jeans.pdf": {
+    "rmax_vmax/rmax_vmax_Crater_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -324,7 +324,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:50:00+00:00"
     },
-    "rmax_vmax/rmax_vmax_Segue 1_with_Jeans.pdf": {
+    "rmax_vmax/rmax_vmax_Segue_1_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -338,7 +338,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:49:53+00:00"
     },
-    "rmax_vmax/rmax_vmax_Ursa Major II_no_Jeans.pdf": {
+    "rmax_vmax/rmax_vmax_Ursa_Major_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -450,7 +450,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T20:39:00+00:00"
     },
-    "supplementary/rho150_mpeak/Antlia II.pdf": {
+    "supplementary/rho150_mpeak/Antlia_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -464,7 +464,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:13+00:00"
     },
-    "supplementary/rho150_mpeak/Aquarius II.pdf": {
+    "supplementary/rho150_mpeak/Aquarius_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -478,7 +478,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:22+00:00"
     },
-    "supplementary/rho150_mpeak/Bootes I.pdf": {
+    "supplementary/rho150_mpeak/Bootes_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -492,7 +492,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:54+00:00"
     },
-    "supplementary/rho150_mpeak/Bootes II.pdf": {
+    "supplementary/rho150_mpeak/Bootes_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -506,7 +506,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:28+00:00"
     },
-    "supplementary/rho150_mpeak/Bootes III.pdf": {
+    "supplementary/rho150_mpeak/Bootes_III.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -520,7 +520,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:57+00:00"
     },
-    "supplementary/rho150_mpeak/Canes Venatici I.pdf": {
+    "supplementary/rho150_mpeak/Canes_Venatici_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -534,7 +534,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:08+00:00"
     },
-    "supplementary/rho150_mpeak/Canes Venatici II.pdf": {
+    "supplementary/rho150_mpeak/Canes_Venatici_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -547,34 +547,6 @@
       "script": "python/plot_rho150_mpeak.py",
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:36+00:00"
-    },
-    "supplementary/rho150_mpeak/Carina II.pdf": {
-      "dja_dir": null,
-      "dja_prior": null,
-      "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
-      "git_dirty": true,
-      "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
-      "lvdb_version": "v1.0.5",
-      "n_dja_files": 0,
-      "n_inputs": 6,
-      "satgen_version": "mass_floor_7",
-      "script": "python/plot_rho150_mpeak.py",
-      "sim_version": "mass_floor_7",
-      "written_utc": "2026-08-04T21:57:43+00:00"
-    },
-    "supplementary/rho150_mpeak/Carina III.pdf": {
-      "dja_dir": null,
-      "dja_prior": null,
-      "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
-      "git_dirty": true,
-      "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
-      "lvdb_version": "v1.0.5",
-      "n_dja_files": 0,
-      "n_inputs": 6,
-      "satgen_version": "mass_floor_7",
-      "script": "python/plot_rho150_mpeak.py",
-      "sim_version": "mass_floor_7",
-      "written_utc": "2026-08-04T21:57:11+00:00"
     },
     "supplementary/rho150_mpeak/Carina.pdf": {
       "dja_dir": null,
@@ -590,7 +562,35 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:05+00:00"
     },
-    "supplementary/rho150_mpeak/Centaurus I.pdf": {
+    "supplementary/rho150_mpeak/Carina_II.pdf": {
+      "dja_dir": null,
+      "dja_prior": null,
+      "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
+      "git_dirty": true,
+      "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
+      "lvdb_version": "v1.0.5",
+      "n_dja_files": 0,
+      "n_inputs": 6,
+      "satgen_version": "mass_floor_7",
+      "script": "python/plot_rho150_mpeak.py",
+      "sim_version": "mass_floor_7",
+      "written_utc": "2026-08-04T21:57:43+00:00"
+    },
+    "supplementary/rho150_mpeak/Carina_III.pdf": {
+      "dja_dir": null,
+      "dja_prior": null,
+      "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
+      "git_dirty": true,
+      "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
+      "lvdb_version": "v1.0.5",
+      "n_dja_files": 0,
+      "n_inputs": 6,
+      "satgen_version": "mass_floor_7",
+      "script": "python/plot_rho150_mpeak.py",
+      "sim_version": "mass_floor_7",
+      "written_utc": "2026-08-04T21:57:11+00:00"
+    },
+    "supplementary/rho150_mpeak/Centaurus_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -604,7 +604,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:41+00:00"
     },
-    "supplementary/rho150_mpeak/Coma Berenices.pdf": {
+    "supplementary/rho150_mpeak/Coma_Berenices.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -618,7 +618,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:38+00:00"
     },
-    "supplementary/rho150_mpeak/Crater II.pdf": {
+    "supplementary/rho150_mpeak/Crater_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -646,7 +646,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:00+00:00"
     },
-    "supplementary/rho150_mpeak/Eridanus II.pdf": {
+    "supplementary/rho150_mpeak/Eridanus_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -660,7 +660,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:55+00:00"
     },
-    "supplementary/rho150_mpeak/Eridanus IV.pdf": {
+    "supplementary/rho150_mpeak/Eridanus_IV.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -674,7 +674,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:39+00:00"
     },
-    "supplementary/rho150_mpeak/Grus I.pdf": {
+    "supplementary/rho150_mpeak/Grus_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -702,7 +702,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:51+00:00"
     },
-    "supplementary/rho150_mpeak/Horologium I.pdf": {
+    "supplementary/rho150_mpeak/Horologium_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -716,7 +716,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:15+00:00"
     },
-    "supplementary/rho150_mpeak/Hydrus I.pdf": {
+    "supplementary/rho150_mpeak/Hydrus_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -730,7 +730,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:34+00:00"
     },
-    "supplementary/rho150_mpeak/Leo I.pdf": {
+    "supplementary/rho150_mpeak/Leo_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -744,7 +744,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:03+00:00"
     },
-    "supplementary/rho150_mpeak/Leo II.pdf": {
+    "supplementary/rho150_mpeak/Leo_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -758,7 +758,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:58+00:00"
     },
-    "supplementary/rho150_mpeak/Leo IV.pdf": {
+    "supplementary/rho150_mpeak/Leo_IV.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -772,7 +772,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:49+00:00"
     },
-    "supplementary/rho150_mpeak/Leo V.pdf": {
+    "supplementary/rho150_mpeak/Leo_V.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -786,7 +786,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:31+00:00"
     },
-    "supplementary/rho150_mpeak/Leo VI.pdf": {
+    "supplementary/rho150_mpeak/Leo_VI.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -800,7 +800,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:18+00:00"
     },
-    "supplementary/rho150_mpeak/Pegasus III.pdf": {
+    "supplementary/rho150_mpeak/Pegasus_III.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -814,7 +814,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:44+00:00"
     },
-    "supplementary/rho150_mpeak/Pegasus IV.pdf": {
+    "supplementary/rho150_mpeak/Pegasus_IV.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -828,7 +828,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:33+00:00"
     },
-    "supplementary/rho150_mpeak/Pisces II.pdf": {
+    "supplementary/rho150_mpeak/Pisces_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -842,7 +842,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:16+00:00"
     },
-    "supplementary/rho150_mpeak/Reticulum II.pdf": {
+    "supplementary/rho150_mpeak/Reticulum_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -870,7 +870,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:01+00:00"
     },
-    "supplementary/rho150_mpeak/Segue 1.pdf": {
+    "supplementary/rho150_mpeak/Segue_1.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -898,7 +898,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:09+00:00"
     },
-    "supplementary/rho150_mpeak/Tucana II.pdf": {
+    "supplementary/rho150_mpeak/Tucana_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -912,7 +912,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:23+00:00"
     },
-    "supplementary/rho150_mpeak/Tucana IV.pdf": {
+    "supplementary/rho150_mpeak/Tucana_IV.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -926,7 +926,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:47+00:00"
     },
-    "supplementary/rho150_mpeak/Tucana V.pdf": {
+    "supplementary/rho150_mpeak/Tucana_V.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -940,7 +940,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:13+00:00"
     },
-    "supplementary/rho150_mpeak/Ursa Major I.pdf": {
+    "supplementary/rho150_mpeak/Ursa_Major_I.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -954,7 +954,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:52+00:00"
     },
-    "supplementary/rho150_mpeak/Ursa Major II.pdf": {
+    "supplementary/rho150_mpeak/Ursa_Major_II.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -968,7 +968,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:46+00:00"
     },
-    "supplementary/rho150_mpeak/Ursa Minor.pdf": {
+    "supplementary/rho150_mpeak/Ursa_Minor.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -982,7 +982,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:58:06+00:00"
     },
-    "supplementary/rho150_mpeak/Willman 1.pdf": {
+    "supplementary/rho150_mpeak/Willman_1.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -996,7 +996,7 @@
       "sim_version": "mass_floor_7",
       "written_utc": "2026-08-04T21:57:26+00:00"
     },
-    "supplementary/rmax_vmax/Antlia II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Antlia_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1010,7 +1010,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:44+00:00"
     },
-    "supplementary/rmax_vmax/Antlia II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Antlia_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1024,7 +1024,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:41+00:00"
     },
-    "supplementary/rmax_vmax/Aquarius II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Aquarius_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1038,7 +1038,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:49+00:00"
     },
-    "supplementary/rmax_vmax/Aquarius II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Aquarius_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1052,7 +1052,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:47+00:00"
     },
-    "supplementary/rmax_vmax/Bootes III_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Bootes_III_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1066,7 +1066,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:49+00:00"
     },
-    "supplementary/rmax_vmax/Bootes III_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Bootes_III_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1080,7 +1080,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:46+00:00"
     },
-    "supplementary/rmax_vmax/Bootes II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Bootes_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1094,7 +1094,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:11+00:00"
     },
-    "supplementary/rmax_vmax/Bootes II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Bootes_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1108,7 +1108,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:08+00:00"
     },
-    "supplementary/rmax_vmax/Bootes I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Bootes_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1122,7 +1122,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:38+00:00"
     },
-    "supplementary/rmax_vmax/Bootes I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Bootes_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1136,7 +1136,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:36+00:00"
     },
-    "supplementary/rmax_vmax/Canes Venatici II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Canes_Venatici_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1150,7 +1150,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:38+00:00"
     },
-    "supplementary/rmax_vmax/Canes Venatici II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Canes_Venatici_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1164,7 +1164,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:35+00:00"
     },
-    "supplementary/rmax_vmax/Canes Venatici I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Canes_Venatici_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1178,7 +1178,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:27+00:00"
     },
-    "supplementary/rmax_vmax/Canes Venatici I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Canes_Venatici_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1192,7 +1192,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:25+00:00"
     },
-    "supplementary/rmax_vmax/Carina III_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Carina_III_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1206,7 +1206,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:16+00:00"
     },
-    "supplementary/rmax_vmax/Carina III_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Carina_III_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1220,7 +1220,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:13+00:00"
     },
-    "supplementary/rmax_vmax/Carina II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Carina_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1234,7 +1234,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:00+00:00"
     },
-    "supplementary/rmax_vmax/Carina II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Carina_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1276,7 +1276,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:14+00:00"
     },
-    "supplementary/rmax_vmax/Centaurus I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Centaurus_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1290,7 +1290,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:54+00:00"
     },
-    "supplementary/rmax_vmax/Centaurus I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Centaurus_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1304,7 +1304,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:52+00:00"
     },
-    "supplementary/rmax_vmax/Coma Berenices_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Coma_Berenices_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1318,7 +1318,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:43+00:00"
     },
-    "supplementary/rmax_vmax/Coma Berenices_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Coma_Berenices_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1332,7 +1332,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:41+00:00"
     },
-    "supplementary/rmax_vmax/Crater II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Crater_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1346,7 +1346,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:38+00:00"
     },
-    "supplementary/rmax_vmax/Crater II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Crater_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1388,7 +1388,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:57+00:00"
     },
-    "supplementary/rmax_vmax/Eridanus II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Eridanus_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1402,7 +1402,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:44+00:00"
     },
-    "supplementary/rmax_vmax/Eridanus II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Eridanus_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1416,7 +1416,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:41+00:00"
     },
-    "supplementary/rmax_vmax/Eridanus IV_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Eridanus_IV_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1430,7 +1430,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:49+00:00"
     },
-    "supplementary/rmax_vmax/Eridanus IV_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Eridanus_IV_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1444,7 +1444,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:46+00:00"
     },
-    "supplementary/rmax_vmax/Grus I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Grus_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1458,7 +1458,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:44+00:00"
     },
-    "supplementary/rmax_vmax/Grus I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Grus_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1500,7 +1500,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:25+00:00"
     },
-    "supplementary/rmax_vmax/Horologium I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Horologium_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1514,7 +1514,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:27+00:00"
     },
-    "supplementary/rmax_vmax/Horologium I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Horologium_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1528,7 +1528,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:25+00:00"
     },
-    "supplementary/rmax_vmax/Hydrus I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Hydrus_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1542,7 +1542,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:33+00:00"
     },
-    "supplementary/rmax_vmax/Hydrus I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Hydrus_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1556,7 +1556,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:30+00:00"
     },
-    "supplementary/rmax_vmax/Leo II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1570,7 +1570,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:54+00:00"
     },
-    "supplementary/rmax_vmax/Leo II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1584,7 +1584,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:52+00:00"
     },
-    "supplementary/rmax_vmax/Leo IV_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_IV_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1598,7 +1598,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:22+00:00"
     },
-    "supplementary/rmax_vmax/Leo IV_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_IV_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1612,7 +1612,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:19+00:00"
     },
-    "supplementary/rmax_vmax/Leo I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1626,7 +1626,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:11+00:00"
     },
-    "supplementary/rmax_vmax/Leo I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1640,7 +1640,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:08+00:00"
     },
-    "supplementary/rmax_vmax/Leo VI_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_VI_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1654,7 +1654,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:38+00:00"
     },
-    "supplementary/rmax_vmax/Leo VI_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_VI_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1668,7 +1668,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:36+00:00"
     },
-    "supplementary/rmax_vmax/Leo V_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_V_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1682,7 +1682,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:22+00:00"
     },
-    "supplementary/rmax_vmax/Leo V_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Leo_V_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1696,7 +1696,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:19+00:00"
     },
-    "supplementary/rmax_vmax/Pegasus III_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Pegasus_III_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1710,7 +1710,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:05+00:00"
     },
-    "supplementary/rmax_vmax/Pegasus III_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Pegasus_III_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1724,7 +1724,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:03+00:00"
     },
-    "supplementary/rmax_vmax/Pegasus IV_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Pegasus_IV_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1738,7 +1738,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:27+00:00"
     },
-    "supplementary/rmax_vmax/Pegasus IV_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Pegasus_IV_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1752,7 +1752,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:25+00:00"
     },
-    "supplementary/rmax_vmax/Pisces II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Pisces_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1766,7 +1766,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:33+00:00"
     },
-    "supplementary/rmax_vmax/Pisces II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Pisces_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1780,7 +1780,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:30+00:00"
     },
-    "supplementary/rmax_vmax/Reticulum II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Reticulum_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1794,7 +1794,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:16+00:00"
     },
-    "supplementary/rmax_vmax/Reticulum II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Reticulum_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1836,7 +1836,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:03+00:00"
     },
-    "supplementary/rmax_vmax/Segue 1_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Segue_1_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1850,7 +1850,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:00+00:00"
     },
-    "supplementary/rmax_vmax/Segue 1_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Segue_1_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1892,7 +1892,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:30+00:00"
     },
-    "supplementary/rmax_vmax/Tucana II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Tucana_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1906,7 +1906,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:55+00:00"
     },
-    "supplementary/rmax_vmax/Tucana II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Tucana_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1920,7 +1920,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:52+00:00"
     },
-    "supplementary/rmax_vmax/Tucana IV_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Tucana_IV_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1934,7 +1934,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:16+00:00"
     },
-    "supplementary/rmax_vmax/Tucana IV_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Tucana_IV_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1948,7 +1948,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:13+00:00"
     },
-    "supplementary/rmax_vmax/Tucana V_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Tucana_V_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1962,7 +1962,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:22+00:00"
     },
-    "supplementary/rmax_vmax/Tucana V_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Tucana_V_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1976,7 +1976,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:52:19+00:00"
     },
-    "supplementary/rmax_vmax/Ursa Major II_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Ursa_Major_II_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -1990,7 +1990,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:10+00:00"
     },
-    "supplementary/rmax_vmax/Ursa Major II_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Ursa_Major_II_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -2004,7 +2004,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:08+00:00"
     },
-    "supplementary/rmax_vmax/Ursa Major I_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Ursa_Major_I_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -2018,7 +2018,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:33+00:00"
     },
-    "supplementary/rmax_vmax/Ursa Major I_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Ursa_Major_I_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -2032,7 +2032,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:54:30+00:00"
     },
-    "supplementary/rmax_vmax/Ursa Minor_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Ursa_Minor_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -2046,7 +2046,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:22+00:00"
     },
-    "supplementary/rmax_vmax/Ursa Minor_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Ursa_Minor_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -2060,7 +2060,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:55:19+00:00"
     },
-    "supplementary/rmax_vmax/Willman 1_no_Jeans.pdf": {
+    "supplementary/rmax_vmax/Willman_1_no_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
@@ -2074,7 +2074,7 @@
       "sim_version": "Diemer",
       "written_utc": "2026-08-04T21:53:05+00:00"
     },
-    "supplementary/rmax_vmax/Willman 1_with_Jeans.pdf": {
+    "supplementary/rmax_vmax/Willman_1_with_Jeans.pdf": {
       "dja_dir": null,
       "dja_prior": null,
       "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",

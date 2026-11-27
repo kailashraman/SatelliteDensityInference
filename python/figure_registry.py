@@ -5,7 +5,7 @@
 across the two drafts (temp_part1.tex then temp_part2.tex). The
 `SatGen_take2/` prefix on `\\includegraphics` paths is the paper build tree,
 not a directory in this repository, so only the basename is kept; dwarf
-names contain spaces and are kept verbatim, not sanitised.
+names appear with underscores in the basenames (as the drafts spell them).
 
 `REGISTRY` and `TABLE_REGISTRY` map each basename to the python/ module that
 produces it. All 34 figures and both tables are now mapped.
@@ -47,7 +47,9 @@ def _parse_tex_names():
     for tex_path in tex_paths:
         text = tex_path.read_text()
         for match in _INCLUDEGRAPHICS.finditer(text):
-            name = match.group(1).rsplit('/', 1)[-1]
+            # Older drafts spell dwarf names with spaces; plots/ basenames
+            # use underscores (config.plot_basename).
+            name = match.group(1).rsplit('/', 1)[-1].replace(' ', '_')
             if name not in figures:
                 figures.append(name)
         for match in _INPUT.finditer(text):
@@ -94,20 +96,20 @@ for _name in ('fermi_reweighting_all_priors.pdf', 'fermi_reweighting_SHMRs.pdf',
               'fermi_reweighting_prior_envelope.pdf', 'fermi_reweighting_MC.pdf'):
     REGISTRY[_name] = 'plot_fermi_reweighting'
 
-# Step 13: the rmax/vmax figures (python/plot_rmax_vmax.py). Dwarf names keep
-# their spaces -- these basenames are what the .tex references verbatim.
-for _name in ('rmax_vmax_Ursa Major II_no_Jeans.pdf',
-              'rmax_vmax_Segue 1_with_Jeans.pdf',
-              'rmax_vmax_Antlia II_with_Jeans.pdf',
-              'rmax_vmax_Crater II_with_Jeans.pdf'):
+# Step 13: the rmax/vmax figures (python/plot_rmax_vmax.py). Dwarf-name spaces
+# are underscores in plots/ basenames (config.plot_basename).
+for _name in ('rmax_vmax_Ursa_Major_II_no_Jeans.pdf',
+              'rmax_vmax_Segue_1_with_Jeans.pdf',
+              'rmax_vmax_Antlia_II_with_Jeans.pdf',
+              'rmax_vmax_Crater_II_with_Jeans.pdf'):
     REGISTRY[_name] = 'plot_rmax_vmax'
 
 # Step 15: the systematics multipanel (python/plot_multipanel_systematics.py).
 REGISTRY['multipanel_systematics.pdf'] = 'plot_multipanel_systematics'
 
 # Step 18: the rho150-vs-Mpeak figures (python/plot_rho150_mpeak.py).
-for _name in ('rho150_mpeak_Draco.pdf', 'rho150_mpeak_Segue 1.pdf',
-              'rho150_mpeak_Hydrus I.pdf'):
+for _name in ('rho150_mpeak_Draco.pdf', 'rho150_mpeak_Segue_1.pdf',
+              'rho150_mpeak_Hydrus_I.pdf'):
     REGISTRY[_name] = 'plot_rho150_mpeak'
 
 # Step 22: the appendix limit comparison (python/plot_fermi_limit_comparison.py).

@@ -52,6 +52,15 @@ if _results_override is not None and not _results_override.strip():
 RESULTS_DIR = (Path(_results_override).expanduser().resolve()
                if _results_override else REPO_ROOT / 'results')
 PLOTS_DIR = REPO_ROOT / 'plots'
+
+
+def plot_basename(dwarf):
+    """A dwarf name as it appears in a plots/ basename: spaces -> underscores
+    (the journal draft's \\includegraphics names). data/ and results/ filenames
+    keep the verbatim name; only figure outputs go through this."""
+    return dwarf.replace(' ', '_')
+
+
 DOCS_DIR = REPO_ROOT / 'docs'
 # The paper sources are not part of this repository; figure_registry parses
 # whatever snapshot is here and reports DRAFTS_AVAILABLE = False when there is
