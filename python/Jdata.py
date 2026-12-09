@@ -33,6 +33,7 @@ import scipy.interpolate as interp
 from util import quantile
 
 import config
+import provenance
 
 # DwarfJeansAnalysis posterior_samples.npz tree (one timestamped dir per
 # dwarf/prior). Replaces the legacy Pace J-Factor-Scaling chains.
@@ -484,6 +485,9 @@ class Dwarf:
         # Reset before any raise, so a failed call on a reused Dwarf cannot
         # leave the previous prior's path behind for a caller to stamp.
         self.jeans_dja_path = None
+        # Set only for satgen_shmr_* priors, after the prior-table check passes;
+        # writers copy it into their records so plot drivers can check it.
+        self.jeans_prior_table_provenance = None
         # A name with no LVDB key would otherwise fall through to NaN Jeans
         # results, which the Fermi stages silently replace with the
         # scaling-relation J.
@@ -503,13 +507,17 @@ class Dwarf:
                     f'No DwarfJeansAnalysis derived.npz for {self.name} '
                     f'(prior={dja_prior}): {candidate}')
             ps_path = candidate
-        # The DwarfJeansAnalysis file actually read for this prior, so a
-        # caller stamping the result can fingerprint the real dependency
-        # (derived.npz under DJA_RESULTS_DIR) rather than the unrelated
-        # SatGen catalog/weights this method never touches.
-        self.jeans_dja_path = ps_path
         if ps_path is not None:
             dwarf_file = np.load(ps_path)
+            if dja_prior.startswith('satgen_shmr_'):
+                self.jeans_prior_table_provenance = (
+                    provenance.require_current_shmr_prior(ps_path))
+            # The DwarfJeansAnalysis file actually read for this prior, so a
+            # caller stamping the result can fingerprint the real dependency
+            # (derived.npz under DJA_RESULTS_DIR) rather than the unrelated
+            # SatGen catalog/weights this method never touches. Set only
+            # after the prior-table check, so a refused prior leaves no path.
+            self.jeans_dja_path = ps_path
             # NFW chain: equal-weighted samples, uniform weights.
             self.jeans_rs = 10 ** dwarf_file['log10_rs']  # kpc
             self.jeans_rhos = 10 ** dwarf_file['log10_rhos']  # Msun/kpc^3

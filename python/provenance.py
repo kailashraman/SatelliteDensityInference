@@ -26,7 +26,7 @@ import os
 import subprocess
 import tempfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import numpy as np
 
@@ -356,6 +356,124 @@ def require_fattahi_kms(path, keys=('vmax_units', 'shmr_vpeak_units'),
             f"'km/s' for each); {hint}")
 
 
+def require_shmr_coefficients(path,
+                              hint='rerun compute_weights and every stage after it for this version'):
+    """Raise unless the record at `path` stamps the current SHMR coefficients.
+
+    `shmr_coefficients` (config.SHMR_COEFFICIENTS) names which SHMR
+    implementations drew the weights: Moster+18 Table 8 "All Centrals" with its
+    Eq. 25 scatter; Danieli+23 as published (ApJ v2); Behroozi+19 Table J1
+    Obs./All/Cen./Excl. at 0.3 dex; Munshi+21 and Danieli+23 assigned as
+    present-day M* (no evolved_Mstar). Products from before that stamp existed
+    used Moster+18's Table 6 (instantaneous efficiency, not an SHMR),
+    Danieli+23's arXiv v1 numbers, Behroozi+19 Obs./All/All with 0.2 dex, and
+    ran Munshi+21 / Danieli+23 through evolved_Mstar; absence of the stamp (or
+    an unstamped file) counts as a failure. Readers of the Moster18 /
+    Danieli23 / Behroozi19 / Munshi21 columns call this.
+    """
+    record = read(path) or {}
+    found = record.get('shmr_coefficients')
+    if found != config.SHMR_COEFFICIENTS:
+        raise ValueError(
+            f'{path}: shmr_coefficients={found!r}, expected '
+            f'{config.SHMR_COEFFICIENTS!r} (built before the Moster+18 / '
+            f'Danieli+23 / Behroozi+19 / Munshi+21 SHMR changes); {hint}')
+
+
+def check_prior_table_provenance(meta, where, run_dir=None):
+    """Raise unless `meta` (a DwarfJeansAnalysis satgen_shmr prior table's
+    `prior_table_provenance` dict) names weights with the current stamps.
+
+    DJA's run_production copies the stamps of the weights its prior table was
+    built from into audit.json, and reprocess carries them into derived.npz.
+    A fit against a table built from pre-fix weights (Fattahi+18 velocities in
+    kpc/Gyr, or the earlier Moster+18 / Danieli+23 / Behroozi+19 coefficients
+    or the evolved_Mstar pass over Munshi+21 / Danieli+23) is otherwise
+    indistinguishable from a current one.
+
+    With `run_dir` (the DJA run directory `<lvdb_key>/satgen_shmr_<shmr>`),
+    also refuses a record whose `prior_table_path` (repo-relative, ending
+    `/<shmr>/<lvdb_key>.npz`) names another SHMR's or another dwarf's table.
+    Returns `meta`.
+    """
+    if not isinstance(meta, dict):
+        raise ValueError(
+            f'{where}: no prior_table_provenance; it predates the stamped '
+            'DwarfJeansAnalysis prior tables. Rebuild the satgen_shmr prior '
+            'tables, rerun the fits and reprocess.')
+    expected = {'weights_shmr_vpeak_units': 'km/s',
+                'weights_shmr_coefficients': config.SHMR_COEFFICIENTS}
+    bad = {k: meta.get(k) for k, v in expected.items() if meta.get(k) != v}
+    if bad:
+        raise ValueError(
+            f'{where}: prior table built from stale weights ({bad}, expected '
+            f'{expected}). Rebuild the satgen_shmr prior tables from the '
+            'current weights, rerun the fits and reprocess.')
+    if run_dir is not None:
+        run_dir = Path(run_dir)
+        shmr = run_dir.name.removeprefix('satgen_shmr_')
+        table = PurePosixPath(str(meta.get('prior_table_path')))
+        if (not run_dir.name.startswith('satgen_shmr_')
+                or table.parent.name != shmr
+                or table.stem != run_dir.parent.name):
+            raise ValueError(
+                f'{where}: prior_table_path {meta.get("prior_table_path")!r} '
+                f'is not this run\'s table (<...>/{shmr}/{run_dir.parent.name}'
+                '.npz); the record belongs to another fit.')
+    return meta
+
+
+def require_current_shmr_prior(derived_path):
+    """Return the `prior_table_provenance` of a DJA satgen_shmr derived.npz
+    (plus an `audit_crosscheck` entry), refusing it unless its prior table was
+    built from current weights, is this run's own table, and agrees with the
+    fit's own audit.json.
+
+    Only DJA's reprocess writes derived.npz, carrying the record over from
+    audit.json. A refit that was not reprocessed leaves an old derived.npz
+    beside a new audit.json, hence the cross-check. The Zenodo deposit omits
+    audit.json, so its absence skips the cross-check (noted, and recorded as
+    `audit_crosscheck`) rather than failing.
+    """
+    derived_path = Path(derived_path)
+    run_dir = derived_path.parent
+    with np.load(derived_path, allow_pickle=False) as derived:
+        raw = (derived['prior_table_provenance'].item()
+               if 'prior_table_provenance' in derived.files else None)
+    if raw is None:
+        return check_prior_table_provenance(None, derived_path)
+    if isinstance(raw, bytes):
+        raw = raw.decode()
+    try:
+        meta = json.loads(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f'{derived_path}: unreadable prior_table_provenance ({exc})') from exc
+    check_prior_table_provenance(meta, derived_path, run_dir=run_dir)
+    audit_path = run_dir / 'audit.json'
+    if audit_path.is_file():
+        with open(audit_path) as handle:
+            audit_meta = json.load(handle).get('prior_table_provenance')
+        if audit_meta != meta:
+            raise ValueError(
+                f'{derived_path}: prior_table_provenance differs from '
+                f'{audit_path}; derived.npz predates the latest fit. Rerun '
+                'DJA reprocess.')
+        crosscheck = 'passed'
+    else:
+        crosscheck = 'skipped: no audit.json'
+        print(f'note: {derived_path}: no audit.json beside it; skipped the '
+              'derived-vs-audit prior_table_provenance cross-check')
+    return {**meta, 'audit_crosscheck': crosscheck}
+
+
+def require_current_prior_table(path):
+    """check_prior_table_provenance on the record of a product derived from a
+    satgen_shmr Jeans fit (Fermi TS grid, Jeans contour)."""
+    record = read(path) or {}
+    return check_prior_table_provenance(record.get('prior_table_provenance'), path)
+
+
 def assert_single_version(paths, expected=None):
     """Raise unless every product in `paths` came from one SatGen version.
 
@@ -395,6 +513,7 @@ def assert_single_version(paths, expected=None):
     aliased = {}
     conventions = {}
     vpeak_units = {}
+    shmr_coeffs = {}
     missing = []
     unstamped = []
     for path, record in zip(paths, records):
@@ -429,6 +548,10 @@ def assert_single_version(paths, expected=None):
             # class, as for mstar_evolution above.
             vpeak_units.setdefault(
                 record.get('shmr_vpeak_units'), []).append(str(path))
+            # Which Moster+18 / Danieli+23 coefficients drew the weights
+            # (config.SHMR_COEFFICIENTS); None for products that predate it.
+            shmr_coeffs.setdefault(
+                record.get('shmr_coefficients'), []).append(str(path))
 
     if missing:
         raise FileNotFoundError(
@@ -471,6 +594,18 @@ def assert_single_version(paths, expected=None):
             'Products stamped None predate the kpc/Gyr -> km/s fix at '
             'logMstar_Fattahi18 and carry ~2% shifted Fattahi+18 velocities. '
             'Regenerate the whole tree for this version rather than mixing.')
+    if len(shmr_coeffs) > 1:
+        detail = '\n'.join(
+            f'  {coeffs!r}: {len(files)} file(s), e.g. {files[0]}'
+            for coeffs, files in sorted(
+                shmr_coeffs.items(), key=lambda kv: str(kv[0])))
+        raise ValueError(
+            'inputs mix SHMR coefficient sets (shmr_coefficients):\n'
+            f'{detail}\n'
+            'Products stamped None predate the Moster+18 Table 8, Danieli+23 '
+            'v2, Behroozi+19 Cen. 0.3 dex and Munshi+21 / Danieli+23 z=0 '
+            'changes. Regenerate the whole tree for this version rather than '
+            'mixing.')
     if expected is not None and seen:
         found = next(iter(seen))
         resolved = config.sim_version(expected)

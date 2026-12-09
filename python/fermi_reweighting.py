@@ -400,10 +400,16 @@ for prior, outname in satgen_priors:
     TS_array = convert_sed(sed, Jfactor=pow(10, J50), sigmaJ=Jerr,
                            EWcorr='Yes', indexDMchannel=13,
                            mass_vec=mass_vec, sigmav_vec=sigmav_vec)
+    # dja_files fingerprints the derived.npz actually read; the prior-table
+    # record (satgen_shmr_* only) lets plot_fermi_reweighting refuse TS grids
+    # from fits against stale prior tables.
+    ptp = dwarf.jeans_prior_table_provenance
     record = provenance.stamp(
         'python/fermi_reweighting.py', argv=sys.argv[1:],
         inputs=[], dwarf=name, legacy_version=legacy_version,
         dja_prior=prior,
+        dja_files=(dwarf.jeans_dja_path,) if dwarf.jeans_dja_path else (),
+        **({'prior_table_provenance': ptp} if ptp is not None else {}),
         array_job_id=array_job_id, array_task_id=array_task_id)
     provenance.savez(f'{save_dir}{outname}', record,
                      mass_vec=mass_vec, sigmav_vec=sigmav_vec, TS_array=TS_array)

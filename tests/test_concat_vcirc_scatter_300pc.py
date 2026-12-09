@@ -69,6 +69,7 @@ def _row(base, shmr, dwarf_idx, dwarf_name, write_sidecar=True,
                                   dwarf=dwarf_name, shmr=shmr,
                                   mstar_evolution='per_halo_tidal',
                                   shmr_vpeak_units='km/s',
+                                  shmr_coefficients=config.SHMR_COEFFICIENTS,
                                   **stamp_kwargs)
         record.update(stamp_overrides)
         provenance.stamp_existing(row_path, record)
@@ -131,6 +132,7 @@ def test_happy_path_byte_exact_output_and_sidecar(tree):
     assert record['n_rows'] == len(DWARF_NAMES)
     assert record['source_array_job_ids'] == ['12345']
     assert record['shmr_vpeak_units'] == 'km/s'
+    assert record['shmr_coefficients'] == config.SHMR_COEFFICIENTS
     assert record['mstar_evolution'] == 'per_halo_tidal'
     assert record['n_rows_missing_array_job_id'] == 0
     assert record['n_rows_null_array_job_id'] == 0
@@ -365,3 +367,15 @@ def test_phase2_failure_leaves_no_aggregate_bytes_changed(tree, monkeypatch):
         'a phase-2 failure on a later SHMR changed an earlier aggregate'
     assert out_b.read_text() == sentinel_b, \
         'a phase-2 failure changed the very aggregate that failed to write'
+
+
+@pytest.mark.parametrize('coeffs', [None, 'moster18_table6'])
+def test_refuses_sidecar_with_stale_shmr_coefficients(tree, coeffs):
+    _fill_shmr(tree, SHMR_A)
+    _row(tree, SHMR_B, 0, DWARF_NAMES[0], shmr_coefficients=coeffs)
+    _fill_shmr(tree, SHMR_B, dwarf_names=DWARF_NAMES[1:], start=1)
+
+    with pytest.raises(SystemExit) as excinfo:
+        _run()
+    assert excinfo.value.code == 1
+    assert not _out_path(tree, SHMR_A).exists()

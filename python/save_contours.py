@@ -153,6 +153,8 @@ print(dwarf)
 weights_path = weights_dir + dwarf + '.npz'
 weights_file = np.load(weights_path)
 provenance.require_fattahi_kms(weights_path, keys=('shmr_vpeak_units',))
+# The _M18 / _joint_M18 contours come from the Moster18 weight column.
+provenance.require_shmr_coefficients(weights_path)
 this_dwarf = obs.Dwarf(dwarf)
 
 if version == 'cut_m9':
@@ -223,6 +225,7 @@ with ResampleMstar(version = version, mass_floor=mass_floor, cut='distance') as 
         'python/save_contours.py', version=version, argv=sys.argv[1:],
         inputs=provenance_inputs, dwarf=dwarf, redshift=redshift,
         weights_dir=weights_dir,
+        shmr_coefficients=config.SHMR_COEFFICIENTS,
         prior_lmc_selection=prior_lmc_selection)
 
     save_contour(np.log10(xvals), np.log10(yvals), mhalf_weights, dwarf + '_mhalf', save_dir, galactocentric_record, level=0.68, kde_bw=kde_bw)
@@ -251,10 +254,12 @@ with ResampleMstar(version = version, mass_floor=mass_floor, cut='distance') as 
         # `version` this script otherwise threads through. dja_files
         # fingerprints the derived.npz Dwarf.get_Jeans_results actually
         # loaded (exposed via jeans_dja_path), not just the prior/directory.
+        ptp = this_dwarf.jeans_prior_table_provenance
         jeans_record = provenance.stamp(
             'python/save_contours.py', version=None, argv=sys.argv[1:],
             inputs=(), dwarf=dwarf, dja_prior=prior,
-            dja_files=(this_dwarf.jeans_dja_path,) if this_dwarf.jeans_dja_path else ())
+            dja_files=(this_dwarf.jeans_dja_path,) if this_dwarf.jeans_dja_path else (),
+            **({'prior_table_provenance': ptp} if ptp is not None else {}))
         save_contour(np.log10(jeans_vmax), np.log10(jeans_rmax), jeans_weights, dwarf + '_jeans', jeans_save_dir, jeans_record, level=0.68, kde_bw=kde_bw)
 
     if redshift == 'z0':
@@ -278,6 +283,7 @@ with ResampleMstar(version = version, mass_floor=mass_floor, cut='distance') as 
         'python/save_contours.py', version=version, argv=sys.argv[1:],
         inputs=provenance_inputs, dwarf=dwarf,
         weights_dir=weights_dir,
+        shmr_coefficients=config.SHMR_COEFFICIENTS,
         prior_lmc_selection=prior_lmc_selection)
 
     xvals = 10**logrho150

@@ -297,11 +297,17 @@ mstar_evolution = provenance.read(
 # None (absent) for weights that predate the kpc/Gyr -> km/s fix.
 shmr_vpeak_units = (provenance.read(weights_dir / (dwarf + '.npz')) or {}).get(
     'shmr_vpeak_units')
+# And which SHMR changes drew them (Moster+18 Table 8, Danieli+23 v2,
+# Behroozi+19 Cen. 0.3 dex, Munshi+21 / Danieli+23 as z=0 M*); None for weights
+# drawn before config.SHMR_COEFFICIENTS existed.
+shmr_coefficients = (provenance.read(weights_dir / (dwarf + '.npz')) or {}).get(
+    'shmr_coefficients')
 
 record = provenance.stamp('python/compute_quantiles.py', version=version, argv=sys.argv[1:],
                           inputs=provenance_inputs, dwarf=dwarf,
                           mstar_evolution=mstar_evolution,
                           shmr_vpeak_units=shmr_vpeak_units,
+                          shmr_coefficients=shmr_coefficients,
                           vmax_units='km/s',
                           weights_dir=str(weights_dir))
 if has_J:

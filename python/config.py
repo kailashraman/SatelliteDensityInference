@@ -79,6 +79,15 @@ DRAFTS_DIR = (Path(_drafts_override).expanduser().resolve()
 # additional/ (satgen_catalogs, mhalf, halo_weights <- additional/weights_gc).
 SATGEN_CATALOGS_DIR = DATA_DIR / 'satgen_catalogs'
 WEIGHTS_DIR = DATA_DIR / 'halo_weights'
+# Which literature coefficients halo_weights.logMstar_Moster18,
+# logMstar_Danieli23 and logMstar_Behroozi19 implement (Moster+18 Table 8 "All
+# Centrals"; Danieli+23 ApJ 956, 6 = arXiv v2; Behroozi+19 Table J1
+# Obs./All/Cen./Excl., constant 0.3 dex scatter), and that Munshi+21 and
+# Danieli+23 are assigned as present-day M* (halo_weights.Z0_DIRECT_SHMRS). Stamped as `shmr_coefficients` on every product built
+# from SHMR draws, so products from earlier coefficients (Moster+18 Table 6,
+# Danieli+23 arXiv v1, Behroozi+19 Obs./All/All with 0.2 dex), which carry no such field or a
+# different one, are refused. Change it in the same commit as any of them.
+SHMR_COEFFICIENTS = 'moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0'
 MHALF_DIR = DATA_DIR / 'mhalf'
 # results/ products keep their SatGen_Dwarf names so migrated code moves with
 # minimal edits.

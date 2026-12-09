@@ -227,6 +227,10 @@ for shmr in SHMR_NAMES:
             refuse(f'{row}: shmr_vpeak_units={record.get("shmr_vpeak_units")!r}, '
                    "expected 'km/s' (row predates the Fattahi unit fix); "
                    'refusing to write')
+        if record.get('shmr_coefficients') != config.SHMR_COEFFICIENTS:
+            refuse(f'{row}: shmr_coefficients={record.get("shmr_coefficients")!r}, '
+                   f'expected {config.SHMR_COEFFICIENTS!r} (row drawn from '
+                   'the SHMR changes named in config.SHMR_COEFFICIENTS); refusing to write')
         if record.get('satgen_version') != version:
             refuse(f'{row}: satgen_version={record.get("satgen_version")!r}, '
                    f'expected {version!r}; refusing to write')
@@ -318,7 +322,8 @@ try:
             n_rows_missing_array_job_id=n_missing_field,
             n_rows_null_array_job_id=n_explicit_null,
             # guaranteed by the per-row refusals above
-            mstar_evolution='per_halo_tidal', shmr_vpeak_units='km/s')
+            mstar_evolution='per_halo_tidal', shmr_vpeak_units='km/s',
+            shmr_coefficients=config.SHMR_COEFFICIENTS)
 except BaseException:
     for tmp_path in created_tmp_paths:
         tmp_path.unlink(missing_ok=True)

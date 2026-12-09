@@ -6,10 +6,15 @@ absolute SatGen_Dwarf paths (BASE, MASSPROF, MVIR200) are replaced with
 config-derived paths (VCIRC_SCATTER_DIR/<version>,
 PAPER_MASSPROFILE_DIR/<version>/massProfile.npz,
 SATGEN_CATALOGS_DIR/<version>_Mvir200.npz). The numerics are otherwise unchanged apart from the Fattahi+18 SHMR input now
-being km/s (catalog kpc/Gyr x KPC_PER_GYR_TO_KM_S; stamped shmr_vpeak_units):
+being km/s (catalog kpc/Gyr x KPC_PER_GYR_TO_KM_S; stamped shmr_vpeak_units)
+and four SHMR changes (stamped shmr_coefficients): Moster+18 Table 8 "All
+Centrals" with its Eq. 25 scatter; Danieli+23 as published (ApJ v2);
+Behroozi+19 Table J1 Obs./All/Cen./Excl. at 0.3 dex; Munshi+21 and Danieli+23
+taken as present-day M* (halo_weights.Z0_DIRECT_SHMRS skip evolved_Mstar):
 N_MC, NARROW_SIGMA, R_TARGET_KPC, SEED, the SHMR_NAMES list and its order (the
-task decomposition below depends on that order), the SHMR dispatch chain, and
-the CSV field order/format specifiers are all as upstream. N_MC, NARROW_SIGMA,
+task decomposition below depends on that order), the SHMR dispatch chain
+(bar the evolved_Mstar skip above), and the CSV field order/format
+specifiers are all as upstream. N_MC, NARROW_SIGMA,
 R_TARGET_KPC, SEED and SHMR_NAMES live in vcirc_scatter_params.py, shared with
 concat_vcirc_scatter_300pc.py, which cannot import this module directly (see
 that module's docstring).
@@ -187,7 +192,9 @@ elif shmr_name == 'Kim24':
 else:
     raise ValueError(f'unknown SHMR: {shmr_name}')
 
-logMstar_pred = weights_obj.evolved_Mstar(logMstar_infall)
+# Relations that already give present-day stellar mass skip the infall -> z=0
+# mapping (see halo_weights.Z0_DIRECT_SHMRS; compute_weights does the same).
+logMstar_pred = halo_weights.present_day_Mstar(weights_obj, shmr_name, logMstar_infall)
 
 arr           = np.load(MASSPROF)
 vcirc_profile = arr['vcircProfile']
@@ -253,6 +260,7 @@ record = provenance.stamp('python/vcirc_scatter_300pc.py', version=VERSION,
                           dwarf=name, shmr=shmr_name,
                           mstar_evolution='per_halo_tidal',
                           shmr_vpeak_units='km/s',
+                          shmr_coefficients=config.SHMR_COEFFICIENTS,
                           massprofile_coverage_verified=massprofile_coverage_verified,
                           # A run token, so a stale survivor of a future rerun
                           # is distinguishable from a fresh row: the other

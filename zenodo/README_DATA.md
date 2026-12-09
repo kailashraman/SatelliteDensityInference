@@ -18,7 +18,10 @@ cloning for an exact match) and, per archive, the commit it was built at.
 **`figures` — redraw every paper figure and table** (except `jeans_corner.pdf`,
 see "Reproducibility notes") from the deposited
 intermediates (recomputed from seeded weights; the SHMR-weighted ones differ
-systematically from the arXiv v1 figures, see "Reproducibility notes"). Minutes per figure; needs the Python environment
+systematically from the arXiv v1 figures, see "Reproducibility notes"). Minutes per figure;
+**but see "Record predates the SHMR re-transcription" under "Reproducibility
+notes": until a new record version is deposited, the drivers that read
+SHMR-dependent intermediates refuse the deposited ones.** needs the Python environment
 and a LaTeX installation, not a cluster. It covers the figures and tables in
 the papers, not the repository's `plots/supplementary/` figures for the other
 dwarfs, whose inputs are not deposited. The supplementary rmax/vmax figures
@@ -200,13 +203,17 @@ code elsewhere"):
 4b. The DwarfJeansAnalysis (DJA) satgen_shmr priors, which the `Jeans_satgen_shmr_*`
    contours and Fermi variants read. The DJA snapshot's
    `data/satgen_prior/*/build_summary.json` records the weights each table was
-   built from (`weights_file`, `weights_shmr_vpeak_units`); this step is
-   required whenever `weights_shmr_vpeak_units` is not `'km/s'`. To recompute,
+   built from (`weights_file`, `weights_shmr_vpeak_units`,
+   `weights_shmr_coefficients`). Rebuild them every time step 2 regenerates
+   the weights: the builder, DJA's `run_production` and this repository's
+   readers all refuse a table whose stamps don't match the current weights
+   (`'km/s'` and `config.SHMR_COEFFICIENTS`). To recompute,
    use a DwarfJeansAnalysis checkout beside this one, with DJA's own Zenodo
    record fetched into it first (it supplies the loguniform, satgen and
    satgen_box posteriors; see its `zenodo/README_DATA.md`). Build the four
    prior tables from `data/halo_weights/Diemer` (step 2); the builder refuses
-   weights without the `shmr_vpeak_units='km/s'` stamp. If this clone is not a
+   weights lacking the `shmr_vpeak_units='km/s'` stamp or the current
+   `shmr_coefficients` stamp. If this clone is not a
    sibling named `SatelliteDensityInference`, pass `--h5` and `--weights-dir`
    to the builder:
 
@@ -226,6 +233,18 @@ code elsewhere"):
      bash scripts/submit_batch.sh --prior satgen_shmr --shmr $s
    done
    ```
+
+   When production finishes, reprocess the four runs. This writes each run's
+   `derived.npz`, which carries the `prior_table_provenance` record (the
+   weights stamps of the prior table) that this repository's `Jdata` requires
+   and checks, refusing a stale or missing one:
+
+   ```bash
+   python scripts/reprocess.py --glob '*/satgen_shmr_*' --no-plots
+   ```
+
+   (`scripts/submit_reprocess.sh` is DJA's SLURM launcher for the same step; it
+   reprocesses every prior of each galaxy, honouring `NO_PLOTS=1`.)
 
    Step 5's `Jeans_*` contours and the Fermi stages read these posteriors
    through `SDI_DJA_RESULTS_DIR` (set it to that checkout's `results/production`).
@@ -261,8 +280,20 @@ code elsewhere"):
   `mass_floor_7` SHMR contours, and the `satgen_shmr` Jeans priors with their
   Fermi limits) differ *systematically* from the arXiv v1 figures, not only
   statistically: the weights are a seeded redraw, the Fattahi+18 velocity unit
-  is fixed (km/s), and stellar-mass evolution is per-halo tidal. Nothing here
-  claims agreement with the published bands.
+  is fixed (km/s), stellar-mass evolution is per-halo tidal, and four SHMRs
+  were re-transcribed (Moster+18 Table 8 "All Centrals" with its Eq. 25
+  scatter; Danieli+23 published v2; Behroozi+19 Obs./All/Cen. at 0.3 dex;
+  Munshi+21 and Danieli+23 assigned as present-day M★; see
+  `config.SHMR_COEFFICIENTS`). Nothing here claims agreement with the
+  published bands.
+- **Record predates the SHMR re-transcription.** The deposited SHMR-dependent
+  intermediates carry no `shmr_coefficients` stamp (quantiles, vcirc scatter
+  files) or no `prior_table_provenance` (the `Jeans_satgen_shmr_*` Fermi and
+  contour products), and the drivers now refuse them:
+  `plot_multipanel_systematics`, `plot_powerlaw` (its extra-SHMR fits and
+  `--report`), `plot_fermi_reweighting` and `plot_rmax_vmax` (the
+  SHMR-prior Jeans curves and contours). Recompute from `inputs` (below) or
+  wait for the next record version, which is packed after that recompute.
 - **The `mass_floor_7` prior contours** (`*_unweighted` under
   `results/paper_contours/rho150_mpeak/mass_floor_7/`; the gray contours in
   the ρ₁₅₀–M_peak figures) use a host selection: keep hosts with any

@@ -112,6 +112,11 @@ def _load_version(version):
     """
     paths = [_quantiles_path(version, dwarf) for dwarf in dwarf_names]
     provenance.assert_single_version(paths, expected=version)
+    # Panel 1 plots the Moster18 and Danieli23_grow columns; every version's
+    # quantiles must come from the current coefficients for those to mean
+    # what the legend says.
+    for path in paths:
+        provenance.require_shmr_coefficients(path)
 
     # assert_single_version's alias-mixing check cannot catch a plain,
     # non-aliased product (satgen_version == sim_version) sitting in an

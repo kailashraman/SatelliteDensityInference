@@ -223,6 +223,7 @@ def _collect_data(version, variant='fiducial', extra_shmrs=False):
     if extra_shmrs:
         for key, shmr in EXTRA_SHMRS.items():
             path = config.VCIRC_SCATTER_DIR / version / shmr / 'scatter_300pc.txt'
+            provenance.require_shmr_coefficients(path)
             df = pd.read_csv(path, comment='#')
             extra[key] = dict(sigma=dict(zip(df['dwarf_name'], df['sigma_dex'])),
                               log_yerr=[], log_vmed=[])
@@ -268,6 +269,9 @@ def _collect_data(version, variant='fiducial', extra_shmrs=False):
         log_vmed_f_per_dwarf.append(np.log10(vmed_f))
         log_vmed_k_per_dwarf.append(np.log10(vmed_k))
 
+        if extra_shmrs:
+            # the Moster18 / Danieli23_const weight columns are read below
+            provenance.require_shmr_coefficients(weights_path)
         for key, shmr in (EXTRA_SHMRS.items() if extra_shmrs else ()):
             w_x = weights_file['mstar_weights'][MSTAR_WEIGHT_IDX[shmr]][mask]
             vmed_x = _weighted_median_per_r(vcircProfile, w_x)

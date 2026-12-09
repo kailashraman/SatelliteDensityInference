@@ -153,6 +153,8 @@ def load_summed(indices, fermi_version):
             if not ts_file.exists():
                 missing.append(ts_file)
                 continue
+            if weight.startswith('Jeans_satgen_shmr_'):
+                provenance.require_current_prior_table(ts_file)
             tsarray = np.load(ts_file)
             summed += tsarray['TS_array']
             # Grid equality across weights and dwarves is what lets this

@@ -175,3 +175,92 @@ def test_skipped_dwarf_ignores_a_run_on_disk(tmp_path, monkeypatch):
     dwarf.get_Jeans_results()
     assert dwarf.jeans_dja_path is None
     assert all(v != v for v in dwarf.Jeans_J_quantiles)
+
+
+def _run_key():
+    return jdata.dwarf_all[jdata.dwarf_all['name'] == RUN_DWARF]['key'][0]
+
+
+def _current_table(prior):
+    """The prior-table record of a current-weights fit under `prior`."""
+    shmr = prior.removeprefix('satgen_shmr_')
+    return {'weights_shmr_vpeak_units': 'km/s',
+            'weights_shmr_coefficients': config.SHMR_COEFFICIENTS,
+            'prior_table_path': f'data/satgen_prior/{shmr}/{_run_key()}.npz'}
+
+
+def _write_derived(tmp_path, prior, provenance=None):
+    """A minimal derived.npz for RUN_DWARF under `prior`; returns its run dir."""
+    import json
+    import numpy as np
+    run = tmp_path / _run_key() / prior
+    run.mkdir(parents=True)
+    arrays = dict(log10_rs=np.full(20, -0.3), log10_rhos=np.full(20, 7.5),
+                  beta=np.zeros(20), log10_J_0p5deg=np.full(20, 18.5),
+                  theta95_J_deg=np.full(20, 0.3), idx_jd=np.arange(20))
+    if provenance is not None:
+        arrays['prior_table_provenance'] = np.array(json.dumps(provenance))
+    np.savez(run / 'derived.npz', **arrays)
+    return run
+
+
+@pytest.mark.parametrize('stale', [
+    None,
+    {'weights_shmr_coefficients': None},
+    {'weights_shmr_coefficients': 'old'},
+    {'weights_shmr_vpeak_units': None},
+    {'weights_shmr_vpeak_units': 'kpc/Gyr'},
+    {'prior_table_path': 'data/satgen_prior/fattahi18/' + 'x.npz'},   # another dwarf's table
+    {'prior_table_path': 'data/satgen_prior/moster18/KEY.npz'},   # another SHMR's table
+    {'prior_table_path': None},
+])
+def test_satgen_shmr_fit_from_stale_prior_table_is_refused(tmp_path, monkeypatch, stale):
+    """Guards the stale-stamp refusal and the table-path binding."""
+    monkeypatch.setattr(jdata, 'DJA_PRODUCTION_DIR', str(tmp_path))
+    prior = 'satgen_shmr_fattahi18'
+    meta = None if stale is None else {**_current_table(prior), **{
+        k: (v.replace('KEY', _run_key()) if isinstance(v, str) else v)
+        for k, v in stale.items()}}
+    _write_derived(tmp_path, prior, meta)
+    dwarf = jdata.Dwarf(RUN_DWARF)
+    with pytest.raises(ValueError, match='prior'):
+        dwarf.get_Jeans_results(dja_prior=prior)
+    # a refused prior must not leave its path behind for a writer to stamp
+    assert dwarf.jeans_dja_path is None
+    assert dwarf.jeans_prior_table_provenance is None
+
+
+def test_satgen_shmr_fit_from_current_prior_table_loads(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(jdata, 'DJA_PRODUCTION_DIR', str(tmp_path))
+    _write_derived(tmp_path, 'satgen_shmr_fattahi18', _current_table('satgen_shmr_fattahi18'))
+    dwarf = jdata.Dwarf(RUN_DWARF)
+    dwarf.get_Jeans_results(dja_prior='satgen_shmr_fattahi18')
+    assert dwarf.jeans_dja_path.endswith('satgen_shmr_fattahi18/derived.npz')
+    # no audit.json: the cross-check is skipped, and says so
+    assert dwarf.jeans_prior_table_provenance['audit_crosscheck'] == 'skipped: no audit.json'
+    assert capsys.readouterr().out.startswith('note: ')
+
+
+def test_non_shmr_prior_needs_no_table_stamp(tmp_path, monkeypatch):
+    monkeypatch.setattr(jdata, 'DJA_PRODUCTION_DIR', str(tmp_path))
+    _write_derived(tmp_path, 'loguniform')
+    jdata.Dwarf(RUN_DWARF).get_Jeans_results(dja_prior='loguniform')
+
+
+def test_satgen_shmr_derived_disagreeing_with_audit_is_refused(tmp_path, monkeypatch):
+    """A refit not followed by reprocess leaves an old derived.npz beside a
+    new audit.json; the record in each must match."""
+    import json
+    monkeypatch.setattr(jdata, 'DJA_PRODUCTION_DIR', str(tmp_path))
+    prior = 'satgen_shmr_kim24'
+    table = _current_table(prior)
+    run = _write_derived(tmp_path, prior, {**table, 'weights_sha256': 'old'})
+    audit = run / 'audit.json'
+    audit.write_text(json.dumps({'prior_table_provenance': {**table, 'weights_sha256': 'new'}}))
+    with pytest.raises(ValueError, match='reprocess'):
+        jdata.Dwarf(RUN_DWARF).get_Jeans_results(dja_prior=prior)
+    audit.write_text(json.dumps({'prior_table_provenance': {**table, 'weights_sha256': 'old'}}))
+    dwarf = jdata.Dwarf(RUN_DWARF)
+    dwarf.get_Jeans_results(dja_prior=prior)
+    assert dwarf.jeans_prior_table_provenance['weights_sha256'] == 'old'
+    assert dwarf.jeans_prior_table_provenance['audit_crosscheck'] == 'passed'

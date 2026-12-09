@@ -177,6 +177,7 @@ def plot_dwarf(name, no_jeans, version=VERSION, redshift=REDSHIFT, argv=None,
         axs.contour(X_lin, Y_lin, hist.T, levels=[contour_line], colors=['k'],
                    linewidths=CONTOUR_LW, linestyles='dashed')
 
+        provenance.require_current_prior_table(jeans_f18_path)
         jeans_f18 = np.load(jeans_f18_path)
         X_lin = 10 ** jeans_f18['X_kde']
         Y_lin = 10 ** jeans_f18['Y_kde']

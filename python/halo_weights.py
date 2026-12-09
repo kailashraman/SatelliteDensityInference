@@ -541,24 +541,85 @@ def logMstar_Moster13(logMvir, z, return_params=False, low_scatter=False):
     # norm_factor = 0.0702
     norm_factor = 2 * (0.0351 - 0.0247 * (1 - a))
     mean = np.log10(norm_factor) - denom + logMvir
+    scatter = 0.15
     if return_params:
-        return mean, 0.15
+        return mean, scatter
     else:
         if low_scatter:
             scatter=0.01
-        return np.random.normal(mean, 0.15)
+        return np.random.normal(mean, scatter)
+
+# Moster, Naab & White 2018 (MNRAS 477, 1822; arXiv:1705.05373), Table 8,
+# "All Centrals": the integrated baryon conversion efficiency m*/(f_b M_peak)
+# and its scatter, tabulated at these redshifts. Rows: M1 (log Msun), eps_N,
+# beta, gamma, M_sigma (log Msun), sigma0, alpha. Centrals, not "All
+# Galaxies": the relation is evaluated at each halo's z_peak, when it is a
+# central, and post-infall stellar-mass loss is applied separately
+# (ResampleMstar.evolved_Mstar); the "All Galaxies" row also contains
+# satellites past their peak.
+_M18_T8_Z = np.array([0.1, 0.5, 1.0, 2.0, 4.0, 8.0])
+_M18_T8 = np.array([
+    [11.80, 11.85, 11.95, 12.00, 12.05, 12.10],   # log M1
+    [0.14, 0.16, 0.18, 0.18, 0.19, 0.24],         # eps_N
+    [1.75, 1.70, 1.60, 1.55, 1.50, 1.30],         # beta
+    [0.57, 0.58, 0.60, 0.62, 0.64, 0.64],         # gamma
+    [10.80, 10.70, 10.60, 10.50, 10.40, 10.30],   # log M_sigma
+    [0.16, 0.14, 0.12, 0.10, 0.08, 0.02],         # sigma0
+    [1.00, 0.90, 0.75, 0.50, 0.40, 0.10],         # alpha
+])
+_M18_FB = 0.156   # universal baryon fraction, Moster+18 Sec. 3.1.1
+
+# config.SHMR_COEFFICIENTS names these coefficients; update it with them.
+
+# SHMRs whose output is already present-day stellar mass (Munshi+21: z=0
+# masses of all simulated galaxies incl. satellites; Danieli+23: satellites
+# observed today), against peak halo mass. compute_weights and
+# vcirc_scatter_300pc assign these directly instead of applying
+# ResampleMstar.evolved_Mstar, which would strip them a second time. Every
+# other SHMR gives stellar mass at the halo's peak (or, Kim+24, for unstripped
+# isolated haloes) and goes through evolved_Mstar.
+# Munshi+21's sample is centrals and backsplash galaxies as well as satellites
+# (about half), so it is not purely a satellite relation; skipping
+# evolved_Mstar is still justified because it is a z=0 M* against peak-mass
+# relation and Munshi+21 report stellar stripping of only <~0.3 dex.
+Z0_DIRECT_SHMRS = frozenset({'Munshi21', 'Danieli23_const', 'Danieli23_grow'})
+
+# Every SHMR name present_day_Mstar accepts (= vcirc_scatter_params.SHMR_NAMES,
+# pinned by a test). A name outside it is refused rather than defaulting to
+# evolved_Mstar, so a misspelt Z0 relation cannot be stripped twice silently.
+KNOWN_SHMRS = frozenset({'Behroozi13', 'Moster13', 'RodriguezPuebla17',
+                         'Fattahi18', 'Moster18', 'Behroozi19', 'Munshi21',
+                         'Danieli23_const', 'Danieli23_grow', 'Kim24'})
+
+def present_day_Mstar(weights, shmr_name, logMstar):
+    '''Present-day log stellar mass from the output of SHMR `shmr_name`:
+    returned as is for Z0_DIRECT_SHMRS, else mapped through
+    `weights.evolved_Mstar`. compute_weights and vcirc_scatter_300pc both
+    call this, so the two stages cannot disagree on which SHMRs skip it.'''
+    if shmr_name not in KNOWN_SHMRS:
+        raise ValueError(f'unknown SHMR {shmr_name!r}; expected one of {sorted(KNOWN_SHMRS)}')
+    if shmr_name in Z0_DIRECT_SHMRS:
+        return logMstar
+    return weights.evolved_Mstar(logMstar)
 
 def logMstar_Moster18(logMvir, z, return_params=False, low_scatter=False):
-    a = 1/(1 + z)
-    logmvir_over_m1 = logMvir - (11.339 + 0.692*(1-a))
-    mvir_over_m1 = 10**logmvir_over_m1
-    beta, gamma = 3.344 - 2.079*(1-a), 0.966
-    denom = np.log10(mvir_over_m1**(-beta) + mvir_over_m1**gamma)
-    norm_factor = 2 * (0.005 + 0.689 * (1 - a))
-    mean = np.log10(norm_factor) - denom + logMvir
-    
-    sigma0, a, logMsigma = 0.16, 1, 10.85
-    scatter = sigma0 #+ np.log10(10**(-a * (logMvir - logMsigma)) + 1)
+    '''
+    Moster+18 stellar-to-halo mass relation at the redshift `z` the masses are
+    measured at (here z_peak), with logMvir the peak Bryan-Norman virial mass.
+
+    Table 8 "All Centrals": eq. 5 double power law for the integrated
+    efficiency m*/(f_b M), so m* = 2 eps_N f_b M / [(M/M1)^-beta + (M/M1)^gamma];
+    scatter (dex) from eq. 25, sigma = sigma0 + log10[(M/M_sigma)^-alpha + 1].
+    All seven parameters are interpolated linearly in z between the tabulated
+    rows and held at the end rows outside 0.1 <= z <= 8. (Table 6 holds the
+    *instantaneous* efficiency parameters, SFR/(f_b dM/dt); they are not an SHMR.)
+    '''
+    logM1, eps_N, beta, gamma, logMsigma, sigma0, alpha = (
+        np.interp(z, _M18_T8_Z, row) for row in _M18_T8)
+    x = logMvir - logM1
+    mean = (np.log10(2 * eps_N * _M18_FB) + logMvir
+            - np.log10(10**(-beta * x) + 10**(gamma * x)))
+    scatter = sigma0 + np.log10(10**(-alpha * (logMvir - logMsigma)) + 1)
     if return_params:
         return mean, scatter
     else:
@@ -585,17 +646,21 @@ def logMstar_Behroozi19(lgMvir, z, return_params=False, low_scatter=False):
     Behroozi+19 SMHMRL Appendix J
     https://ui.adsabs.harvard.edu/abs/2019MNRAS.488.3143B
 
-    with mass-dependent scatter from Munshi+21
+    Scatter: constant 0.3 dex, B19's central-galaxy scatter at fixed M_peak at
+    the lowest mass it constrains (Fig. 12, ~0.32 dex at 1e10 Msun). B19 gives
+    nothing below 1e10 Msun; its fits cover M_peak > 10^10.5 Msun.
     '''
     a = 1/(1 + z)
     lna = np.log(a)
-    # table J1, "SM = Obs., Q/SF = All, Cen/Sat = All, IHL = Excl."
-    epsilon_0, epsilon_a, epsilon_lna, epsilon_z = -1.435, 1.831, 1.368, -0.217
-    M_0, M_a, M_lna, M_z = 12.035, 4.556, 4.417, -0.731,
-    alpha_0, alpha_a, alpha_lna, alpha_z = 1.963, -2.316, -1.732, 0.178
-    beta_0, beta_a, beta_z =  0.482, -0.841, -0.471
-    delta = 0.411
-    gamma_0, gamma_a, gamma_z = -1.034, -3.100, -1.055
+    # table J1, "SM = Obs., Q/SF = All, Cen/Sat = Cen., IHL = Excl.": centrals,
+    # because the relation is evaluated at each halo's z_peak (a central then)
+    # and post-infall stellar-mass loss is applied separately (evolved_Mstar).
+    epsilon_0, epsilon_a, epsilon_lna, epsilon_z = -1.435, 1.813, 1.353, -0.214
+    M_0, M_a, M_lna, M_z = 12.081, 4.696, 4.485, -0.740
+    alpha_0, alpha_a, alpha_lna, alpha_z = 1.957, -2.650, -1.953, 0.204
+    beta_0, beta_a, beta_z =  0.474, -0.903, -0.492
+    delta = 0.386
+    gamma_0, gamma_a, gamma_z = -1.065, -3.243, -1.107
     # J3 - J8
     lgM1 = M_0 + M_a * (a - 1) - M_lna * lna + M_z * z
     epsilon = epsilon_0 + epsilon_a * (a - 1) - epsilon_lna * lna + epsilon_z * z
@@ -605,9 +670,7 @@ def logMstar_Behroozi19(lgMvir, z, return_params=False, low_scatter=False):
     # J2 and J1
     x = lgMvir - lgM1
     lgMstar = epsilon - np.log10(10**(-alpha * x) + 10**(-beta * x)) + gamma * np.exp(-0.5*(x/delta)**2) + lgM1
-    # Mass-dependent scatter from Munshi21
-    # scatter = 0.3 + np.where(lgMvir > 10, 0, -0.39 * (lgMvir - 10))
-    scatter = 0.2
+    scatter = 0.3
     if return_params:
         return lgMstar, scatter
     else:
@@ -628,15 +691,25 @@ def logMstar_Munshi21(logMvir, return_params=False, low_scatter=False):
         return np.random.normal(mean, scatter)
 
 def logMstar_Danieli23(logMvir, const = True, return_params=False, low_scatter=False):
+    '''
+    Danieli+23 satellite SHMR (ApJ 956, 6 = arXiv:2210.14233v2), logMvir = log M_peak.
+
+    Eqs. 1-2: Behroozi+19 form with eps, M1, beta, gamma, delta fixed to
+    Behroozi+19's z=0 satellite values (Sec. 4.2); only alpha and the scatter
+    are fit. const: alpha = 2.10, sigma = 0.06 (Sec. 5.1; the posterior is an
+    upper limit, sigma < 0.30 at 3 sigma). grow: alpha = 2.39 and eq. 5,
+    sigma = sigma0 + nu (log M_peak - log M1) below M1, sigma0 = 0.02,
+    nu = -0.47 (Sec. 5.2). (arXiv v1 used a pure power law with M1 = 10^12.5.)
+    '''
+    eps, logM1, beta, gamma, delta = -1.432, 11.889, 0.464, 10**-0.812, 0.319
     if const:
-        logeps, alpha = -1.5, 1.82
-        sigma0, gamma = 0.28, 0
+        alpha, sigma0, nu = 2.10, 0.06, 0
     else:
-        logeps, alpha = -2.17, 2.02
-        sigma0, gamma = 0.29, -0.45
-    logM1 = 12.5
-    mean = logeps + logM1 + alpha*logMvir - alpha*logM1
-    scatter = sigma0 + np.where(logMvir > logM1, 0, gamma * (logMvir - logM1))
+        alpha, sigma0, nu = 2.39, 0.02, -0.47
+    x = logMvir - logM1
+    mean = (eps + logM1 - np.log10(10**(-alpha * x) + 10**(-beta * x))
+            + gamma * np.exp(-0.5 * (x / delta)**2))
+    scatter = sigma0 + np.where(x > 0, 0, nu * x)
     if return_params:
         return mean, scatter
     else:

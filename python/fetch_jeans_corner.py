@@ -129,6 +129,14 @@ def fetch(galaxy_key=DEFAULT_GALAXY_KEY, prior=DEFAULT_PRIOR):
         raise FileNotFoundError(
             f'no posterior_samples.npz at {run_dir} -- has the DJA production '
             f'run for {galaxy_key} ({prior}) completed?')
+    # The corner is drawn from the posterior samples and audit.json, so check
+    # the prior-table record audit.json carries (no Jdata import: this runs in
+    # the DwarfJeans environment).
+    if prior.startswith('satgen_shmr_'):
+        audit_path = run_dir / 'audit.json'
+        audit_meta = (json.loads(audit_path.read_text()).get('prior_table_provenance')
+                      if audit_path.is_file() else None)
+        provenance.check_prior_table_provenance(audit_meta, audit_path, run_dir=run_dir)
 
     # plot_posteriors.py derives its output leaf from audit.json's
     # prior_name/shmr, not from the --prior/--shmr flags it is invoked with
