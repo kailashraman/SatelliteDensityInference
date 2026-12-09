@@ -32,7 +32,19 @@ Never submit jobs to SLURM or any cluster scheduler. Prepare the script, surface
 
 ## Working style and routing
 
-Default to the main session for small edits, tight back-and-forth, and final judgment. Delegate to subagents when output would be verbose, work is parallelizable, or a task is self-contained.
+**The main session coordinates; subagents do the work.** Main-session context is the scarce resource: every file read, command output and diff lands there, and a session that does its own work fills up and gets compacted, losing detail. The main session talks to the user, makes and records decisions, writes briefs, and reads agent reports. Everything else is delegated: reading or searching files, running commands, editing code or drafts, compiling, tests, review, web lookups. Delegate even when the job looks like two tool calls; the cost is the output that lands in context, not the number of calls.
+
+The main session may still do directly:
+- state checks whose output is a few lines (`git status --short`, `git log --oneline -5`, `ls` of one directory);
+- edits to memory files and to these rule files;
+- `git commit` once the user has approved a diff (the agent that made the change reports the diff).
+
+Briefs and reports:
+- Brief with the goal, the paths, the rules that apply (this file, the Overleaf `CLAUDE.local.md`), and what is already decided or ruled out. Hand over artifacts, not expected state (see "Adversarial review").
+- Ask for a short report: conclusion first, files changed, anything that needs the user's decision. No file dumps or full logs; about 30 lines unless the task needs more (a diff for the user to approve).
+- Follow up on the same task with SendMessage to the same agent rather than a fresh one.
+- Run independent agents in parallel, in the background when there is other coordination to do.
+- `general-purpose`, `Explore` and `Plan` are denied in settings; use the agents below.
 
 Subagents:
 
@@ -42,7 +54,8 @@ Subagents:
 - **analyst** (Opus): fresh-context reasoning when the main thread is noisy or the question is orthogonal. Read-only.
 - **test-runner** (Haiku): runs tests, returns only failures.
 - **researcher** (Haiku): external docs, library APIs, web lookup.
-- **Explore** (built-in, Haiku): read-only codebase lookup. Used automatically.
+- **locator** (read-only): broad codebase searches; stands in for the denied built-in Explore.
+- **investigator**: throwaway scripts and diagnostics under scratch (e.g. compiling a paper copy and inspecting the PDF).
 
 Rules:
 
@@ -113,6 +126,7 @@ Plots and reproduction code for a two-part paper series (Raman, Folsom, Kaplingh
 - `../SatGen_Dwarf` — the pre-migration source tree this code was ported from. Not public, not tracked, and not part of the reproducibility chain: it is a source to **migrate from**, never to read at runtime.
 - `../DwarfJeansAnalysis` — tracked repo, and a **live dependency**: the Jeans-analysis figures in Part II (`jeans_corner.pdf`, `multipanel_jeans_priors.pdf`, the prior ladder, the Jeans J-factor comparisons) consume its `results/` directly. Read those outputs; don't vendor its `src/`. See its `ARCHITECTURE.md`.
 - `config.TREES_DIR` — SatGen trees and catalogs.
+- `../overleaf_satgen_papers` — git clone of the Overleaf project (both papers, `refs.bib`). The editable working copy of the drafts, unlike `drafts_temp/`. Before editing it, read and follow its `CLAUDE.local.md` (pull first, local commits only, never push, leave coauthor note macros alone, INSPIRE/arXiv BibTeX for new citations).
 
 The two paths a script may legitimately point outside the repo are `config.TREES_DIR` and `config.DJA_RESULTS_DIR`; each comes from a single configurable constant, never hardcoded at the call site, and a figure built from either records which snapshot it used.
 
