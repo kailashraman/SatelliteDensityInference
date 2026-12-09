@@ -884,6 +884,11 @@ site rather than in the writer every sibling stage shares — enumerate the
 writer's callers, not the diff's files; a large or slow product write with no
 temp-plus-rename. Prefer unlink, then write, then stamp, so an interruption
 yields unstamped data that a consumer's missing-record check rejects outright.
+The same hole reappears one stage later when a post-processing step copies
+such a record forward into a derived product: flag any carry-forward of a
+sidecar that is not bound to the data it describes (a shared hash, seed, or
+path check), and any downstream cross-check that compares two copies of the
+same record instead of the record against the artifact.
 
 ## Atomic-write hardening that silently changes file permissions
 
@@ -1801,3 +1806,103 @@ then mix fixed and unfixed results while every local check passes.
 consumer to check a stamp on the final product it reads, not only on the
 intermediate the sibling built, and require the rerun plan to order the
 sibling's rebuild before the consumer's stages.
+
+## Literature relation evaluated at an epoch, population or input that double-counts or skips a correction
+
+**Where:** any place a published relation (SHMR, mass–concentration,
+scaling relation) is evaluated per object and then followed or preceded by
+a pipeline step of its own: stellar-mass loss after infall, pseudo-evolution
+of the halo mass, a hydro-versus-DMO rescaling, a central-versus-satellite
+choice.
+
+**What goes wrong:** the paper's relation already describes a different
+epoch or population than the one fed to it. Examples: a z=0 satellite
+relation that already includes stripping, followed by our own post-infall
+mass-loss step (double count); a z=0 relation evaluated at the infall
+redshift (pseudo-evolution skipped); a relation calibrated on hydrodynamic
+V_max fed dark-matter-only V_max (baryonic correction skipped); an
+all-galaxies row used where the evaluation epoch makes every object a
+central. Every number is transcribed correctly, the code runs, and the
+result is off by tenths of a dex to dex at dwarf masses. Coefficient checks
+against the paper don't catch it; only reading what the paper's relation
+describes does.
+
+**What to flag:**
+- Any literature relation without a comment stating the epoch, population
+  (centrals / satellites / all), halo-mass or velocity definition, and
+  simulation type (hydro or DMO) it describes, and what the code feeds it.
+- A relation evaluated at z_peak / infall whose paper defines it at z=0, or
+  vice versa, without a stated reason.
+- A post-hoc correction step applied uniformly to relations that describe
+  different epochs or populations; ask which relations already contain it.
+- A velocity or mass input from a DMO catalog fed to a relation fitted on
+  hydrodynamic simulations, with no correction or stated justification.
+
+## Cross-check that silently passes when its comparison artifact is absent
+
+**Where:** guards that compare a product's embedded record against a sibling
+file (an audit log, manifest, or another stage's sidecar), especially when a
+deposit, snapshot, or fresh clone leaves that sibling out.
+
+**What goes wrong:** the guard is written and tested against the full local
+tree. In the context users actually run, the sibling is missing and the check
+quietly reduces to its weaker remainder; the stale product it was built to
+catch passes. A test whose "passes" case is the no-sibling case makes the
+gap look covered.
+
+**What to flag:** `if exists(x): compare` with no else branch, or an else
+that does nothing; a cross-check whose sibling isn't in the deposit manifest;
+tests that only exercise the absent-sibling path. Require that a skip is
+surfaced or stamped into the product's provenance, or that the comparison key
+is embedded in the product itself.
+
+## Mass-dependent scatter extrapolated far outside its calibration range
+
+**Where:** literature relations whose scatter grows toward low mass (e.g.
+log10[(M/M_sigma)^-alpha + 1], sigma0 + nu*x), evaluated on catalogs reaching
+one to three dex below the fit's resolved or calibrated range.
+
+**What goes wrong:** the transcription is exact, but the extrapolated scatter
+reaches 1.5 dex or more. Conditioning on an observed quantity then selects
+the Gaussian tail of the very numerous low-mass objects, so results are
+driven by the extrapolation rather than the relation, and qualitative claims
+(orderings between relations, "larger/smaller than") can reverse.
+
+**What to flag:** a scatter term with no floor, cap, or freeze, evaluated
+below the paper's stated resolution with no comment giving the evaluated
+range, the calibrated range, and the scatter values reached; a switch from
+constant to mass-dependent scatter without a before/after comparison of the
+weights or quantiles; prose claims about that relation not rechecked against
+the regenerated arrays.
+
+## Destructive cleanup placed before the work it guards
+
+**Where:** "remove stale outputs" or reset helpers called at function entry,
+before validation, fail-fast checks, and the expensive step whose output
+supersedes the removed files.
+
+**What goes wrong:** a run that is refused or fails early destroys the
+previous valid run's sidecars (audit, provenance, derived products) while
+the old primary product survives. The result is a well-formed product with
+no provenance, which downstream guards then reject even though it was
+legitimate, or which a lenient reader accepts without its record.
+
+**What to flag:** any delete or overwrite of a sibling artifact that is not
+immediately adjacent to the write that supersedes it; a cleanup call placed
+ahead of a fail-fast check; tests that cover only the crash-after-write case
+and not refusal or failure before the write.
+
+## Staleness guard landed without updating the deposit's redraw claim
+
+**Where:** new refusal guards (`require_*`) in figure drivers or table makers,
+added in the same change that makes every deposited intermediate stale (a new
+stamp field the deposit lacks).
+
+**What goes wrong:** the data README still promises a minutes-long redraw
+from the deposited tier. Users download it, hit refusals that read like a bad
+download, or "fix" them by stamping the old products, defeating the guard.
+
+**What to flag:** any new guard in a `plot_*` or table driver; require running
+it against the deposited products, then either updating the tier description
+and reproducibility notes in the same change or recording that a re-deposit
+is pending.
