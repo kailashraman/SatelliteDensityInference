@@ -1,28 +1,24 @@
 """J-factors of SatGen halos viewed at their own positions.
 
-Produces results/paper_Js/<version>/halo_position/, the SatGen curve of
+Produces results/paper_Js/halo_position/<version>/, the SatGen curve of
 Jfactors_all.pdf (temp_part2.tex, fig:population_jfactors). Unlike Jdwarf.py,
 which evaluates every halo at one dwarf's distance, this evaluates each halo at
 its own heliocentric distance -- the population a survey would actually see.
 
-Deliberately NOT a variant of Jdwarf.py. Three differences are load-bearing and
-ported as-is, because the published product was made this way:
+Deliberately NOT a variant of Jdwarf.py: only `green_Js` is written -- no
+theta95, no full_Js. The J-factor itself comes from the same deterministic
+Gauss-Legendre quadrature Jdwarf.py uses (jfactor_quad.compute_J_and_containment),
+with the exact law-of-cosines radius, evaluated at each halo's own distance.
+(The published product used a small-angle radius sqrt((L-d)^2 + (L*theta)^2) and
+unseeded vegas Monte Carlo; both were replaced, see docs/migration-notes.md.)
 
-* the integrand uses the small-angle radius sqrt((L-d)^2 + (L*theta)^2); Jdwarf
-  uses the exact law of cosines;
-* the integral is vegas Monte Carlo; Jdwarf uses Gauss-Legendre quadrature;
-* only `green_Js` is written -- no theta95, no full_Js.
+One hazard, in docs/migration-notes.md:
 
-Two hazards, both in docs/migration-notes.md:
-
-1. Output is NOT bit-reproducible. vegas is stochastic and unseeded, so a rerun
-   differs within Monte Carlo error. This is the only product in the migrated
-   tree that cannot be verified by an exact diff.
-2. The random rotation is dead code. The module draws a random z-rotation and
-   builds `gc_rotated`, but the distance used comes from the unrotated `gc`, so
-   the rotation has no effect and the result does not depend on the draw.
-   Ported unchanged: removing it would be a behaviour change to a published
-   product.
+The random rotation is dead code. The module draws a random z-rotation and
+builds `gc_rotated`, but the distance used comes from the unrotated `gc`, so
+the rotation has no effect and the result does not depend on the draw.
+Ported unchanged: removing it would be a behaviour change to a published
+product.
 
 Usage:
     python Jhalopos.py <version> <group>
@@ -54,6 +50,7 @@ from util import *
 import config
 import provenance
 from halo_weights import *
+from jfactor_quad import compute_J_and_containment
 
 from astropy import constants as const
 from astropy import units as u
@@ -197,47 +194,6 @@ class tNFW(pf.NFW):
 
 ### Calculate J-factor for a given density profile
 
-def radius_sa(L, d, theta):
-    # small angle approximation
-    R = np.abs(L - d)  # Cylindrical radius in kpc
-    z = L * theta  # Vertical distance in kpc
-    return(np.sqrt(R**2 + z**2))
-
-# Define profile function
-
-def j_profile(rho, L, theta, d):
-    """
-    Calculate the density profile for a halo using the cylindrical coordinates R and z.
-    
-    Parameters:
-    - idx : int : Index for the halo
-    - L : float : Distance parameter in kpc
-    - theta : float : Angular coordinate
-    - d : float : Distance to the dwarf galaxy in kpc
-    """
-    r = radius_sa(L, d, theta)
-    return rho(r) ** 2 * 2 * np.pi * np.sin(theta)  # Density squared
-
-def integrator(fnc, interval):
-    @vegas.lbatchintegrand
-    def integrand(x):
-        if len(x.shape) > 1:
-            xx = []
-            for i in range(x.shape[1]):
-                xx.append(x[:,i])
-        else:
-            xx = x[:,0]
-        return fnc(xx)
-    integ = vegas.Integrator(interval)
-    integ(integrand, nitn = 10, neval = 1e4)
-    result = integ(integrand, nitn = 10, neval = 1e4)
-    return result.mean
-
-def compute_J_factor(rho, d_kpc, integ_angle):
-    integrand = lambda x: j_profile(rho, x[0], x[1], d_kpc)
-    result = integrator(integrand, [[0, d_kpc * 2], [0, integ_angle]])
-    return (result * u.solMass ** 2 * const.c ** 4 / (u.kpc ** 5)).to(u.GeV ** 2 / u.cm ** 5)
-
 def compute_angle(d_kpc, rs_kpc):
     return np.arctan(rs_kpc / d_kpc)
 
@@ -256,7 +212,7 @@ for j in range(len(idcs)):
     # rs = nfw_pf.rh
     # rs_angle = compute_angle(d[idx], rs)
 
-    green_Js[j] = compute_J_factor(halo_instances[j].rho, d[j], 0.5 * np.pi / 180).value
+    green_Js[j] = compute_J_and_containment(halo_instances[j].rho, d[j], 0.5 * np.pi / 180)[0]
     # nfw_Js[j] = compute_J_factor(nfw_pf.rho, d[idx], 0.5 * np.pi / 180).value
 
     # rs_green_Js[j] = compute_J_factor(halo_instances[idx].rho, d[idx], rs_angle).value
@@ -279,6 +235,6 @@ record = provenance.stamp('python/Jhalopos.py', version=version, argv=sys.argv[1
                           group=group, chunk=CHUNK,
                           halo_slice=([int(idcs[0]), int(idcs[-1]) + 1]
                                       if len(idcs) else [0, 0]),
-                          integrator='vegas (stochastic, unseeded)')
+                          integrator='Gauss-Legendre quadrature (deterministic, jfactor_quad.compute_J_and_containment)')
 provenance.savez(os.path.join(save_dir, filename), record, **result_dict)
     

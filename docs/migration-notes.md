@@ -196,18 +196,19 @@ Pinned by `tests/test_stamp_migrated.py`. `scripts/check_provenance.py` counts t
 ~5700 per-task fragments separately rather than demanding stamps: fragments are
 inputs to an aggregation step whose stamp records each by path.
 
-### Jhalopos.py is migrated, with two hazards in its docstring
+### Jhalopos.py is migrated, with one hazard in its docstring
 
 It produces `paper_Js/halo_position/`, the SatGen curve of `Jfactors_all.pdf`. It
 is not a variant of `Jdwarf.py`: it evaluates each halo at *its own* heliocentric
-distance rather than at a dwarf's, using the small-angle radius
-`sqrt((L-d)^2 + (L*theta)^2)` and unseeded **vegas** Monte Carlo, and writes only
-`green_Js`. `concat_Js.py halo_position <version>` reproduces the reference
-2432159-halo array bit-exactly from its 512 fragments.
+distance rather than at a dwarf's, and writes only `green_Js`. The published
+product used the small-angle radius `sqrt((L-d)^2 + (L*theta)^2)` and unseeded
+**vegas** Monte Carlo; `concat_Js.py halo_position <version>` reproduces that
+reference 2432159-halo array bit-exactly from its 512 fragments. Since then the
+integral was switched to the deterministic Gauss-Legendre quadrature of
+`Jdwarf.py` (`jfactor_quad.compute_J_and_containment`) with its exact
+law-of-cosines radius. On 10,000 deposited Diemer halos (groups 3 and 184, including the closest, at 1.4-1.8 kpc) the new values agree with the vegas/small-angle values to a median of +0.01%, 98% within +-0.11% and a maximum of 0.27%; the Gauss-Legendre result is converged to 1.5e-4 against a 4x denser grid. A rerun is now
+bit-reproducible.
 
-* **Not bit-reproducible.** vegas is stochastic and unseeded, so a rerun differs
-  within Monte Carlo error — the only migrated product that cannot be verified by
-  an exact diff.
 * **The random rotation is dead code.** The module draws a random z-rotation and
   builds `gc_rotated`, then takes its distance from the *unrotated* `gc`, so the
   result does not depend on the draw. Ported unchanged; removing it would be a

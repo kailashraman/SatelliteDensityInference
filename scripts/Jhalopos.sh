@@ -14,8 +14,11 @@
 # this tree is outside the per-dwarf layout concat_Js walks. Merge with:
 #   python python/concat_Js.py halo_position <version>
 #
-# NOTE: this stage is not bit-reproducible. Its integral is unseeded vegas
-# Monte Carlo, so a rerun differs within MC error. See the module docstring.
+# WARNING: this overwrites results/paper_Js/halo_position/<version>/halo_Js/ in
+# place. Back it up, or set SDI_RESULTS_DIR to a scratch directory, first.
+#
+# NOTE: the integral is the deterministic Gauss-Legendre quadrature shared with
+# Jdwarf.py, so a rerun is bit-reproducible. See the module docstring.
 #
 # This script does not submit itself. Submitting jobs is the user's call.
 

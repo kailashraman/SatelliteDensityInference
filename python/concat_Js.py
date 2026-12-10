@@ -123,6 +123,26 @@ for dwarf in dwarfs:
                 had_error = True
                 continue
 
+    # A partial rerun with a changed integrator (vegas -> Gauss-Legendre) would
+    # leave fragments from two methods; merging them is silent and unrecoverable.
+    # Legacy (deposited vegas) fragments carry no stamp, i.e. integrator None.
+    # Only Jhalopos stamps `integrator` (Jdwarf fragments carry none, so this
+    # guard is a no-op there). Empty fragments (halo_slice start == stop, e.g.
+    # the tail tasks past the catalog end) hold no values and are ignored.
+    stamps = set()
+    for f in fragment_files:
+        record = provenance.read(f) or {}
+        sl = record.get('halo_slice')
+        if sl is not None and sl[0] == sl[1]:
+            continue
+        stamps.add(record.get('integrator'))
+    if len(stamps) > 1:
+        print(f'{dwarf}: fragments have differing integrator stamps '
+              f'{sorted(stamps, key=str)} (None = unstamped/legacy); '
+              f'refusing to write')
+        had_error = True
+        continue
+
     with np.load(idx_file[0]) as z0:
         # Skip the provenance stamp: it is a 0-d string, not a per-halo array,
         # so concatenating it would corrupt the output and lose the chain.

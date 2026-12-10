@@ -16,7 +16,7 @@ import config
 import provenance
 
 
-def _fragment(directory, group, n, start, version=None):
+def _fragment(directory, group, n, start, version=None, integrator=None):
     """A stand-in Jdwarf fragment.
 
     `version` is left unset by default: provenance.stamp rejects a version that
@@ -25,7 +25,8 @@ def _fragment(directory, group, n, start, version=None):
     """
     directory.mkdir(parents=True, exist_ok=True)
     record = provenance.stamp('python/Jdwarf.py', version=version,
-                              group=group, halo_slice=[start, start + n])
+                              group=group, halo_slice=[start, start + n],
+                              **({'integrator': integrator} if integrator else {}))
     return provenance.savez(
         directory / f'halo_Js-{group}', record,
         green_Js=np.arange(start, start + n, dtype=float),
@@ -254,3 +255,39 @@ def test_coverage_guard_refuses_fragments_that_do_not_tile(tmp_path):
         _run(tmp_path, 'Diemer', 'Draco')
     assert excinfo.value.code == 1
     assert not (tmp_path / 'Diemer' / 'Draco' / 'halo_Js.npz').exists()
+
+
+def test_refuses_to_mix_integrator_stamps(tmp_path, capsys):
+    """A partial rerun must not merge Gauss-Legendre and legacy (unstamped,
+    vegas) fragments into one array."""
+    gdir = tmp_path / 'synthetic' / 'Draco' / 'halo_Js'
+    _fragment(gdir, 0, n=5, start=0)                       # legacy: no stamp
+    _fragment(gdir, 1, n=5, start=5, integrator='Gauss-Legendre')
+
+    with pytest.raises(SystemExit) as excinfo:
+        _run(tmp_path, 'synthetic', 'Draco')
+    assert excinfo.value.code == 1
+    out = capsys.readouterr().out
+    assert 'differing integrator stamps' in out and 'Gauss-Legendre' in out
+    assert not (tmp_path / 'synthetic' / 'Draco' / 'halo_Js.npz').exists()
+
+
+def test_merges_fragments_with_matching_integrator_stamps(tmp_path):
+    gdir = tmp_path / 'synthetic' / 'Draco' / 'halo_Js'
+    for group in range(2):
+        _fragment(gdir, group, n=5, start=group * 5, integrator='Gauss-Legendre')
+
+    _run(tmp_path, 'synthetic', 'Draco')
+    assert (tmp_path / 'synthetic' / 'Draco' / 'halo_Js.npz').exists()
+
+
+def test_unstamped_empty_tail_fragment_does_not_block_merge(tmp_path):
+    """Tail tasks past the catalog end write empty, unstamped fragments."""
+    gdir = tmp_path / 'synthetic' / 'Draco' / 'halo_Js'
+    for group in range(2):
+        _fragment(gdir, group, n=5, start=group * 5, integrator='Gauss-Legendre')
+    _fragment(gdir, 2, n=0, start=10)
+
+    _run(tmp_path, 'synthetic', 'Draco')
+    with np.load(tmp_path / 'synthetic' / 'Draco' / 'halo_Js.npz') as data:
+        assert len(data['green_Js']) == 10

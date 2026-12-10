@@ -12,6 +12,8 @@ results/
 # They are the *input* to `make_h5.py sims`, not a derived product, and without
 # them a fresh clone cannot rebuild those two catalogs at all.
 !data/symphony/**/*.npz
+# Small committed test fixtures (e.g. the deposited vegas halo-position reference).
+!tests/fixtures/*.npz
 # The symlib halo catalogs they are reduced from (~1.1 GB, public download;
 # python/reduce_symphony.py download).
 data/symphony_raw/

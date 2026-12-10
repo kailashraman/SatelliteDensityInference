@@ -165,11 +165,13 @@ figure input is missing from the deposit, checking identity by size);
 - **The `mass_floor_7` prior contours** in the ρ₁₅₀–M_peak figures use a
   host selection: hosts with a satellite of M_peak > 10¹¹ M☉ within 100 kpc,
   minus each host's most massive satellite (`get_mask(lmc_selection=True)`).
-- **Two more steps are statistical** besides the Fermi Monte Carlo bands:
+- **One more step is statistical** besides the Fermi Monte Carlo bands:
   the scatter drawn in the
-  L_vs_Mpeak and L_vs_rho150 figures (about 0.02 dex, unseeded), and the
-  VEGAS integration in `Jhalopos`. Redraws of those two figures differ
-  slightly from the published ones.
+  L_vs_Mpeak and L_vs_rho150 figures (about 0.02 dex, unseeded). Redraws of
+  those two figures differ slightly from the published ones.
+- **The halo-position J-factors** deposited were computed with vegas; a
+  recompute (now deterministic Gauss-Legendre) differs from them by up to about
+  0.3% (median 0.01%).
 - **The power-law posteriors need pinned package versions** as well as their
   seed, because PyMC compiles the log-density; see `docs/pymc-environment.md`.
 

@@ -311,8 +311,10 @@ code elsewhere"):
   Kim+24 bands with unseeded random scatter (about 0.02 dex), so a redraw
   differs slightly from the published figure, as much as two redraws differ
   from each other.
-- **The halo-position J-factors** (`Jhalopos`) use an unseeded VEGAS
-  integration, so they reproduce only statistically.
+- **The halo-position J-factors** (`Jhalopos`): the deposited product was made
+  with unseeded VEGAS Monte Carlo; the code now uses the deterministic
+  Gauss-Legendre quadrature of `Jdwarf`, so a recompute is repeatable and agrees
+  with the deposited values to a median of +0.01% (98% within +-0.11%, maximum 0.27% on 10,000 halos).
 - **`jeans_corner.pdf` is not redrawn from this record.** DwarfJeansAnalysis's
   `scripts/plot_posteriors.py` draws it
   (https://github.com/kailashraman/DwarfJeansAnalysis), and also needs the
