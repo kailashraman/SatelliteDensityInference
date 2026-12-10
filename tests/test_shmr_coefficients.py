@@ -226,7 +226,7 @@ def _current_sidecar(path):
 
 def test_plot_multipanel_systematics_refuses_stale_quantiles(tmp_path, monkeypatch):
     """Guards the require_shmr_coefficients call in _load_version (panel 1 plots
-    the Moster18 / Danieli23_grow columns)."""
+    the Moster18 / Danieli23_const columns)."""
     mp = pytest.importorskip('plot_multipanel_systematics',
                              reason='needs the J_calc environment')
     monkeypatch.setattr(config, 'PAPER_QUANTILES_DIR', tmp_path)

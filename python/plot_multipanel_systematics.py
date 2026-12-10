@@ -28,9 +28,9 @@ the mhalf_scatter-version quantiles file):
 
   panel 0 (c-M relation):       Diemer[:,0], Diemer_0p12[:,0], Zhao[:,0]
   panel 1 (SHMR):                Diemer[:,4] (Fattahi18), Diemer[:,5] (Moster18),
-                                  Diemer[:,10] (Kim24), Diemer[:,9] (Danieli23_grow
-                                  -- column 8 is the other Danieli23 variant,
-                                  Danieli23_const, ~1.65x lower; not plotted here)
+                                  Diemer[:,10] (Kim24), Diemer[:,8] (Danieli23_const
+                                  -- column 9 is the other Danieli23 variant,
+                                  Danieli23_grow, ~1.65x higher; not plotted here)
   panel 2 (mass estimator):      Diemer[:,0] (Wolf), mhalf_scatter[:,0]
                                   (Wolf+scatter), mhalf_scatter[:,21] (Errani)
   panel 3 (host mass):           Diemer[:,0], m2e12[:,0]
@@ -112,7 +112,7 @@ def _load_version(version):
     """
     paths = [_quantiles_path(version, dwarf) for dwarf in dwarf_names]
     provenance.assert_single_version(paths, expected=version)
-    # Panel 1 plots the Moster18 and Danieli23_grow columns; every version's
+    # Panel 1 plots the Moster18 and Danieli23_const columns; every version's
     # quantiles must come from the current coefficients for those to mean
     # what the legend says.
     for path in paths:
@@ -187,7 +187,7 @@ def make_figure():
     draw_series(axs[1], 'Diemer', 4, 6 * -1, markers[0], shmr_colors[0])
     draw_series(axs[1], 'Diemer', 5, 6 * 0.5, markers[1], shmr_colors[1])
     draw_series(axs[1], 'Diemer', 10, 6 * 2, markers[2], shmr_colors[2])
-    draw_series(axs[1], 'Diemer', 9, 6 * 3.5, markers[3], shmr_colors[3])
+    draw_series(axs[1], 'Diemer', 8, 6 * 3.5, markers[3], shmr_colors[3])
     shmr_proxy_lines = [
         Line2D([0], [0], marker=markers[i], color=shmr_colors[i], linestyle='None',
                label=shmr_labels[i], markersize=10, mfc='white') for i in range(4)]

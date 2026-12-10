@@ -1,7 +1,7 @@
 """Pins the weight-column index mapping that fermi_reweighting.py and
 fermi_expected_limits.py hardcode (``idcs=[0,4,10]``, ``mc_idcs=[4,10]``,
 ``sc_idcs=[0,21]``), and that plot_multipanel_systematics.py hardcodes for
-columns 5 (Moster18) and 9 (Danieli23_grow).
+columns 5 (Moster18) and 8 (Danieli23_const).
 
 Neither file derives those indices from anything -- they are literals that
 happen to be correct today because column 0 is ``mhalf_weights``, columns
@@ -63,11 +63,24 @@ def test_moster18_lands_in_column_5():
     assert names.index('Moster18') + 1 == 5
 
 
-def test_danieli23_grow_lands_in_column_9():
-    """plot_multipanel_systematics.py's panel 1 (SHMR) reads Diemer[:,9] as
-    Danieli23_grow -- column 8 is the other variant, Danieli23_const."""
+def test_danieli23_const_lands_in_column_8():
+    """plot_multipanel_systematics.py's panel 1 (SHMR) reads Diemer[:,8] as
+    Danieli23_const -- column 9 is the other variant, Danieli23_grow."""
     names = _extract_shmr_names(COMPUTE_QUANTILES)
-    assert names.index('Danieli23_grow') + 1 == 9
+    assert names.index('Danieli23_const') + 1 == 8
+
+
+def test_systematics_panel_plots_danieli23_const_column():
+    """The papers use the Danieli+23 constant-scatter fit everywhere: the
+    'Danieli+23' series of fig:systematics must be column 8 (Danieli23_const),
+    not column 9 (Danieli23_grow)."""
+    text = (REPO_ROOT / 'python' / 'plot_multipanel_systematics.py').read_text()
+    m = re.search(r"draw_series\(axs\[1\], 'Diemer', (\d+), [^,]+, markers\[3\]", text)
+    assert m, 'Danieli+23 draw_series call (markers[3]) not found'
+    col = int(m.group(1))
+    assert col >= 1, 'column 0 is mhalf_weights, not an SHMR'
+    names = _extract_shmr_names(COMPUTE_QUANTILES)
+    assert names[col - 1] == 'Danieli23_const'
 
 
 def test_mdyn_errani_lands_in_column_21():
