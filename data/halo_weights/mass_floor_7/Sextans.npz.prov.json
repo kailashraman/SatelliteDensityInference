@@ -5,18 +5,18 @@
   ],
   "dja_snapshot": null,
   "dwarf": "Sextans",
-  "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+  "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
   "git_dirty": true,
   "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
   "h5_fingerprint": {
     "mtime": 1772746877,
-    "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+    "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
     "size": 919665664
   },
   "inputs": [
     {
       "mtime": 1772746877,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
       "provenance": {
         "argv": null,
         "dja_snapshot": null,
@@ -41,7 +41,7 @@
     },
     {
       "mtime": 1785678925,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/mass_floor_7_Mvir200.npz",
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/mass_floor_7_Mvir200.npz",
       "provenance": {
         "argv": null,
         "dja_snapshot": null,
@@ -68,7 +68,7 @@
     },
     {
       "mtime": 1785678959,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/mhalf/mass_floor_7/Sextans.npz",
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/mhalf/mass_floor_7/Sextans.npz",
       "provenance": {
         "argv": null,
         "dja_snapshot": null,
@@ -99,11 +99,13 @@
   "mstar_evolution": "per_halo_tidal",
   "satgen_version": "mass_floor_7",
   "script": "python/compute_weights.py",
+  "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+  "shmr_vpeak_units": "km/s",
   "sim_version": "mass_floor_7",
   "stochastic_arrays": [
     "mstar_weights",
     "joint_weights"
   ],
   "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-  "written_utc": "2026-08-03T21:07:59+00:00"
+  "written_utc": "2026-12-10T19:48:58+00:00"
 }
