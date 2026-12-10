@@ -13,6 +13,7 @@ Entries describe the class, not the instance. Do not put the triggering
 
 High-stakes paths: `python/compute_weights.py`, `python/halo_weights.py`,
 `python/compute_quantiles.py`, `python/save_contours.py`, `python/Jdwarf.py`,
+`python/jfactor_quad.py` (the J-factor quadrature), `python/Jhalopos.py`,
 `python/fermi_*.py`, `python/vcirc_scatter_300pc.py`, `python/provenance.py`
 (guards), and any `python/plot_*.py` or `python/make_tables.py` change that
 alters a plotted or tabulated number.
@@ -1906,3 +1907,25 @@ download, or "fix" them by stamping the old products, defeating the guard.
 it against the deposited products, then either updating the tier description
 and reproducibility notes in the same change or recording that a re-deposit
 is pending.
+
+---
+
+## Source-text assertion standing in for a call-site test
+
+**Where:** tests for a script that cannot be imported (it parses `argv` or
+reads a catalog at import time), typically after its numerics were moved into
+a shared helper.
+
+**What goes wrong:** the helper gets a numerical test on synthetic input and
+the script gets only grep-style checks (the helper's name appears, the old
+library no longer does). Argument order, units (degrees vs radians, kpc vs
+pc) and tuple-index slips at the call site pass every test, and the product
+shifts by a constant factor that looks plausible in the figure.
+
+**What to flag:** a test that reads a script's source text and is presented as
+covering its behaviour, with no test that runs the script (or the function it
+was refactored into) on real or fixture input against a stored reference. Ask
+for a mutation check: change the units of one argument at the call site and
+require the suite to fail. The stored reference must not be regenerated from
+the new code.
+
