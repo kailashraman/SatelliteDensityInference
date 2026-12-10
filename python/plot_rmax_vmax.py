@@ -102,6 +102,12 @@ def _has_all_files(name, no_jeans, version, redshift):
     return all(p.exists() for p in paths)
 
 
+# Dwarf drawn as the right-hand panel of Paper II's side-by-side pair.
+# `python plot_rmax_vmax.py "Crater II"` (with Jeans, default output location)
+# therefore intentionally writes the label-less panel.
+PAPER2_RIGHT_PANEL = ('Crater II',)
+
+
 def plot_dwarf(name, no_jeans, version=VERSION, redshift=REDSHIFT, argv=None,
                 out_dir=None, prefix=True):
     """Render and save one dwarf's r_max-v_max figure; write its provenance sidecar.
@@ -124,6 +130,15 @@ def plot_dwarf(name, no_jeans, version=VERSION, redshift=REDSHIFT, argv=None,
     provenance.assert_single_version(
         [galacto / f'{name}_unweighted.npz', galacto / f'{name}_mhalf.npz',
          galacto / f'{name}_F18.npz'], expected=version)
+
+    # Paper II's Antlia II + Crater II pair is drawn side by side with a shared
+    # y axis: the right-hand panel (Crater II) drops its y tick labels and y
+    # label. The axes box matches the partner's in figure coordinates, but the
+    # tight savefig crop makes this PDF narrower (and slightly shorter at the
+    # top), so the paper must include the pair at widths proportional to the
+    # PDF widths. Only the draft-location with_Jeans outputs; the supplementary
+    # sweep (out_dir given) and Paper I's no_Jeans figures are unchanged.
+    hide_ylabels = (not no_jeans) and out_dir is None and name in PAPER2_RIGHT_PANEL
 
     fig, axs = plt.subplots(figsize=(6, 6))
 
@@ -186,10 +201,11 @@ def plot_dwarf(name, no_jeans, version=VERSION, redshift=REDSHIFT, argv=None,
         axs.contour(X_lin, Y_lin, hist.T, levels=[contour_line], colors=['k'],
                    linewidths=CONTOUR_LW, linestyles='dotted')
 
-    axs.set_ylabel(r'$r_{\rm max}$ [kpc]', fontsize=13)
+    if not hide_ylabels:
+        axs.set_ylabel(r'$r_{\rm max}$ [kpc]', fontsize=13)
     axs.set_xlabel(r'$v_{\rm max}$ [km s$^{-1}$]', fontsize=13)
     axs.tick_params(axis='x', labelsize=13)
-    axs.tick_params(axis='y', labelsize=13)
+    axs.tick_params(axis='y', labelsize=13, labelleft=not hide_ylabels)
 
     # M_vir(v_max, r_max) grid via the rho150-style NFW parametrization
     # (rs, rhos from vmax/rmax) -- the only grid definition that feeds the

@@ -370,9 +370,15 @@ SAMPLE_ANNOTATION = {
 
 
 def finish_axes(axs, handles, labels, handler_map, fermi_version='legacy',
-                legend_kwargs=None):
+                legend_kwargs=None, show_ylabels=True):
     """Corner annotations, labels, limits and legend -- identical across
-    cells 184, 186 and 187."""
+    cells 184, 186 and 187. `show_ylabels=False` is for the right-hand panel of
+    a side-by-side pair: the y tick labels and y label are laid out (so the axes
+    box matches the partner's in figure coordinates) and then hidden, with the
+    tick marks kept. `bbox_inches='tight'` crops each PDF separately, so this
+    PDF is narrower than its partner (and slightly shorter at the top); the
+    paper must include the pair at widths proportional to the PDF widths so
+    both panels get the same scale."""
     axs.text(0.97, 0.03, SAMPLE_ANNOTATION[fermi_version], transform=axs.transAxes,
              fontsize=15, va='bottom', ha='right', ma='center')
     axs.text(0.03, 0.03, r'$\chi\chi\to b \bar{b}$', transform=axs.transAxes,
@@ -391,6 +397,9 @@ def finish_axes(axs, handles, labels, handler_map, fermi_version='legacy',
     kw.update(legend_kwargs or {})
     axs.legend(handles, labels, handler_map=handler_map, **kw)
     plt.tight_layout()
+    if not show_ylabels:
+        axs.set_ylabel('')
+        axs.tick_params(axis='y', labelleft=False)
 
 
 GCE_FILES_4 = ["Abazajian2015.csv", "Daylan2014.csv", "Calore2014.csv", "DiMauro.csv"]
@@ -459,7 +468,7 @@ def save(fig, name, script_inputs, fermi_version, **extra):
     print('wrote', out_path)
 
 
-def _cell182(indices, palette_fn, out_name, fermi_version):
+def _cell182(indices, palette_fn, out_name, fermi_version, show_ylabels=True):
     """Shared body of `all_priors` and `shmrs` -- cell 186 differs between the
     two only in the series filter and the colour lookup."""
     summed_by_index, mass_vec, sigmav_vec, used_files = load_summed(indices, fermi_version)
@@ -485,7 +494,8 @@ def _cell182(indices, palette_fn, out_name, fermi_version):
                 handler_map={tuple: mpl.legend_handler.HandlerTuple(ndivide=1),
                              Rectangle: HandlerRectangle()},
                 fermi_version=fermi_version,
-                legend_kwargs=dict(fontsize=13, alignment='center'))
+                legend_kwargs=dict(fontsize=13, alignment='center'),
+                show_ylabels=show_ylabels)
     save(fig, out_name, used_files + [LITERATURE_DIR / 'sigma_thermal.csv'],
          fermi_version, weight_indices=sorted(indices))
 
@@ -497,7 +507,7 @@ def fig_all_priors(fermi_version):
 
 def fig_shmrs(fermi_version):
     _cell182({8, 9, 10, 11}, lambda i: SHMR_PALETTE[i - 8],
-             'fermi_reweighting_SHMRs.pdf', fermi_version)
+             'fermi_reweighting_SHMRs.pdf', fermi_version, show_ylabels=False)
 
 
 def fig_prior_envelope(fermi_version):
@@ -549,7 +559,7 @@ def fig_prior_envelope(fermi_version):
 
     finish_axes(axs, handles, labels,
                 handler_map={tuple: SplitPatchHandler(), Rectangle: HandlerRectangle()},
-                fermi_version=fermi_version)
+                fermi_version=fermi_version, show_ylabels=False)
     save(fig, 'fermi_reweighting_prior_envelope.pdf', used_files + gce_paths +
          [LITERATURE_DIR / 'sigma_thermal.csv'], fermi_version,
          line_indices=line_indices, band_indices=band_indices)
