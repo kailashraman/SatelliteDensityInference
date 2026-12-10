@@ -251,7 +251,7 @@ def _shade_and_ticks(axs):
             center = (x_positions[start_idx] + x_positions[end_idx]) / 2
             ax.axvspan(left, right, facecolor=color, alpha=0.1, zorder=0)
             if ax_i == 0:
-                ax.text(center, 0.9, label, ha='center', va='top', fontsize=15, color='k',
+                ax.text(center, 0.9, label, ha='center', va='top', fontsize=18, color='k',
                         fontweight='bold', transform=ax.get_xaxis_transform())
             start_idx += count
 
@@ -264,7 +264,7 @@ def _shade_and_ticks(axs):
 
     dwarf_names_latex = np.array([s.replace('Bootes', 'Boötes') for s in dwarf_names])
     axs[-1].set_xticks(np.arange(n_dwarfs) * 50 + 12 * np.ones(n_dwarfs),
-                       dwarf_names_latex[idcs], rotation=90, fontsize=15)
+                       dwarf_names_latex[idcs], rotation=90, fontsize=18)
     axs[-1].xaxis.set_minor_locator(plt.NullLocator())
 
 
@@ -302,8 +302,8 @@ def build_panel_Jfactor_theta95():
             fmt=markers[3], markersize=5, capsize=2, mec=extra_colors[1], c=extra_colors[1], mfc='white')
 
     axs[0].set_yscale('log')
-    axs[0].set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=15)
-    axs[0].tick_params(axis='y', labelsize=15)
+    axs[0].set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=18)
+    axs[0].tick_params(axis='y', labelsize=18)
     axs[0].set_yticks([1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19,
                        1e20, 1e21, 1e22, 1e23])
     axs[0].set_yticklabels(['', r'$10^{9}$', '', r'$10^{11}$', '', r'$10^{13}$', '', r'$10^{15}$',
@@ -325,8 +325,8 @@ def build_panel_Jfactor_theta95():
             fmt=markers[3], markersize=5, capsize=2, mec=extra_colors[1], c=extra_colors[1], mfc='white')
 
     axs[1].set_yscale('log')
-    axs[1].set_ylabel(r'$\theta_{95}$ [deg]', fontsize=15)
-    axs[1].tick_params(axis='y', labelsize=15)
+    axs[1].set_ylabel(r'$\theta_{95}$ [deg]', fontsize=18)
+    axs[1].tick_params(axis='y', labelsize=18)
     axs[1].set_ylim(6e-3, 2e1)
 
     _shade_and_ticks(axs)
@@ -341,9 +341,9 @@ def build_panel_Jfactor_theta95():
         Line2D([0], [0], marker=markers[3], color=extra_colors[1], linestyle='None', markersize=10,
               mfc='white', label=r'Jeans analyses - \texttt{SatGen}-informed prior'),
     ]
-    axs[1].legend(loc='lower left', fontsize=15, handles=proxy_lines, ncol=2, frameon=False)
+    axs[1].legend(loc='lower left', fontsize=18, handles=proxy_lines, ncol=2, frameon=False)
     axs[1].text(0.98, 0.04, r'$M_{\rm peak}>10^8$ M$_{\odot}$',
-               ha='right', va='bottom', fontsize=15, transform=axs[1].transAxes)
+               ha='right', va='bottom', fontsize=18, transform=axs[1].transAxes)
 
     path = out_path('panel_Jfactor_theta95')
     plt.savefig(path, bbox_inches='tight')
@@ -401,8 +401,8 @@ def build_multipanel_jeans_priors():
             fmt=markers[3], markersize=5, capsize=2, mec=c_fattahi_top, c=c_fattahi_top, mfc='white')
 
     axs[0].set_yscale('log')
-    axs[0].set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=15)
-    axs[0].tick_params(axis='y', labelsize=15)
+    axs[0].set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=18)
+    axs[0].tick_params(axis='y', labelsize=18)
     axs[0].set_yticks([1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19,
                        1e20, 1e21, 1e22, 1e23])
     axs[0].set_yticklabels(['', r'$10^{9}$', '', r'$10^{11}$', '', r'$10^{13}$', '', r'$10^{15}$',
@@ -424,8 +424,8 @@ def build_multipanel_jeans_priors():
             fmt=markers[0], markersize=5, capsize=2, mec=c_moster18, c=c_moster18, mfc='white')
 
     axs[1].set_yscale('log')
-    axs[1].set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=15)
-    axs[1].tick_params(axis='y', labelsize=15)
+    axs[1].set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=18)
+    axs[1].tick_params(axis='y', labelsize=18)
     axs[1].set_yticks([1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19,
                        1e20, 1e21, 1e22, 1e23])
     axs[1].set_yticklabels(['', r'$10^{9}$', '', r'$10^{11}$', '', r'$10^{13}$', '', r'$10^{15}$',
@@ -444,7 +444,7 @@ def build_multipanel_jeans_priors():
         Line2D([0], [0], marker=markers[3], color=c_fattahi_top, linestyle='None', markersize=10,
               mfc='white', label=r'Jeans analyses - Fattahi+18-weighted \texttt{SatGen} log-normal prior'),
     ]
-    axs[0].legend(loc='lower left', fontsize=14, handles=top_proxies, ncol=2, frameon=False)
+    axs[0].legend(loc='lower left', fontsize=17, handles=top_proxies, ncol=2, frameon=False)
 
     bot_proxies = [
         Line2D([0], [0], marker=markers[3], color=c_fattahi_bot, linestyle='None', markersize=10,
@@ -456,7 +456,7 @@ def build_multipanel_jeans_priors():
         Line2D([0], [0], marker=markers[0], color=c_moster18, linestyle='None', markersize=10,
               mfc='white', label=r'Jeans analyses - Moster+18-weighted \texttt{SatGen} log-normal prior'),
     ]
-    axs[1].legend(loc='lower left', fontsize=14, handles=bot_proxies, ncol=1, frameon=False)
+    axs[1].legend(loc='lower left', fontsize=17, handles=bot_proxies, ncol=1, frameon=False)
 
     path = out_path('multipanel_jeans_priors')
     plt.savefig(path, bbox_inches='tight')
@@ -508,8 +508,8 @@ def build_panel_Jfactor_literature():
             fmt=markers[3], markersize=5, capsize=2, mec=c_bonnivard, c=c_bonnivard, mfc='white')
 
     ax.set_yscale('log')
-    ax.set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=15)
-    ax.tick_params(axis='y', labelsize=15)
+    ax.set_ylabel(r'$J(0.5^{\circ})$ [GeV$^2$ cm$^{-5}$ sr]', fontsize=18)
+    ax.tick_params(axis='y', labelsize=18)
     ax.set_yticks([1e8, 1e9, 1e10, 1e11, 1e12, 1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19,
                   1e20, 1e21, 1e22, 1e23])
     ax.set_yticklabels(['', r'$10^{9}$', '', r'$10^{11}$', '', r'$10^{13}$', '', r'$10^{15}$',
@@ -531,7 +531,7 @@ def build_panel_Jfactor_literature():
         right = ax.get_xlim()[1] if j == len(group_counts) - 1 else x_positions[end_idx] + 38
         center = (x_positions[start_idx] + x_positions[end_idx]) / 2
         ax.axvspan(left, right, facecolor=color, alpha=0.1, zorder=0)
-        ax.text(center, 0.9, label, ha='center', va='top', fontsize=15, color='k',
+        ax.text(center, 0.9, label, ha='center', va='top', fontsize=18, color='k',
                fontweight='bold', transform=ax.get_xaxis_transform())
         start_idx += count
 
@@ -544,7 +544,7 @@ def build_panel_Jfactor_literature():
 
     dwarf_names_latex = np.array([s.replace('Bootes', 'Boötes') for s in dwarf_names])
     ax.set_xticks(np.arange(n_dwarfs) * 50 + 12 * np.ones(n_dwarfs),
-                 dwarf_names_latex[idcs], rotation=90, fontsize=15)
+                 dwarf_names_latex[idcs], rotation=90, fontsize=18)
     ax.xaxis.set_minor_locator(plt.NullLocator())
 
     proxy_lines = [
@@ -559,7 +559,7 @@ def build_panel_Jfactor_literature():
         Line2D([0], [0], marker=markers[3], color=c_bonnivard, linestyle='None', markersize=10,
               mfc='white', label=r'Bonnivard+15'),
     ]
-    ax.legend(loc='lower left', fontsize=15, handles=proxy_lines, ncol=3, frameon=False)
+    ax.legend(loc='lower left', fontsize=18, handles=proxy_lines, ncol=3, frameon=False)
 
     path = out_path('panel_Jfactor_literature')
     plt.savefig(path, bbox_inches='tight')
