@@ -9,22 +9,40 @@ from astropy import units as u
 from astropy import constants as const
 
 
+N_THETA = 630
+THETA_MIN_FRAC = 1e-6   # theta grid starts at THETA_MIN_FRAC * aperture
+# Recorded in the provenance of every product built with this quadrature, so
+# concat_Js refuses to merge fragments computed with a different grid.
+INTEGRATOR_STAMP = ('Gauss-Legendre LOS + ln-theta trapezoid, '
+                    f'theta_min={THETA_MIN_FRAC:g}*aperture, n_theta={N_THETA}')
+
+
 def compute_J_and_containment(rho, d_kpc, aperture, theta_max=np.pi / 2,
-                              n_theta=400, n_L=64, frac=0.95):
+                              n_theta=N_THETA, n_L=64, frac=0.95):
     # green_Js is the J-factor within `aperture` (0.5 deg); theta95 is the 95%
     # containment angle of the full J-factor (integrated to theta_max); full_Js
     # is that full J-factor itself (integrated to theta_max). All come
-    # from ONE deterministic quadrature -- ~95x faster than the previous vegas
-    # Monte-Carlo and bias-free to <0.05% vs the production reference (validated
-    # against the Diemer_backup green_Js and an independent scipy dblquad). Being
-    # deterministic, theta_max=pi/2 (true all-sky) is essentially free, so we no
-    # longer truncate (the old 10-deg cut clamped theta95 for the nearest dwarfs).
+    # from ONE deterministic quadrature. Deterministic, so theta_max=pi/2 (true
+    # all-sky) is essentially free and we no longer truncate (the old 10-deg cut
+    # clamped theta95 for the nearest dwarfs).
+    # Accuracy, relative to an independent converged reference (sinh-substituted
+    # exact-geometry LOS, composite GL in ln theta, brentq for theta95), measured
+    # on Green halos from the Diemer catalog (rs/d from 4e-4 to 2.7, d=23-250 kpc;
+    # review scratch indep_check.py): |J_full| <= 1.4e-5, J(<aperture) <= 7.3e-5,
+    # theta95 +2e-5 to +4.6e-4 (positive, from interpolating the cdf in ln theta).
+    # tests/test_jhalopos_gl.py re-checks J(<ap) 3e-4, J_full 5e-5, theta95 3e-4 (compact) / 1e-3 (extended) on
+    # synthetic NFW halos (compact and extended). Not independently checked here:
+    # steeper-than-NFW cusps (see w[0] note below).
+    # The theta grid starts at 1e-6*aperture: the first interval [0, th[1]] is the
+    # analytic constant-w cusp fill, only accurate if th[1] is tiny (a 1e-3 start
+    # biased compact distant halos low by up to 0.77%, invisible to node-count
+    # convergence). Cost is ~1.4-1.6x the old 400-node grid (warm timing, shared node).
     d = d_kpc
     # log-spaced theta grid for resolution across scales, with theta=0 and the
     # aperture forced in as exact nodes (so J(<aperture) is read off directly).
     th = np.unique(np.concatenate([
         [0.0],
-        np.logspace(np.log10(aperture * 1e-3), np.log10(theta_max), n_theta),
+        np.logspace(np.log10(aperture * THETA_MIN_FRAC), np.log10(theta_max), n_theta),
         [aperture]]))
     assert np.any(th == aperture), 'aperture must survive as an exact theta node'
 
@@ -57,12 +75,18 @@ def compute_J_and_containment(rho, d_kpc, aperture, theta_max=np.pi / 2,
     # w(theta) DIVERGES as theta->0 and w[0]=w[1] would bias green_J low -- such
     # profiles need analytic treatment of the divergent first interval.
     w[0] = w[1]
-    cdf = np.concatenate([[0.0],
-                          np.cumsum(0.5 * (w[1:] + w[:-1]) * np.diff(th))])
+    # Integrate on the log grid: J = int w*theta d(ln theta), trapezoid in ln theta
+    # (w*theta is smooth in ln theta; the trapezoid in theta itself over-/under-
+    # counts the cusp and tail). The first interval [0, th[1]] is the analytic
+    # integral of the constant cusp limit: th[1]*w[1] (w*theta -> w1*theta there).
+    g = w[1:] * th[1:]
+    lt = np.log(th[1:])
+    cdf = np.concatenate([[0.0, th[1] * w[1]],
+                          th[1] * w[1] + np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(lt))])
 
     J_full = cdf[-1]
     J_aperture = np.interp(aperture, th, cdf)    # exact: aperture is a node
-    theta95 = np.interp(frac * J_full, cdf, th)  # 95% containment of full J
+    theta95 = np.exp(np.interp(frac * J_full, cdf[1:], lt))  # interpolate in ln theta
     green_J = (J_aperture * u.solMass ** 2 * const.c ** 4 / (u.kpc ** 5)).to(u.GeV ** 2 / u.cm ** 5).value
     full_J = (J_full * u.solMass ** 2 * const.c ** 4 / (u.kpc ** 5)).to(u.GeV ** 2 / u.cm ** 5).value
     return green_J, theta95, full_J

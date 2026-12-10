@@ -1,18 +1,19 @@
 """Jhalopos uses the deterministic Gauss-Legendre J-factor, not vegas.
 
 Synthetic NFW halos stand in for SatGen Green profiles (no data, no SatGen).
-The reference is the retired Jhalopos path -- vegas Monte Carlo over (L, theta)
-with the small-angle radius sqrt((L-d)^2 + (L*theta)^2) -- re-implemented here.
+The reference is a deterministic, independent, converged quadrature in the test.
 """
 import re
 from pathlib import Path
 
 import numpy as np
 import pytest
+from numpy.polynomial.legendre import leggauss
+from scipy.optimize import brentq
 from astropy import constants as const
 from astropy import units as u
 
-from jfactor_quad import compute_J_and_containment
+from jfactor_quad import compute_J_and_containment, INTEGRATOR_STAMP
 
 PYDIR = Path(__file__).resolve().parent.parent / 'python'
 APERTURE = 0.5 * np.pi / 180
@@ -26,30 +27,47 @@ def nfw(rhos, rs):
 HALOS = [(nfw(5e7, 0.5), 60.0), (nfw(2e7, 1.5), 150.0), (nfw(1e8, 0.2), 250.0)]
 
 
-def vegas_small_angle(rho, d, seed):
-    """The pre-change Jhalopos integral (vegas, small-angle radius)."""
-    vegas = pytest.importorskip('vegas', reason='needs the J_calc environment')
-    np.random.seed(seed)
+def reference_J(rho, d, theta_max, nt=1500, nu=1500, umin=25):
+    """Independent converged J(<theta_max): exact geometry, sinh-substituted GL
+    along the line of sight (both sides of closest approach), GL in ln(theta)
+    over [theta_max*exp(-umin), theta_max], plus the analytic w/theta -> const
+    tail below. Valid for theta_max up to pi/2 (impact parameter d sin(theta))."""
+    gx, gw = leggauss(nu)
+    lo, hi = np.log(theta_max) - umin, np.log(theta_max)
+    uu = 0.5 * (hi - lo) * gx + 0.5 * (hi + lo)
+    wu = 0.5 * (hi - lo) * gw
+    th = np.exp(uu)
+    L0, b = d * np.cos(th), d * np.sin(th)
+    tx, tw = leggauss(nt)
+    I = np.zeros_like(th)
+    for tl, tu in [(np.arcsinh(-L0 / b), 0 * b), (0 * b, np.arcsinh((2 * d - L0) / b))]:
+        h = 0.5 * (tu - tl)
+        t = 0.5 * (tu + tl)[:, None] + h[:, None] * tx[None, :]
+        r = b[:, None] * np.cosh(t)
+        I += (rho(r) ** 2 * b[:, None] * np.cosh(t) * h[:, None] * tw[None, :]).sum(1)
+    w = 2 * np.pi * np.sin(th) * I * th
+    tail = 2 * np.pi * np.sin(th[0]) * I[0] * th[0]
+    return ((w * wu).sum() + tail) * CONV
 
-    @vegas.lbatchintegrand
-    def f(x):
-        L, th = x[:, 0], x[:, 1]
-        r = np.sqrt((L - d) ** 2 + (L * th) ** 2)
-        return rho(r) ** 2 * 2 * np.pi * np.sin(th)
 
-    integ = vegas.Integrator([[0, 2 * d], [0, APERTURE]])
-    integ(f, nitn=10, neval=1e4)
-    res = integ(f, nitn=10, neval=1e4)
-    return res.mean * CONV, res.sdev * CONV
+def reference_theta95(rho, d, J_full):
+    return brentq(lambda T: reference_J(rho, d, T, nt=400, nu=400) - 0.95 * J_full,
+                  APERTURE * 1e-6, np.pi / 2, xtol=1e-12, rtol=1e-9)
 
 
-@pytest.mark.parametrize('rho,d', HALOS)
-def test_gl_matches_vegas_small_angle(rho, d):
+@pytest.mark.parametrize('rho,d', HALOS + [(nfw(1e8, 0.1), 250.0)])
+def test_gl_J_aperture_matches_converged_reference(rho, d):
     gl = compute_J_and_containment(rho, d, APERTURE)[0]
-    ref, sig = vegas_small_angle(rho, d, seed=1)
-    # MC error plus the small-angle radius error, O(aperture^2) = 7.6e-5 of r^2,
-    # far below the vegas error (about 5e-4 relative); 5 sigma and a 3e-3 floor.
-    assert abs(gl - ref) < max(5 * sig, 3e-3 * ref)
+    assert abs(gl / reference_J(rho, d, APERTURE) - 1) < 3e-4
+
+
+# one compact (rs/d = 8e-4) and one extended (rs/d = 2) halo
+@pytest.mark.parametrize('rho,d,tol95', [(nfw(1e8, 0.2), 250.0, 3e-4), (nfw(1e6, 40.0), 20.0, 1e-3)])
+def test_gl_full_J_and_theta95_match_converged_reference(rho, d, tol95):
+    _, t95, Jf = compute_J_and_containment(rho, d, APERTURE)
+    ref_f = reference_J(rho, d, np.pi / 2)
+    assert abs(Jf / ref_f - 1) < 5e-5
+    assert abs(t95 / reference_theta95(rho, d, ref_f) - 1) < tol95
 
 
 def test_gl_is_deterministic():
@@ -64,13 +82,20 @@ def test_jhalopos_uses_gl_quadrature():
     src = (PYDIR / 'Jhalopos.py').read_text()
     assert 'import vegas' not in src and 'from vegas' not in src
     assert 'compute_J_and_containment(' in src
-    m = re.search(r"integrator='([^']*)'", src)
-    assert m and 'stochastic' not in m.group(1) and 'Gauss-Legendre' in m.group(1)
+    assert 'integrator=INTEGRATOR_STAMP' in src
+    assert 'Gauss-Legendre' in INTEGRATOR_STAMP and 'n_theta=630' in INTEGRATOR_STAMP
 
 
 def test_jdwarf_shares_the_quadrature():
-    assert 'from jfactor_quad import compute_J_and_containment' in (
-        PYDIR / 'Jdwarf.py').read_text()
+    src = (PYDIR / 'Jdwarf.py').read_text()
+    assert 'from jfactor_quad import compute_J_and_containment' in src
+    assert 'integrator=INTEGRATOR_STAMP' in src
+
+
+def test_callers_use_default_grid():
+    for name in ('Jdwarf.py', 'Jhalopos.py'):
+        src = (PYDIR / name).read_text()
+        assert 'n_theta' not in src and 'theta_min' not in src
 
 
 @pytest.mark.needs_data

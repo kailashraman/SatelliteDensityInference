@@ -50,7 +50,7 @@ from util import *
 import config
 import provenance
 from halo_weights import *
-from jfactor_quad import compute_J_and_containment
+from jfactor_quad import compute_J_and_containment, INTEGRATOR_STAMP
 
 from astropy import constants as const
 from astropy import units as u
@@ -235,6 +235,6 @@ record = provenance.stamp('python/Jhalopos.py', version=version, argv=sys.argv[1
                           group=group, chunk=CHUNK,
                           halo_slice=([int(idcs[0]), int(idcs[-1]) + 1]
                                       if len(idcs) else [0, 0]),
-                          integrator='Gauss-Legendre quadrature (deterministic, jfactor_quad.compute_J_and_containment)')
+                          integrator=INTEGRATOR_STAMP)
 provenance.savez(os.path.join(save_dir, filename), record, **result_dict)
     

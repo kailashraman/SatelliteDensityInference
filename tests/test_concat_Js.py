@@ -291,3 +291,16 @@ def test_unstamped_empty_tail_fragment_does_not_block_merge(tmp_path):
     _run(tmp_path, 'synthetic', 'Draco')
     with np.load(tmp_path / 'synthetic' / 'Draco' / 'halo_Js.npz') as data:
         assert len(data['green_Js']) == 10
+
+
+def test_refuses_to_mix_quadrature_grid_stamps(tmp_path, capsys):
+    """Fragments from two theta-grid conventions (e.g. a partial rerun after a
+    grid change) must not merge; applies to Jdwarf and Jhalopos fragments alike."""
+    gdir = tmp_path / 'synthetic' / 'Draco' / 'halo_Js'
+    _fragment(gdir, 0, n=5, start=0, integrator='GL, theta_min=1e-3*aperture, n_theta=400')
+    _fragment(gdir, 1, n=5, start=5, integrator='GL, theta_min=1e-6*aperture, n_theta=630')
+
+    with pytest.raises(SystemExit) as excinfo:
+        _run(tmp_path, 'synthetic', 'Draco')
+    assert excinfo.value.code == 1
+    assert 'differing integrator stamps' in capsys.readouterr().out

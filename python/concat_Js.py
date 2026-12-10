@@ -126,8 +126,8 @@ for dwarf in dwarfs:
     # A partial rerun with a changed integrator (vegas -> Gauss-Legendre) would
     # leave fragments from two methods; merging them is silent and unrecoverable.
     # Legacy (deposited vegas) fragments carry no stamp, i.e. integrator None.
-    # Only Jhalopos stamps `integrator` (Jdwarf fragments carry none, so this
-    # guard is a no-op there). Empty fragments (halo_slice start == stop, e.g.
+    # Jhalopos and Jdwarf both stamp `integrator` (the quadrature grid
+    # convention, jfactor_quad.INTEGRATOR_STAMP). Empty fragments (halo_slice start == stop, e.g.
     # the tail tasks past the catalog end) hold no values and are ignored.
     stamps = set()
     for f in fragment_files:

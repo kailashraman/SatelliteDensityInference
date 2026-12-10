@@ -257,7 +257,7 @@ def compute_J_factor(rho, d_kpc, integ_angle):
 def compute_angle(d_kpc, rs_kpc):
     return np.arctan(rs_kpc / d_kpc)
 
-from jfactor_quad import compute_J_and_containment
+from jfactor_quad import compute_J_and_containment, INTEGRATOR_STAMP
 
 # ====================================================================================== #
     
@@ -303,7 +303,8 @@ result_dict = {
 record = provenance.stamp('python/Jdwarf.py', version=version, argv=sys.argv[1:],
                           inputs=[config.h5_path(version)],
                           dwarf=name, group=group, n_groups=GROUPS,
-                          halo_slice=[int(start), int(stop)])
+                          halo_slice=[int(start), int(stop)],
+                          integrator=INTEGRATOR_STAMP)
 provenance.savez(os.path.join(save_dir, filename), record, **result_dict)
 
 # remove heartbeat file on success
