@@ -1929,3 +1929,29 @@ for a mutation check: change the units of one argument at the call site and
 require the suite to fail. The stored reference must not be regenerated from
 the new code.
 
+
+## Post-hoc bin coarsening that bypasses an earlier resolution guard
+
+**Where:** adaptive binning or tabulation code (weighted-quantile
+prior tables, histogram-based lookup tables) that checks the bin count or
+resolution and afterwards merges, prunes or drops bins, for example merging
+bins below a minimum occupancy or effective sample size, or dropping empty
+bins.
+
+**What goes wrong:** the merge step can remove far more bins than intended,
+for instance around one dominant weight, so the stored table falls below the
+resolution the earlier guard was meant to enforce. The coarsening tends to
+happen near the support edges, where `np.interp` then holds values flat
+beyond the first or last center. The only sign is a log line. A wrong-edge
+deletion (removing the outer edge rather than the shared one) shrinks the
+support, but clipping still assigns those points to the end bin, so weight
+and occupancy checks keep passing.
+
+**What to flag:** any merge, prune or drop step that runs after a resolution
+check and does not re-run that check or limit how much it changes. Flag tests
+for such a step that check finiteness and occupancy but never place the
+dominant point at either end of the support, or never assert that the outer
+edges are unchanged and that the new edges are a subset of the old. Check that
+the array the interpolator actually reads (the centers, not the edges) is
+asserted strictly increasing, and that the binning rule is in the build stamp,
+so tables built under different rules can't be mixed in one summary.
