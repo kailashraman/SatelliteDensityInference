@@ -147,6 +147,9 @@ if _dja_override is not None and not _dja_override.strip():
 DJA_RESULTS_DIR = (Path(_dja_override).expanduser().resolve() if _dja_override else
                    REPO_ROOT.parent / 'DwarfJeansAnalysis' / 'results' / 'production')
 
+# Seed for the per-host mock-observer azimuth in Jhalopos.py (observer.py).
+OBSERVER_SEED = 20240611
+
 # Default prior for Dwarf.get_Jeans_results(). The prior ladder in Part II
 # selects others explicitly; this is only the fallback.
 DJA_PRIOR = 'loguniform'

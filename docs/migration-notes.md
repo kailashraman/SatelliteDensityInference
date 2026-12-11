@@ -211,10 +211,17 @@ into the deposited 2432159-halo array; it refuses to merge fragments whose
 `integrator` stamps differ (legacy vegas fragments are unstamped), so the two
 methods cannot mix. A rerun is bit-reproducible.
 
-* **The random rotation is dead code.** The module draws a random z-rotation and
-  builds `gc_rotated`, then takes its distance from the *unrotated* `gc`, so the
-  result does not depend on the draw. Ported unchanged; removing it would be a
-  behaviour change to a reference product.
+* **The random rotation was dead code, now fixed.** The published product drew
+  a random z-rotation and built `gc_rotated`, but took the distance from the
+  *unrotated* `gc`, so every halo was seen from astropy's default Sun at one
+  fixed azimuth, contrary to the papers' random observer azimuth. Now
+  `observer.py` rotates that default Sun (8.122 kpc, z_sun 20.8 pc, as in
+  `Jdata.py`) about the host's z-axis by a per-host (`mwID`) azimuth drawn from
+  `default_rng([config.OBSERVER_SEED, mwID])`, independent of chunking; seed and
+  Sun parameters are in the provenance stamp. At phi=0 it reproduces the old
+  distances (~1e-15). Velocities are not used. `halo_weights.py` (lines 77, 90)
+  and `Jdwarf.py` (118-119) still compute an unused fixed-observer distance;
+  left untouched.
 
 **Layout changed deliberately.** The two sources disagree: the script writes
 `paper_Js/<version>/halo_position/`, while the on-disk artifact and the plot

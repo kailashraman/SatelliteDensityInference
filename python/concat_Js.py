@@ -126,6 +126,8 @@ for dwarf in dwarfs:
     # A partial rerun with a changed integrator (vegas -> Gauss-Legendre) would
     # leave fragments from two methods; merging them is silent and unrecoverable.
     # Legacy (deposited vegas) fragments carry no stamp, i.e. integrator None.
+    # Jhalopos also stamps `observer_seed` (None for fixed-observer fragments
+    # and every non-halo_position product), so those cannot mix either.
     # Jhalopos and Jdwarf both stamp `integrator` (the quadrature grid
     # convention, jfactor_quad.INTEGRATOR_STAMP). Empty fragments (halo_slice start == stop, e.g.
     # the tail tasks past the catalog end) hold no values and are ignored.
@@ -135,11 +137,12 @@ for dwarf in dwarfs:
         sl = record.get('halo_slice')
         if sl is not None and sl[0] == sl[1]:
             continue
-        stamps.add(record.get('integrator'))
+        stamps.add((record.get('integrator'), record.get('observer_seed')))
     if len(stamps) > 1:
-        print(f'{dwarf}: fragments have differing integrator stamps '
-              f'{sorted(stamps, key=str)} (None = unstamped/legacy); '
-              f'refusing to write')
+        print(f'{dwarf}: fragments have differing integrator stamps / '
+              f'observer seeds (integrator, observer_seed) '
+              f'{sorted(stamps, key=str)} (None = unstamped/legacy or no '
+              f'observer); refusing to write')
         had_error = True
         continue
 

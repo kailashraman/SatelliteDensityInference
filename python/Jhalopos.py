@@ -12,16 +12,14 @@ with the exact law-of-cosines radius, evaluated at each halo's own distance.
 (The originally published product used a small-angle radius sqrt((L-d)^2 + (L*theta)^2) and
 unseeded vegas Monte Carlo; both were replaced, see docs/migration-notes.md.)
 
-One hazard, in docs/migration-notes.md:
-
-The random rotation is dead code. The module draws a random z-rotation and
-builds `gc_rotated`, but the distance used comes from the unrotated `gc`, so
-the rotation has no effect and the result does not depend on the draw.
-Ported unchanged: removing it would be a behaviour change to a published
-product.
+The observer is astropy's default Galactocentric Sun (8.122 kpc, z_sun
+20.8 pc) rotated about the host's z-axis by a random azimuth, one per host
+(mwID), seeded by config.OBSERVER_SEED (observer.py). The published product
+computed d from the unrotated frame (the draw was dead code, so every host was
+seen from one fixed azimuth); see docs/migration-notes.md.
 
 Usage:
-    python Jhalopos.py <version> <group>
+    python Jhalopos.py <version> <group> [seed]
 """
 import sys, os
 import numpy as np
@@ -49,13 +47,14 @@ from matplotlib.backends.backend_pdf import PdfPages
 from util import *
 import config
 import provenance
+from observer import observer_distance, default_sun_kpc
 from halo_weights import *
 from jfactor_quad import compute_J_and_containment, INTEGRATOR_STAMP
 
 from astropy import constants as const
 from astropy import units as u
-from astropy.coordinates import SkyCoord
-from astropy.coordinates.matrix_utilities import rotation_matrix
+from astropy.coordinates import Galactocentric
+import astropy
 from astropy.constants import G
 
 # set up colossus cosmology to match SatGen
@@ -72,6 +71,7 @@ col_co = co.setCosmology('SatGen')
 ### Get job details
 group = int(sys.argv[2])
 version = sys.argv[1]
+seed = int(sys.argv[3]) if len(sys.argv) > 3 else config.OBSERVER_SEED
 
 # Layout: paper_Js/halo_position/<version>/, NOT paper_Js/<version>/halo_position/.
 # The latter is what upstream writes, but it puts a non-dwarf directory beside
@@ -101,6 +101,7 @@ with get_h5(version) as f:
     Greens = f['Green_params'][()]
     Mvir = f["virial_mass"][()]
     positions = f['position'][()]
+    mwIDs = f['mwID'][()]
 
 ####
 
@@ -108,6 +109,7 @@ CHUNK = 5000                      # halos per array task
 idcs = np.arange(len(Mvir))[group * CHUNK: (group + 1) * CHUNK]
 Greens = Greens[idcs]
 positions = positions[idcs]
+mwIDs = mwIDs[idcs]
 Mvir = Mvir[idcs]
 
 ####
@@ -118,17 +120,8 @@ for i in range(len(halo_instances)):
     # halo_instances[i].update_mass(Greens[i][0])
 
 ### Compute halo distances
-gc = SkyCoord(x=positions[:,0]*u.kpc, y=positions[:,1]*u.kpc, z=positions[:,2]*u.kpc, frame='galactocentric')
-# Generate a random angle (e.g., around z-axis)
-random_angle = np.random.uniform(0, 360) * u.deg
-# Create rotation matrix (rotating around z-axis)
-rot_matrix = rotation_matrix(random_angle, axis='z')
-# Get the Cartesian representation and apply rotation
-gc_rotated = gc.cartesian.transform(rot_matrix)
-# Convert back to SkyCoord in galactocentric frame
-gc_rotated = SkyCoord(gc_rotated, frame='galactocentric')
-
-d = gc.transform_to('galactic').distance.value
+# Each host's observer azimuth depends only on (seed, mwID), not on the chunking.
+d = observer_distance(positions, mwIDs, seed)
 
 # ====================================================================================== #
 
@@ -235,6 +228,11 @@ record = provenance.stamp('python/Jhalopos.py', version=version, argv=sys.argv[1
                           group=group, chunk=CHUNK,
                           halo_slice=([int(idcs[0]), int(idcs[-1]) + 1]
                                       if len(idcs) else [0, 0]),
-                          integrator=INTEGRATOR_STAMP)
+                          integrator=INTEGRATOR_STAMP,
+                          observer_seed=seed,
+                          observer_sun=dict(galcen_distance_kpc=float(Galactocentric().galcen_distance.to_value(u.kpc)),
+                                            z_sun_pc=float(Galactocentric().z_sun.to_value(u.pc)),
+                                            xyz_kpc=default_sun_kpc().tolist(),
+                                            astropy=astropy.__version__))
 provenance.savez(os.path.join(save_dir, filename), record, **result_dict)
     

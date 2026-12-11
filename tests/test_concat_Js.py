@@ -16,7 +16,7 @@ import config
 import provenance
 
 
-def _fragment(directory, group, n, start, version=None, integrator=None):
+def _fragment(directory, group, n, start, version=None, integrator=None, observer_seed=None):
     """A stand-in Jdwarf fragment.
 
     `version` is left unset by default: provenance.stamp rejects a version that
@@ -26,7 +26,8 @@ def _fragment(directory, group, n, start, version=None, integrator=None):
     directory.mkdir(parents=True, exist_ok=True)
     record = provenance.stamp('python/Jdwarf.py', version=version,
                               group=group, halo_slice=[start, start + n],
-                              **({'integrator': integrator} if integrator else {}))
+                              **({'integrator': integrator} if integrator else {}),
+                              **({'observer_seed': observer_seed} if observer_seed is not None else {}))
     return provenance.savez(
         directory / f'halo_Js-{group}', record,
         green_Js=np.arange(start, start + n, dtype=float),
@@ -270,6 +271,28 @@ def test_refuses_to_mix_integrator_stamps(tmp_path, capsys):
     out = capsys.readouterr().out
     assert 'differing integrator stamps' in out and 'Gauss-Legendre' in out
     assert not (tmp_path / 'synthetic' / 'Draco' / 'halo_Js.npz').exists()
+
+
+def test_refuses_to_mix_observer_seeds(tmp_path, capsys):
+    """Fixed-observer fragments (no observer_seed) or other-seed fragments must
+    not merge with seeded ones, even when the integrator stamp matches."""
+    for other in (None, 2):
+        gdir = tmp_path / f'synthetic{other}' / 'Draco' / 'halo_Js'
+        _fragment(gdir, 0, n=5, start=0, integrator='Gauss-Legendre', observer_seed=1)
+        _fragment(gdir, 1, n=5, start=5, integrator='Gauss-Legendre', observer_seed=other)
+        with pytest.raises(SystemExit) as excinfo:
+            _run(tmp_path, f'synthetic{other}', 'Draco')
+        assert excinfo.value.code == 1
+        assert 'observer seeds' in capsys.readouterr().out
+        assert not (tmp_path / f'synthetic{other}' / 'Draco' / 'halo_Js.npz').exists()
+
+
+def test_merges_fragments_with_same_observer_seed(tmp_path):
+    gdir = tmp_path / 'synthetic' / 'Draco' / 'halo_Js'
+    for group in range(2):
+        _fragment(gdir, group, n=5, start=group * 5, integrator='Gauss-Legendre', observer_seed=1)
+    _run(tmp_path, 'synthetic', 'Draco')
+    assert (tmp_path / 'synthetic' / 'Draco' / 'halo_Js.npz').exists()
 
 
 def test_merges_fragments_with_matching_integrator_stamps(tmp_path):

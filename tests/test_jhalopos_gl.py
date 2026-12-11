@@ -115,8 +115,14 @@ def test_jhalopos_call_site_matches_deposited_vegas(tmp_path):
     ref = np.load(Path(__file__).parent / 'fixtures'
                   / 'halo_position_Diemer_group3_vegas.npz')['green_Js']
     env = dict(os.environ, SDI_RESULTS_DIR=str(tmp_path))
-    subprocess.run([sys.executable, str(PYDIR / 'Jhalopos.py'), 'Diemer', '3'],
-                   check=True, env=env, cwd=tmp_path)
+    # The fixture was made with the unrotated default Sun; pin phi=0 so this
+    # keeps testing the J quadrature, not the (random) observer azimuth.
+    pin = ("import sys, runpy, numpy as np; sys.path.insert(0, %r); import observer; "
+           "observer.host_azimuths = lambda m, s: np.zeros(len(m)); "
+           "sys.argv = ['Jhalopos.py', 'Diemer', '3']; "
+           "runpy.run_path(%r, run_name='__main__')"
+           % (str(PYDIR), str(PYDIR / 'Jhalopos.py')))
+    subprocess.run([sys.executable, '-c', pin], check=True, env=env, cwd=tmp_path)
     out = tmp_path / 'paper_Js' / 'halo_position' / 'Diemer' / 'halo_Js' / 'halo_Js-3.npz'
     new = np.load(out)['green_Js']
     assert new.shape == ref.shape
