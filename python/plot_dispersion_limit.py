@@ -94,6 +94,8 @@ def build():
         unique_mwIDs = np.unique(mwID)
         for mw in unique_mwIDs:
             mw_inds = np.where(mwID == mw)[0]
+            # Drop each host's four most massive halos to mirror the paper's sample,
+            # which excludes the MW's four most massive dwarf galaxies.
             four_most_massive_indices = mw_inds[np.argsort(logMpeak[mw_inds])[-4:]]
             remove_lmc_mask[four_most_massive_indices] = False
 

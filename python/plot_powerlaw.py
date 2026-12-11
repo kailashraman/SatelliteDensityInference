@@ -161,6 +161,8 @@ def _lmc_mask(version):
     remove_lmc_mask = np.ones(len(mpeak), dtype=bool)
     for mw in np.unique(mwID):
         mw_inds = np.where(mwID == mw)[0]
+        # Drop each host's four most massive halos to mirror the paper's sample,
+        # which excludes the MW's four most massive dwarf galaxies.
         four_most_massive_indices = mw_inds[np.argsort(mpeak[mw_inds])[-4:]]
         remove_lmc_mask[four_most_massive_indices] = False
 
