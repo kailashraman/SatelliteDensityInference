@@ -2049,4 +2049,7 @@ its reason over time, and is later "fixed" by restoring the object.
 negative or non-finite); quantile products whose quantiles are exactly equal;
 and restoring a previously excluded object without checking that its upstream
 weights are non-degenerate. Prefer exclusions that test the product itself
-over hardcoded name lists.
+over hardcoded name lists, but a data-derived filter must report what it
+drops (otherwise a later degeneracy silently shrinks the figure), and the
+provenance input list must be built from the points actually plotted, not
+from the candidates before filtering.
