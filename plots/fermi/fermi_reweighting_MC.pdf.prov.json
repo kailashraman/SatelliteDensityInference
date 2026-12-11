@@ -4,7 +4,7 @@
   "dja_snapshot": null,
   "fermi_version": "update",
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/fermi/fermi_reweighting_MC.pdf",
-  "git_commit": "88b77f7198c532131825a6bc457b798b03401598",
+  "git_commit": "cd1753eaa8b2a4a2eeed63fef8936bcd06c1f4ca",
   "git_dirty": true,
   "h5_file": null,
   "h5_fingerprint": null,
@@ -2451,5 +2451,5 @@
   "satgen_version": null,
   "script": "python/plot_fermi_reweighting.py",
   "sim_version": null,
-  "written_utc": "2026-12-11T17:07:38+00:00"
+  "written_utc": "2026-12-11T17:16:43+00:00"
 }
