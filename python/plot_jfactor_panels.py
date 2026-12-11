@@ -380,7 +380,7 @@ def build_multipanel_jeans_priors():
     c_danieli23 = shmr_palette[2]
     c_moster18 = shmr_palette[3]
 
-    fig, axs = plt.subplots(2, 1, sharex=True, figsize=(14, 12))
+    fig, axs = plt.subplots(2, 1, sharex=True, figsize=(14, 13.2))
     plt.subplots_adjust(hspace=0)
 
     x_positions = np.arange(n_dwarfs) * 50
@@ -407,7 +407,7 @@ def build_multipanel_jeans_priors():
                        1e20, 1e21, 1e22, 1e23])
     axs[0].set_yticklabels(['', r'$10^{9}$', '', r'$10^{11}$', '', r'$10^{13}$', '', r'$10^{15}$',
                             '', r'$10^{17}$', '', r'$10^{19}$', '', r'$10^{21}$', '', r'$10^{23}$'])
-    axs[0].set_ylim(6e12, 3e22)
+    axs[0].set_ylim(6e11, 3e22)
 
     # ===== BOTTOM PANEL: SHMR-weighted priors =====
     axs[1].errorbar(x_positions + 0.5 * off, j_f18['J_50'][idcs],
@@ -430,7 +430,7 @@ def build_multipanel_jeans_priors():
                        1e20, 1e21, 1e22, 1e23])
     axs[1].set_yticklabels(['', r'$10^{9}$', '', r'$10^{11}$', '', r'$10^{13}$', '', r'$10^{15}$',
                             '', r'$10^{17}$', '', r'$10^{19}$', '', r'$10^{21}$', '', r'$10^{23}$'])
-    axs[1].set_ylim(6e12, 3e22)
+    axs[1].set_ylim(6e11, 3e22)
 
     _shade_and_ticks(axs)
 
@@ -444,7 +444,7 @@ def build_multipanel_jeans_priors():
         Line2D([0], [0], marker=markers[3], color=c_fattahi_top, linestyle='None', markersize=10,
               mfc='white', label=r'Jeans analyses - Fattahi+18-weighted \texttt{SatGen} log-normal prior'),
     ]
-    axs[0].legend(loc='lower left', fontsize=17, handles=top_proxies, ncol=2, frameon=False)
+    axs[0].legend(loc='lower left', fontsize=17, handles=top_proxies, ncol=1, frameon=False)
 
     bot_proxies = [
         Line2D([0], [0], marker=markers[3], color=c_fattahi_bot, linestyle='None', markersize=10,
