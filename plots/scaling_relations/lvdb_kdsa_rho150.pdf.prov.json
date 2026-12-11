@@ -3,15 +3,15 @@
     "all"
   ],
   "dja_snapshot": null,
-  "figure": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/plots/scaling_relations/lvdb_kdsa_rho150.pdf",
-  "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
+  "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/scaling_relations/lvdb_kdsa_rho150.pdf",
+  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
   "git_dirty": true,
   "h5_file": null,
   "h5_fingerprint": null,
   "inputs": [
     {
-      "mtime": 1785792705,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Bootes I.npz",
+      "mtime": 1796965099,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Bootes I.npz",
       "provenance": {
         "argv": [
           "2",
@@ -19,12 +19,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -33,14 +33,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:45+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:19+00:00"
       },
-      "size": 11637
+      "size": 11918
     },
     {
-      "mtime": 1785792700,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Bootes II.npz",
+      "mtime": 1796965109,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Bootes II.npz",
       "provenance": {
         "argv": [
           "3",
@@ -48,12 +52,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -62,14 +66,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:40+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:29+00:00"
       },
-      "size": 11641
+      "size": 11923
     },
     {
-      "mtime": 1785792701,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Bootes III.npz",
+      "mtime": 1796965109,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Bootes III.npz",
       "provenance": {
         "argv": [
           "4",
@@ -77,12 +85,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes III",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -91,14 +99,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:41+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:29+00:00"
       },
-      "size": 11626
+      "size": 11925
     },
     {
-      "mtime": 1785792700,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Coma Berenices.npz",
+      "mtime": 1796965095,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Coma Berenices.npz",
       "provenance": {
         "argv": [
           "9",
@@ -106,12 +118,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Coma Berenices",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -120,14 +132,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:40+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:15+00:00"
       },
-      "size": 11598
+      "size": 11876
     },
     {
-      "mtime": 1785792706,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Canes Venatici I.npz",
+      "mtime": 1796965115,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Canes Venatici I.npz",
       "provenance": {
         "argv": [
           "5",
@@ -135,12 +151,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Canes Venatici I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -149,14 +165,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:46+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:35+00:00"
       },
-      "size": 11575
+      "size": 11861
     },
     {
-      "mtime": 1785792708,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Canes Venatici II.npz",
+      "mtime": 1796965117,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Canes Venatici II.npz",
       "provenance": {
         "argv": [
           "6",
@@ -164,12 +184,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Canes Venatici II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -178,14 +198,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:48+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:37+00:00"
       },
-      "size": 11645
+      "size": 11932
     },
     {
-      "mtime": 1785792706,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Draco.npz",
+      "mtime": 1796965101,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Draco.npz",
       "provenance": {
         "argv": [
           "11",
@@ -193,12 +217,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Draco",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -207,14 +231,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:46+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:21+00:00"
       },
-      "size": 11570
+      "size": 11865
     },
     {
-      "mtime": 1785792702,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Eridanus IV.npz",
+      "mtime": 1796965091,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Eridanus IV.npz",
       "provenance": {
         "argv": [
           "13",
@@ -222,12 +250,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Eridanus IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -236,14 +264,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:31:42+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:11+00:00"
       },
-      "size": 11630
+      "size": 11926
     },
     {
-      "mtime": 1785792749,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Fornax.npz",
+      "mtime": 1796965093,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Fornax.npz",
       "provenance": {
         "argv": [
           "14",
@@ -251,12 +283,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Fornax",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -265,14 +297,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:32:29+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:13+00:00"
       },
-      "size": 11582
+      "size": 11834
     },
     {
-      "mtime": 1785792767,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Hercules.npz",
+      "mtime": 1796965132,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Hercules.npz",
       "provenance": {
         "argv": [
           "16",
@@ -280,12 +316,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Hercules",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -294,14 +330,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:32:47+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:52+00:00"
       },
-      "size": 11641
+      "size": 11923
     },
     {
-      "mtime": 1785792807,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Leo I.npz",
+      "mtime": 1796965130,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Leo I.npz",
       "provenance": {
         "argv": [
           "17",
@@ -309,12 +349,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Leo I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -323,14 +363,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:27+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:50+00:00"
       },
-      "size": 11537
+      "size": 11813
     },
     {
-      "mtime": 1785792807,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Leo II.npz",
+      "mtime": 1796965130,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Leo II.npz",
       "provenance": {
         "argv": [
           "18",
@@ -338,12 +382,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Leo II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -352,14 +396,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:27+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:50+00:00"
       },
-      "size": 11569
+      "size": 11876
     },
     {
-      "mtime": 1785792810,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Leo IV.npz",
+      "mtime": 1796965133,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Leo IV.npz",
       "provenance": {
         "argv": [
           "19",
@@ -367,12 +415,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Leo IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -381,14 +429,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:30+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:53+00:00"
       },
-      "size": 11610
+      "size": 11920
     },
     {
-      "mtime": 1785792809,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Pegasus III.npz",
+      "mtime": 1796965132,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Pegasus III.npz",
       "provenance": {
         "argv": [
           "22",
@@ -396,12 +448,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Pegasus III",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -410,14 +462,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:29+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:52+00:00"
       },
-      "size": 11636
+      "size": 11919
     },
     {
-      "mtime": 1785792809,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Pegasus IV.npz",
+      "mtime": 1796965131,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Pegasus IV.npz",
       "provenance": {
         "argv": [
           "23",
@@ -425,12 +481,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Pegasus IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -439,14 +495,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:29+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:51+00:00"
       },
-      "size": 11635
+      "size": 11927
     },
     {
-      "mtime": 1785792811,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Sculptor.npz",
+      "mtime": 1796965131,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Sculptor.npz",
       "provenance": {
         "argv": [
           "26",
@@ -454,12 +514,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Sculptor",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -468,14 +528,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:31+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:51+00:00"
       },
-      "size": 11556
+      "size": 11839
     },
     {
-      "mtime": 1785792803,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Segue 1.npz",
+      "mtime": 1796965121,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Segue 1.npz",
       "provenance": {
         "argv": [
           "27",
@@ -483,12 +547,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Segue 1",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -497,14 +561,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:23+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:41+00:00"
       },
-      "size": 11637
+      "size": 11946
     },
     {
-      "mtime": 1785792802,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Sextans.npz",
+      "mtime": 1796965131,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Sextans.npz",
       "provenance": {
         "argv": [
           "28",
@@ -512,12 +580,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Sextans",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -526,14 +594,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:22+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:51+00:00"
       },
-      "size": 11588
+      "size": 11857
     },
     {
-      "mtime": 1785792801,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Sagittarius.npz",
+      "mtime": 1796965109,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Sagittarius.npz",
       "provenance": {
         "argv": [
           "25",
@@ -541,12 +613,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Sagittarius",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -555,14 +627,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:33:21+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:29+00:00"
       },
-      "size": 11249
+      "size": 11670
     },
     {
-      "mtime": 1785792862,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Ursa Major I.npz",
+      "mtime": 1796965125,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Ursa Major I.npz",
       "provenance": {
         "argv": [
           "32",
@@ -570,12 +646,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Major I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -584,14 +660,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:34:22+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:45+00:00"
       },
-      "size": 11634
+      "size": 11907
     },
     {
-      "mtime": 1785792856,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Ursa Major II.npz",
+      "mtime": 1796965120,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Ursa Major II.npz",
       "provenance": {
         "argv": [
           "33",
@@ -599,12 +679,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Major II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -613,14 +693,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:34:16+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:40+00:00"
       },
-      "size": 11625
+      "size": 11927
     },
     {
-      "mtime": 1785792861,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Ursa Minor.npz",
+      "mtime": 1796965124,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Ursa Minor.npz",
       "provenance": {
         "argv": [
           "34",
@@ -628,12 +712,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Minor",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -642,14 +726,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:34:21+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:44+00:00"
       },
-      "size": 11576
+      "size": 11873
     },
     {
-      "mtime": 1785792855,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Willman 1.npz",
+      "mtime": 1796965120,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/Diemer/Willman 1.npz",
       "provenance": {
         "argv": [
           "35",
@@ -657,12 +745,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Willman 1",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -671,14 +759,18 @@
         "n_inputs": 5,
         "satgen_version": "Diemer",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:34:15+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer",
+        "written_utc": "2026-12-11T04:58:40+00:00"
       },
-      "size": 11635
+      "size": 11929
     },
     {
-      "mtime": 1785793432,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Bootes I.npz",
+      "mtime": 1796965496,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Bootes I.npz",
       "provenance": {
         "argv": [
           "2",
@@ -686,12 +778,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -700,14 +792,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:43:52+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:04:56+00:00"
       },
-      "size": 11600
+      "size": 11871
     },
     {
-      "mtime": 1785793460,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Bootes II.npz",
+      "mtime": 1796965491,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Bootes II.npz",
       "provenance": {
         "argv": [
           "3",
@@ -715,12 +811,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -729,14 +825,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:20+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:04:51+00:00"
       },
-      "size": 11640
+      "size": 11933
     },
     {
-      "mtime": 1785793473,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Bootes III.npz",
+      "mtime": 1796965494,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Bootes III.npz",
       "provenance": {
         "argv": [
           "4",
@@ -744,12 +844,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes III",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -758,14 +858,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:33+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:04:54+00:00"
       },
-      "size": 11654
+      "size": 11944
     },
     {
-      "mtime": 1785793467,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Coma Berenices.npz",
+      "mtime": 1796965491,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Coma Berenices.npz",
       "provenance": {
         "argv": [
           "9",
@@ -773,12 +877,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Coma Berenices",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -787,14 +891,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:27+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:04:51+00:00"
       },
-      "size": 11614
+      "size": 11879
     },
     {
-      "mtime": 1785793478,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Canes Venatici I.npz",
+      "mtime": 1796965501,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Canes Venatici I.npz",
       "provenance": {
         "argv": [
           "5",
@@ -802,12 +910,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Canes Venatici I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -816,14 +924,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:38+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:01+00:00"
       },
-      "size": 11588
+      "size": 11872
     },
     {
-      "mtime": 1785793480,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Canes Venatici II.npz",
+      "mtime": 1796965498,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Canes Venatici II.npz",
       "provenance": {
         "argv": [
           "6",
@@ -831,12 +943,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Canes Venatici II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -845,14 +957,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:40+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:04:57+00:00"
       },
-      "size": 11612
+      "size": 11903
     },
     {
-      "mtime": 1785793474,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Draco.npz",
+      "mtime": 1796965530,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Draco.npz",
       "provenance": {
         "argv": [
           "11",
@@ -860,12 +976,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Draco",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -874,14 +990,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:34+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:30+00:00"
       },
-      "size": 11584
+      "size": 11902
     },
     {
-      "mtime": 1785793480,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Eridanus IV.npz",
+      "mtime": 1796965531,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Eridanus IV.npz",
       "provenance": {
         "argv": [
           "13",
@@ -889,12 +1009,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Eridanus IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -903,14 +1023,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:40+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:31+00:00"
       },
-      "size": 11648
+      "size": 11930
     },
     {
-      "mtime": 1785793485,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Fornax.npz",
+      "mtime": 1796965530,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Fornax.npz",
       "provenance": {
         "argv": [
           "14",
@@ -918,12 +1042,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Fornax",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -932,14 +1056,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:45+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:30+00:00"
       },
-      "size": 11575
+      "size": 11810
     },
     {
-      "mtime": 1785793481,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Hercules.npz",
+      "mtime": 1796965534,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Hercules.npz",
       "provenance": {
         "argv": [
           "16",
@@ -947,12 +1075,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Hercules",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -961,14 +1089,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:41+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:34+00:00"
       },
-      "size": 11585
+      "size": 11883
     },
     {
-      "mtime": 1785793476,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Leo I.npz",
+      "mtime": 1796965526,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Leo I.npz",
       "provenance": {
         "argv": [
           "17",
@@ -976,12 +1108,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Leo I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -990,14 +1122,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:36+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:26+00:00"
       },
-      "size": 11571
+      "size": 11852
     },
     {
-      "mtime": 1785793513,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Leo II.npz",
+      "mtime": 1796965525,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Leo II.npz",
       "provenance": {
         "argv": [
           "18",
@@ -1005,12 +1141,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Leo II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1019,14 +1155,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:13+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:25+00:00"
       },
-      "size": 11605
+      "size": 11867
     },
     {
-      "mtime": 1785793524,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Leo IV.npz",
+      "mtime": 1796965527,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Leo IV.npz",
       "provenance": {
         "argv": [
           "19",
@@ -1034,12 +1174,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Leo IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1048,14 +1188,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:24+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:27+00:00"
       },
-      "size": 11632
+      "size": 11940
     },
     {
-      "mtime": 1785793516,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Pegasus III.npz",
+      "mtime": 1796965527,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Pegasus III.npz",
       "provenance": {
         "argv": [
           "22",
@@ -1063,12 +1207,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Pegasus III",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1077,14 +1221,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:16+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:27+00:00"
       },
-      "size": 11635
+      "size": 11942
     },
     {
-      "mtime": 1785793517,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Pegasus IV.npz",
+      "mtime": 1796965526,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Pegasus IV.npz",
       "provenance": {
         "argv": [
           "23",
@@ -1092,12 +1240,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Pegasus IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1106,14 +1254,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:17+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:26+00:00"
       },
-      "size": 11645
+      "size": 11933
     },
     {
-      "mtime": 1785793509,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Sculptor.npz",
+      "mtime": 1796965553,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Sculptor.npz",
       "provenance": {
         "argv": [
           "26",
@@ -1121,12 +1273,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Sculptor",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1135,14 +1287,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:09+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:53+00:00"
       },
-      "size": 11581
+      "size": 11864
     },
     {
-      "mtime": 1785793498,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Segue 1.npz",
+      "mtime": 1796965547,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Segue 1.npz",
       "provenance": {
         "argv": [
           "27",
@@ -1150,12 +1306,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Segue 1",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1164,14 +1320,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:44:58+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:47+00:00"
       },
-      "size": 11645
+      "size": 11943
     },
     {
-      "mtime": 1785793520,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Sextans.npz",
+      "mtime": 1796965565,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Sextans.npz",
       "provenance": {
         "argv": [
           "28",
@@ -1179,12 +1339,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Sextans",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1193,14 +1353,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:20+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:06:05+00:00"
       },
-      "size": 11638
+      "size": 11906
     },
     {
-      "mtime": 1785793503,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Sagittarius.npz",
+      "mtime": 1796965546,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Sagittarius.npz",
       "provenance": {
         "argv": [
           "25",
@@ -1208,12 +1372,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Sagittarius",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1222,14 +1386,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:03+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:46+00:00"
       },
-      "size": 11310
+      "size": 11639
     },
     {
-      "mtime": 1785793545,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Ursa Major I.npz",
+      "mtime": 1796965566,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Ursa Major I.npz",
       "provenance": {
         "argv": [
           "32",
@@ -1237,12 +1405,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Major I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1251,14 +1419,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:45+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:06:06+00:00"
       },
-      "size": 11613
+      "size": 11897
     },
     {
-      "mtime": 1785793536,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Ursa Major II.npz",
+      "mtime": 1796965556,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Ursa Major II.npz",
       "provenance": {
         "argv": [
           "33",
@@ -1266,12 +1438,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Major II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1280,14 +1452,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:36+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:56+00:00"
       },
-      "size": 11641
+      "size": 11921
     },
     {
-      "mtime": 1785793542,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Ursa Minor.npz",
+      "mtime": 1796965564,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Ursa Minor.npz",
       "provenance": {
         "argv": [
           "34",
@@ -1295,12 +1471,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Minor",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1309,14 +1485,18 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:42+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:06:04+00:00"
       },
-      "size": 11602
+      "size": 11889
     },
     {
-      "mtime": 1785793535,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Willman 1.npz",
+      "mtime": 1796965559,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_quantiles/galactocentric/lvdb/Willman 1.npz",
       "provenance": {
         "argv": [
           "35",
@@ -1324,12 +1504,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Willman 1",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -1338,10 +1518,14 @@
         "n_inputs": 5,
         "satgen_version": "lvdb",
         "script": "python/compute_quantiles.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
-        "written_utc": "2026-08-03T21:45:35+00:00"
+        "vmax_units": "km/s",
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/lvdb",
+        "written_utc": "2026-12-11T05:05:59+00:00"
       },
-      "size": 11652
+      "size": 11923
     }
   ],
   "kd_version": "Diemer",
@@ -1350,5 +1534,5 @@
   "satgen_version": null,
   "script": "python/plot_scaling_relations.py",
   "sim_version": null,
-  "written_utc": "2026-08-04T20:50:27+00:00"
+  "written_utc": "2026-12-11T06:16:54+00:00"
 }

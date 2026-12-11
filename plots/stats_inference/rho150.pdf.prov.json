@@ -1,24 +1,24 @@
 {
   "argv": [
-    "inference_rho150",
+    "all",
     "Diemer",
     "0"
   ],
   "dja_snapshot": null,
-  "figure": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/plots/stats_inference/rho150.pdf",
+  "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/stats_inference/rho150.pdf",
   "figure_key": "inference_rho150",
-  "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
+  "git_commit": "1129ccabe810a8cf2f905a61c6da452513919262",
   "git_dirty": true,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
-    "mtime": 1785267594,
-    "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+    "mtime": 1787784460,
+    "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
     "size": 1376624522
   },
   "inputs": [
     {
-      "mtime": 1785267594,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+      "mtime": 1787784460,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
       "provenance": {
         "argv": [
           "build",
@@ -51,7 +51,7 @@
     },
     {
       "mtime": 1785678922,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/Diemer_rho150.npz",
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/Diemer_rho150.npz",
       "provenance": {
         "argv": null,
         "dja_snapshot": null,
@@ -77,8 +77,8 @@
       "size": 19457538
     },
     {
-      "mtime": 1785790489,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Bootes II.npz",
+      "mtime": 1796931479,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Bootes II.npz",
       "provenance": {
         "argv": [
           "3",
@@ -86,12 +86,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -100,19 +100,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:54:43+00:00"
+        "written_utc": "2026-12-10T19:37:51+00:00"
       },
-      "size": 104556963
+      "size": 104337565
     },
     {
-      "mtime": 1785790492,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Bootes III.npz",
+      "mtime": 1796931479,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Bootes III.npz",
       "provenance": {
         "argv": [
           "4",
@@ -120,12 +122,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Bootes III",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -134,19 +136,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:54:44+00:00"
+        "written_utc": "2026-12-10T19:37:51+00:00"
       },
-      "size": 131429754
+      "size": 131279561
     },
     {
-      "mtime": 1785790495,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Coma Berenices.npz",
+      "mtime": 1796931478,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Coma Berenices.npz",
       "provenance": {
         "argv": [
           "9",
@@ -154,12 +158,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Coma Berenices",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -168,19 +172,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:54:47+00:00"
+        "written_utc": "2026-12-10T19:37:51+00:00"
       },
-      "size": 122002076
+      "size": 121738376
     },
     {
-      "mtime": 1785790507,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Segue 1.npz",
+      "mtime": 1796931487,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Segue 1.npz",
       "provenance": {
         "argv": [
           "27",
@@ -188,12 +194,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Segue 1",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -202,19 +208,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:02+00:00"
+        "written_utc": "2026-12-10T19:38:03+00:00"
       },
-      "size": 53304305
+      "size": 53209861
     },
     {
-      "mtime": 1785790540,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Tucana IV.npz",
+      "mtime": 1796931531,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Tucana IV.npz",
       "provenance": {
         "argv": [
           "30",
@@ -222,12 +230,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Tucana IV",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -236,19 +244,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:33+00:00"
+        "written_utc": "2026-12-10T19:38:44+00:00"
       },
-      "size": 126175574
+      "size": 126033760
     },
     {
-      "mtime": 1785790540,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Ursa Major II.npz",
+      "mtime": 1796931531,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Ursa Major II.npz",
       "provenance": {
         "argv": [
           "33",
@@ -256,12 +266,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Ursa Major II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -270,19 +280,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:33+00:00"
+        "written_utc": "2026-12-10T19:38:44+00:00"
       },
-      "size": 111003194
+      "size": 110764380
     },
     {
-      "mtime": 1785790541,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Willman 1.npz",
+      "mtime": 1796931536,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Willman 1.npz",
       "provenance": {
         "argv": [
           "35",
@@ -290,12 +302,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Willman 1",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -304,19 +316,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:34+00:00"
+        "written_utc": "2026-12-10T19:38:48+00:00"
       },
-      "size": 119187534
+      "size": 119159514
     },
     {
-      "mtime": 1785790539,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Carina II.npz",
+      "mtime": 1796931534,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Carina II.npz",
       "provenance": {
         "argv": [
           "36",
@@ -324,12 +338,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Carina II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -338,19 +352,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:33+00:00"
+        "written_utc": "2026-12-10T19:38:47+00:00"
       },
-      "size": 98191342
+      "size": 97951395
     },
     {
-      "mtime": 1785790541,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Hydrus I.npz",
+      "mtime": 1796931529,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Hydrus I.npz",
       "provenance": {
         "argv": [
           "39",
@@ -358,12 +374,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Hydrus I",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -372,19 +388,21 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:37+00:00"
+        "written_utc": "2026-12-10T19:38:44+00:00"
       },
-      "size": 43989088
+      "size": 43876956
     },
     {
-      "mtime": 1785790544,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/weights_gc/Diemer/Reticulum II.npz",
+      "mtime": 1796931531,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/Reticulum II.npz",
       "provenance": {
         "argv": [
           "40",
@@ -392,12 +410,12 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Reticulum II",
-        "git_commit": "1ae8edf55bf04dd133790158ec300403746e918d",
+        "git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
         "git_dirty": true,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
@@ -406,15 +424,17 @@
         "n_inputs": 3,
         "satgen_version": "Diemer",
         "script": "python/compute_weights.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+        "shmr_vpeak_units": "km/s",
         "sim_version": "Diemer",
         "stochastic_arrays": [
           "mstar_weights",
           "joint_weights"
         ],
         "stochastic_caveat": "mstar_weights and joint_weights are draws from the global NumPy RNG (SHMR scatter in halo_weights.py), seeded above from zlib.crc32(f\"{version}:{dsph_idx}\") -- reproducible by rerunning this script with the same version and dsph_idx, but not recoverable for any product written before this seeding was added. mhalf_weights does not draw from the RNG and is unaffected.",
-        "written_utc": "2026-08-03T20:55:38+00:00"
+        "written_utc": "2026-12-10T19:38:46+00:00"
       },
-      "size": 75528276
+      "size": 75317384
     }
   ],
   "lvdb_version": "v1.0.5",
@@ -423,5 +443,5 @@
   "script": "python/plot_number_functions.py",
   "seed": 0,
   "sim_version": "Diemer",
-  "written_utc": "2026-08-04T20:40:12+00:00"
+  "written_utc": "2026-12-11T06:48:50+00:00"
 }

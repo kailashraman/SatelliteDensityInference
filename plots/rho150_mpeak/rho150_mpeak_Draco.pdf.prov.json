@@ -2,19 +2,19 @@
   "argv": null,
   "dja_snapshot": null,
   "dwarf": "Draco",
-  "figure": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/plots/rho150_mpeak/rho150_mpeak_Draco.pdf",
-  "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
+  "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/rho150_mpeak/rho150_mpeak_Draco.pdf",
+  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
   "git_dirty": true,
   "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
   "h5_fingerprint": {
     "mtime": 1772746877,
-    "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+    "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
     "size": 919665664
   },
   "inputs": [
     {
       "mtime": 1772746877,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
       "provenance": {
         "argv": null,
         "dja_snapshot": null,
@@ -39,7 +39,7 @@
     },
     {
       "mtime": 1785678924,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/mass_floor_7_rho150.npz",
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/mass_floor_7_rho150.npz",
       "provenance": {
         "argv": null,
         "dja_snapshot": null,
@@ -65,120 +65,132 @@
       "size": 33141002
     },
     {
-      "mtime": 1785860156,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_unweighted.npz",
+      "mtime": 1796968571,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_unweighted.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "11",
+          "mass_floor_7",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Draco",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
         "h5_fingerprint": {
           "mtime": 1772746877,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
           "size": 919665664
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_unweighted.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": true,
         "satgen_version": "mass_floor_7",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "mass_floor_7",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:16:59+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/mass_floor_7/",
+        "written_utc": "2026-12-11T05:55:58+00:00"
       },
-      "size": 8427226
+      "size": 7393146
     },
     {
-      "mtime": 1785860154,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_mhalf.npz",
+      "mtime": 1796968560,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_mhalf.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "11",
+          "mass_floor_7",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Draco",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
         "h5_fingerprint": {
           "mtime": 1772746877,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
           "size": 919665664
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_mhalf.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": true,
         "satgen_version": "mass_floor_7",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "mass_floor_7",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:16:59+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/mass_floor_7/",
+        "written_utc": "2026-12-11T05:55:58+00:00"
       },
-      "size": 8427194
+      "size": 7742351
     },
     {
-      "mtime": 1785860153,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_F18.npz",
+      "mtime": 1796968565,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_F18.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "11",
+          "mass_floor_7",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Draco",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
         "h5_fingerprint": {
           "mtime": 1772746877,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
           "size": 919665664
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_F18.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": true,
         "satgen_version": "mass_floor_7",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "mass_floor_7",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:16:58+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/mass_floor_7/",
+        "written_utc": "2026-12-11T05:55:58+00:00"
       },
-      "size": 8427194
+      "size": 6744371
     },
     {
-      "mtime": 1785860153,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_K24.npz",
+      "mtime": 1796968570,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_K24.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "11",
+          "mass_floor_7",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Draco",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "26-02-Diemer_mass_floor_7_updated.h5",
         "h5_fingerprint": {
           "mtime": 1772746877,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/26-02-Diemer_mass_floor_7_updated.h5",
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/26-02-Diemer_mass_floor_7_updated.h5",
           "size": 919665664
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/rho150_mpeak/mass_floor_7/Draco_K24.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": true,
         "satgen_version": "mass_floor_7",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "mass_floor_7",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:16:59+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/mass_floor_7/",
+        "written_utc": "2026-12-11T05:55:58+00:00"
       },
-      "size": 8427194
+      "size": 6830057
     }
   ],
   "lvdb_version": "v1.0.5",
@@ -186,5 +198,5 @@
   "satgen_version": "mass_floor_7",
   "script": "python/plot_rho150_mpeak.py",
   "sim_version": "mass_floor_7",
-  "written_utc": "2026-08-04T21:51:14+00:00"
+  "written_utc": "2026-12-11T06:12:48+00:00"
 }

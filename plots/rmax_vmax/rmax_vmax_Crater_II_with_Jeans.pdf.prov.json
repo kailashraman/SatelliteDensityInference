@@ -6,163 +6,193 @@
   ],
   "dja_snapshot": null,
   "dwarf": "Crater II",
-  "figure": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/plots/rmax_vmax/rmax_vmax_Crater_II_with_Jeans.pdf",
-  "git_commit": "8f939a1fe628c47858c59c030a31ae28ed604ed3",
+  "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/rmax_vmax/rmax_vmax_Crater_II_with_Jeans.pdf",
+  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
   "git_dirty": true,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
-    "mtime": 1785267594,
-    "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+    "mtime": 1787784460,
+    "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
     "size": 1376624522
   },
   "inputs": [
     {
-      "mtime": 1785860133,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/galactocentric/z0/Diemer/Crater II_unweighted.npz",
+      "mtime": 1796968667,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/galactocentric/z0/Diemer/Crater II_unweighted.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "10",
+          "Diemer",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Crater II",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/galactocentric/z0/Diemer/Crater II_unweighted.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": false,
         "redshift": "z0",
         "satgen_version": "Diemer",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "Diemer",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:14:07+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/",
+        "written_utc": "2026-12-11T05:57:26+00:00"
       },
-      "size": 8427226
+      "size": 6080403
     },
     {
-      "mtime": 1785860137,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/galactocentric/z0/Diemer/Crater II_mhalf.npz",
+      "mtime": 1796968648,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/galactocentric/z0/Diemer/Crater II_mhalf.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "10",
+          "Diemer",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Crater II",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/galactocentric/z0/Diemer/Crater II_mhalf.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": false,
         "redshift": "z0",
         "satgen_version": "Diemer",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "Diemer",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:14:07+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/",
+        "written_utc": "2026-12-11T05:57:26+00:00"
       },
-      "size": 8427194
+      "size": 7309080
     },
     {
-      "mtime": 1785860115,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/galactocentric/z0/Diemer/Crater II_F18.npz",
+      "mtime": 1796968650,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/galactocentric/z0/Diemer/Crater II_F18.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "10",
+          "Diemer",
+          "z0"
+        ],
         "dja_snapshot": null,
         "dwarf": "Crater II",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
-          "mtime": 1785267594,
-          "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/data/additional/m12res8_10k_Diemer+scatter_sim.h5",
+          "mtime": 1787784460,
+          "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/satgen_catalogs/m12res8_10k_Diemer+scatter_sim.h5",
           "size": 1376624522
         },
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/galactocentric/z0/Diemer/Crater II_F18.npz",
-        "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py",
+        "migrated_from": null,
+        "n_inputs": 3,
+        "prior_lmc_selection": false,
         "redshift": "z0",
         "satgen_version": "Diemer",
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
+        "shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
         "sim_version": "Diemer",
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:14:06+00:00"
+        "weights_dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/halo_weights/Diemer/",
+        "written_utc": "2026-12-11T05:57:26+00:00"
       },
-      "size": 8427194
+      "size": 6767777
     },
     {
-      "mtime": 1785860160,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/Jeans_loguniform/Crater II_jeans.npz",
+      "mtime": 1796968660,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/Jeans_loguniform/Crater II_jeans.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "10",
+          "Diemer",
+          "z0"
+        ],
         "dja_snapshot": {
-          "dir": "/global/scratch/projects/pc_heptheory/kraman/DwarfJeansAnalysis/results/production",
-          "files": [],
+          "dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/DwarfJeansAnalysis/results/production",
+          "files": [
+            {
+              "mtime": 1796968084,
+              "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/DwarfJeansAnalysis/results/production/crater_2/loguniform/derived.npz",
+              "size": 2704204
+            }
+          ],
           "prior": "loguniform"
         },
         "dwarf": "Crater II",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": null,
         "h5_fingerprint": null,
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/Jeans_loguniform/Crater II_jeans.npz",
+        "migrated_from": null,
         "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py (Jeans_<prior> branch)",
         "satgen_version": null,
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
         "sim_version": null,
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:17:39+00:00"
+        "written_utc": "2026-12-11T05:57:39+00:00"
       },
-      "size": 8427194
+      "size": 6651788
     },
     {
-      "mtime": 1785860164,
-      "path": "/global/scratch/projects/pc_heptheory/kraman/SatelliteDensityInference/results/paper_contours/Jeans_satgen_shmr_fattahi18/Crater II_jeans.npz",
+      "mtime": 1796968664,
+      "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_contours/Jeans_satgen_shmr_fattahi18/Crater II_jeans.npz",
       "provenance": {
-        "argv": null,
+        "argv": [
+          "10",
+          "Diemer",
+          "z0"
+        ],
         "dja_snapshot": {
-          "dir": "/global/scratch/projects/pc_heptheory/kraman/DwarfJeansAnalysis/results/production",
-          "files": [],
+          "dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/DwarfJeansAnalysis/results/production",
+          "files": [
+            {
+              "mtime": 1796968210,
+              "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/DwarfJeansAnalysis/results/production/crater_2/satgen_shmr_fattahi18/derived.npz",
+              "size": 7213864
+            }
+          ],
           "prior": "satgen_shmr_fattahi18"
         },
         "dwarf": "Crater II",
-        "git_commit": "1e657dde7dd01c6ee78d4bbd61ffef8f1c172c05",
-        "git_dirty": true,
+        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_dirty": false,
         "h5_file": null,
         "h5_fingerprint": null,
         "lvdb_version": "v1.0.5",
-        "migrated_from": "/global/home/users/kraman/pscratch/SatGen_Dwarf/results/paper_contours/Jeans_satgen_shmr_fattahi18/Crater II_jeans.npz",
+        "migrated_from": null,
         "n_inputs": 0,
-        "note": "copied from SatGen_Dwarf; not individually verified",
-        "produced_by": "python/save_contours.py (Jeans_<prior> branch)",
+        "prior_table_provenance": {
+          "audit_crosscheck": "passed",
+          "prior_table_path": "data/satgen_prior/fattahi18/crater_2.npz",
+          "prior_table_sha256": "d2937142fff2056bb2de021ba90d2beb5b13d5a1e29f1e36c1d2a7b64e00b0e5",
+          "weights_git_commit": "114dee764374619a670da21a2da9c5e5905e39ab",
+          "weights_sha256": "04888f49146d1f74d3a2c50322129531eca9244340fa39696245005d193acc51",
+          "weights_shmr_coefficients": "moster18_t8cen+danieli23_v2+behroozi19_obscen_s03+m21d23_z0",
+          "weights_shmr_vpeak_units": "km/s"
+        },
         "satgen_version": null,
-        "script": "scripts/stamp_migrated.py",
+        "script": "python/save_contours.py",
         "sim_version": null,
-        "verified": false,
-        "verified_fingerprint": null,
-        "written_utc": "2026-08-04T21:18:03+00:00"
+        "written_utc": "2026-12-11T05:57:43+00:00"
       },
-      "size": 8427194
+      "size": 6403004
     }
   ],
   "lvdb_version": "v1.0.5",
@@ -172,5 +202,5 @@
   "satgen_version": "Diemer",
   "script": "python/plot_rmax_vmax.py",
   "sim_version": "Diemer",
-  "written_utc": "2026-08-04T21:50:00+00:00"
+  "written_utc": "2026-12-11T06:06:52+00:00"
 }
