@@ -176,6 +176,8 @@ def quantile(values, weights=None, quantiles=0.5):
     wgt = weights[m]
     i = np.argsort(v)
     c = np.cumsum(wgt[i])
+    if not np.all(np.isfinite(wgt)) or c[-1] <= 0:
+        return np.full(np.shape(quantiles), np.nan)
     q = np.clip(np.searchsorted(c, quantiles * c[-1]), 0, len(c) - 2)
     return np.where(c[q] / c[-1] == quantiles, 0.5 * (v[i[q]] + v[i[q + 1]]), v[i[q]])
 
@@ -193,6 +195,8 @@ def quantile_sorted(values, sorted_idcs, weights=None, quantiles=0.5):
     wgt = weights[m]
     i = sorted_idcs
     c = np.cumsum(wgt[i])
+    if not np.all(np.isfinite(wgt)) or c[-1] <= 0:
+        return np.full(np.shape(quantiles), np.nan)
     q = np.clip(np.searchsorted(c, quantiles * c[-1]), 0, len(c) - 2)
     return np.where(c[q] / c[-1] == quantiles, 0.5 * (v[i[q]] + v[i[q + 1]]), v[i[q]])
 
