@@ -36,10 +36,11 @@ tests/    pytest suite
 ## The Zenodo record
 
 All large data lives in one Zenodo record (`zenodo/README_DATA.md` is its
-README; DOI 10.5281/zenodo.24511712, record ID 24511712). Nothing
+README; version 2, DOI 10.5281/zenodo.25108013, record ID 25108013; the
+version 1 snapshot of the arXiv v1 papers stays public as 24511712). Nothing
 in the repository runs past a few unit tests without it. It has two tiers:
 
-- **`figures`** (about 27 GB download): the intermediates every paper figure
+- **`figures`** (about 26 GB download): the intermediates every paper figure
   and table reads. With it, each figure redraws in minutes, no cluster needed.
   `jeans_corner.pdf` cannot be redrawn from it (it is drawn by
   DwarfJeansAnalysis; see `zenodo/README_DATA.md` for redrawing it from that
@@ -54,7 +55,7 @@ in the repository runs past a few unit tests without it. It has two tiers:
 Fetch from the repository root:
 
 ```bash
-python scripts/zenodo_fetch.py --record 24511712 --tier figures   # or inputs, all
+python scripts/zenodo_fetch.py --record 25108013 --tier figures   # or inputs, all
 export SDI_DJA_RESULTS_DIR="$PWD/data/dja_results"
 ```
 
@@ -73,9 +74,17 @@ without it the Jeans products are looked for in a sibling
 `sdi_git_commit`, the public commit the record was packed from; checking it
 out gives an exact match, though later commits normally change only
 documentation. Provenance sidecars (`*.prov.json`) record the authors'
-machine paths and `git_commit` values from unpublished history, which mostly will not resolve (none in the deposited
-sidecars); `MANIFEST.json`'s `path_remap` table (data only, nothing applies
+machine paths and the `git_commit` of the checkout that wrote them. Many
+deposited sidecars name commits in the public history: the 43 weights sidecars
+all name `114dee7` (42 with `git_dirty=True`), and 709 of the 710 in
+`sdi_results.tar` do (none dirty). The exceptions are the one
+`paper_massProfile/Diemer/massProfile.npz` sidecar (`4a9b6e2`, dirty) and the
+18 catalog sidecars (`19339a4` or `dff543b`, all dirty), whose commits are not
+in the public history. A dirty sidecar means the checkout had uncommitted
+changes. `MANIFEST.json`'s `path_remap` table (data only, nothing applies
 it) maps the paths to the deposited layout.
+The code at HEAD refuses the version 1 record's SHMR-dependent intermediates
+(no `shmr_coefficients` stamp); for version 1 use commit `53ab7a9`.
 `scripts/zenodo_pack.py` and `scripts/zenodo_upload.py` are the authors'
 packing and upload tools; a user does not need them.
 

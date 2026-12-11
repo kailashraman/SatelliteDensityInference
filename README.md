@@ -47,8 +47,9 @@ from; the code here imports upstream SatGen from conda-forge.
   intermediate carries a `.prov.json` sidecar naming the SatGen realization,
   the input files with their fingerprints, and the code that wrote it (the
   per-group J-factor fragments that are concatenated into the final products
-  do not). The recorded git commits are from the authors' development history
-  and mostly do not resolve in this repository. `docs/provenance-manifest.json`
+  do not). The recorded git commits are in this repository's public history for nearly
+  all deposited `results/` products and the weights, and not for the catalogs;
+  `zenodo/README_DATA.md` has the counts. `docs/provenance-manifest.json`
   aggregates the figure sidecars; `scripts/build_provenance_manifest.py`
   rebuilds and audits it.
 - **29 launchers under `scripts/`**: 14 pipeline stages and 15 figure and
@@ -59,7 +60,7 @@ from; the code here imports upstream SatGen from conda-forge.
 
 ```bash
 conda env create -f environment.yml && conda activate sdi
-python scripts/zenodo_fetch.py --record 24511712 --tier figures   # see "Data"
+python scripts/zenodo_fetch.py --record 25108013 --tier figures   # see "Data"
 export SDI_DJA_RESULTS_DIR="$PWD/data/dja_results"
 export SDI_TEXLIVE_BIN=/path/to/texlive/bin  # directory holding `latex`
 python python/plot_rmax_vmax.py "Segue 1"   # one figure
@@ -127,8 +128,11 @@ One deposited input also cannot be rebuilt here: the `mass_floor_7` catalog.
 ### Zenodo deposition
 
 The data needed to reproduce both papers is in a single Zenodo record,
-[doi:10.5281/zenodo.24511712](https://doi.org/10.5281/zenodo.24511712)
-(record 24511712). `zenodo/README_DATA.md` describes the record;
+[doi:10.5281/zenodo.25108013](https://doi.org/10.5281/zenodo.25108013)
+(version 2, record 25108013; 10.5281/zenodo.24511711 is the concept DOI for
+all versions and the latest). Version 1 (10.5281/zenodo.24511712) stays public
+as the arXiv v1 snapshot; "Changes since version 1" in `zenodo/README_DATA.md`
+lists what differs. `zenodo/README_DATA.md` describes the record;
 `zenodo/deposit_spec.json` lists its archives. It supports two tiers:
 
 - **figures**: the intermediates every paper figure and table reads (except
@@ -138,13 +142,16 @@ The data needed to reproduce both papers is in a single Zenodo record,
   pipeline recomputes the paper results.
 
 ```bash
-python scripts/zenodo_fetch.py --record 24511712 --tier figures   # or inputs, all
+python scripts/zenodo_fetch.py --record 25108013 --tier figures   # or inputs, all
 export SDI_DJA_RESULTS_DIR="$PWD/data/dja_results"
 ```
 
+The code at HEAD refuses the version 1 record's SHMR-dependent intermediates;
+for version 1 use commit `53ab7a9`.
+
 `scripts/zenodo_pack.py` builds the archives and `MANIFEST.json` (it needs
 the paper sources via `SDI_DRAFTS_DIR`, and refuses to build if any recorded
-figure input is missing from the deposit, checking identity by size);
+figure input is missing from the deposit, checking identity by size and, where recorded, modification time);
 `scripts/zenodo_upload.py` uploads them to a draft, and never publishes.
 
 ### Reproducibility caveats
@@ -155,8 +162,9 @@ figure input is missing from the deposit, checking identity by size);
   (the F18/K24 contours, the `F18_MC` bands, the `mass_floor_7` SHMR contours,
   and the `satgen_shmr` Jeans priors with their Fermi limits) differ
   systematically from the arXiv v1 figures, not only statistically: the weights
-  are a seeded redraw, the Fattahi+18 velocity unit is fixed (km/s), and
-  stellar-mass evolution is per-halo tidal. Quantities conditioned on the
+  are a seeded redraw, the Fattahi+18 velocity unit is fixed (km/s), four SHMRs
+  were re-transcribed from their papers (Moster+18, Danieli+23, Behroozi+19,
+  Munshi+21), and stellar-mass evolution is per-halo tidal. Quantities conditioned on the
   half-light mass draw no random numbers. `F18_MC` additionally varies from run
   to run statistically (see `zenodo/README_DATA.md`).
 - **The Fermi Monte Carlo bands** were drawn with a per-process `hash()` seed
@@ -174,7 +182,9 @@ figure input is missing from the deposit, checking identity by size);
   exactly. (The earlier vegas deposit of the halo-position J-factors differed
   from them by a median of +0.01%, 98% within 0.11%, maximum 0.71% over all 2.43M
   halos.) The quadrature is accurate to 7.3e-5 in J(<0.5 deg) and 5e-4 in
-  theta95, relative to an independent converged reference.
+  theta95, relative to an independent converged reference. `Jhalopos` draws
+  each host's observer azimuth from a seeded generator (`config.OBSERVER_SEED`),
+  so the recompute is reproducible.
 - **The power-law posteriors need pinned package versions** as well as their
   seed, because PyMC compiles the log-density; see `docs/pymc-environment.md`.
 
@@ -230,7 +240,7 @@ credits page requests (`zenodo/README_DATA.md` links both).
 ## Citation
 
 If you use the data, cite the Zenodo record,
-[doi:10.5281/zenodo.24511712](https://doi.org/10.5281/zenodo.24511712), as
+[doi:10.5281/zenodo.25108013](https://doi.org/10.5281/zenodo.25108013) (version 2), as
 well as the papers:
 
 ```bibtex

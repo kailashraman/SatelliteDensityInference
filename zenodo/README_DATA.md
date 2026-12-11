@@ -3,7 +3,9 @@
 Raman, Folsom, Kaplinghat, Lisanti & Safdi.
 Part I: arXiv:2607.27316. Part II: arXiv:2607.27326.
 Code: https://github.com/kailashraman/SatelliteDensityInference
-This record: https://doi.org/10.5281/zenodo.24511712
+This record (version 2): https://doi.org/10.5281/zenodo.25108013
+(10.5281/zenodo.24511711 is the concept DOI, resolving to all versions and the
+latest; version 1, 10.5281/zenodo.24511712, stays public as the arXiv v1 snapshot.)
 
 This record holds the data the SatelliteDensityInference repository needs to
 reproduce both papers. Every archive stores paths relative to the repository
@@ -18,10 +20,8 @@ cloning for an exact match) and, per archive, the commit it was built at.
 **`figures` — redraw every paper figure and table** (except `jeans_corner.pdf`,
 see "Reproducibility notes") from the deposited
 intermediates (recomputed from seeded weights; the SHMR-weighted ones differ
-systematically from the arXiv v1 figures, see "Reproducibility notes"). Minutes per figure;
-**but see "Record predates the SHMR re-transcription" under "Reproducibility
-notes": until a new record version is deposited, the drivers that read
-SHMR-dependent intermediates refuse the deposited ones.** needs the Python environment
+systematically from the arXiv v1 figures, see "Reproducibility notes" and
+"Changes since version 1"). Minutes per figure; needs the Python environment
 and a LaTeX installation, not a cluster. It covers the figures and tables in
 the papers, not the repository's `plots/supplementary/` figures for the other
 dwarfs, whose inputs are not deposited. The supplementary rmax/vmax figures
@@ -37,7 +37,7 @@ dwarf (hundreds of CPU-hours in total).
 
 | tier | download | unpacked |
 |---|---|---|
-| `figures` | about 27 GB | about 27 GB |
+| `figures` | about 26 GB | about 26 GB |
 | `inputs` | about 12 GB | about 13 GB |
 | `all` (the fetch's default) | about 30 GB | about 31 GB |
 
@@ -47,13 +47,14 @@ allow about 10 GB more than the unpacked size.
 ```bash
 git clone https://github.com/kailashraman/SatelliteDensityInference
 cd SatelliteDensityInference
-python scripts/zenodo_fetch.py --record 24511712 --tier figures   # or inputs, or all
+python scripts/zenodo_fetch.py --record 25108013 --tier figures   # or inputs, or all
 export SDI_DJA_RESULTS_DIR="$PWD/data/dja_results"                   # printed by the fetch
 ```
 
-The record was packed from commit `53ab7a9` (`sdi_git_commit` in the record's
-`MANIFEST.json`); `git checkout 53ab7a9` gives an exact match (optional; later
-commits normally change only documentation and tooling).
+The record was packed from commit `PENDING(v2-pack)` (`sdi_git_commit` in the
+record's `MANIFEST.json`); `git checkout` of it gives an exact match (optional;
+later commits normally change only documentation and tooling). Tier sizes
+above are approximate; exact sizes: PENDING(v2-pack).
 
 A network fetch checks `MANIFEST.json` and every archive against Zenodo's
 md5, and each archive against `MANIFEST.json`'s sha256, before unpacking it.
@@ -110,7 +111,7 @@ there, so build strings may differ. It does not include LaTeX or GNU
 | Archive | Contents | Tier |
 |---|---|---|
 | `sdi_satgen_catalogs.tar` | `data/satgen_catalogs/`: the SatGen halo catalogs (`.h5`), their per-halo ρ₁₅₀ and M200c arrays, and two reduced N-body catalogs (Symphony, Milky Way-est); see "Catalogs" below | figures, inputs |
-| `sdi_halo_weights_seeded.tar.gz` | `data/halo_weights/Diemer/`: seeded per-dwarf conditioning weights, read directly by four figures (`plot_number_functions.py`, `plot_powerlaw.py`) | figures |
+| `sdi_halo_weights_seeded.tar.gz` | `data/halo_weights/Diemer/`: seeded per-dwarf conditioning weights, read directly by four figures (`stats_inference/rho150.pdf` and `number_functions/Jfactors_all.pdf` via `plot_number_functions.py`; `powerlaw/powerlaw_fit.pdf` and `powerlaw/powerlaw_posteriors.pdf` via `plot_powerlaw.py`, which also writes the powerlaw JSON reports) | figures |
 | `sdi_fermi_legacy.tar.gz` | `data/fermi_legacy/`: Fermi-LAT dwarf and blank-field SEDs and TS profiles (McDaniel et al. 2024), and the PPPC4DM spectra. The blank fields, most of the volume, are read only by `fermi_expected_limits.py`, which no paper figure needs | inputs |
 | `sdi_fermi_legacy_update.tar.gz` | `data/fermi_legacy_update/`: updated dwarf SEDs and TS profiles (Circiello et al. 2026) | figures, inputs |
 | `sdi_results.tar` | `results/`: every intermediate a paper figure or table reads, with its provenance sidecar | figures |
@@ -189,6 +190,8 @@ code elsewhere"):
    `sdi_satgen_catalogs.tar`, so skip it.
 2. `compute_weights.sh` (seeded conditioning weights) for all nine versions.
 3. For `Diemer` only: `Jdwarf.sh` then `concat_Js.sh Diemer`; `Jhalopos.sh`
+   (it places the mock observer at astropy's default Sun, rotated about each
+   host's z-axis by a seeded random azimuth, one per host)
    then `python python/concat_Js.py halo_position Diemer`; `massProfile.sh`
    then `concat_massProfile.sh Diemer`; `vcirc_scatter_300pc.sh` then
    `concat_vcirc_scatter_300pc.sh Diemer`. `compute_quantiles` reads the
@@ -286,14 +289,6 @@ code elsewhere"):
   Munshi+21 and Danieli+23 assigned as present-day M★; see
   `config.SHMR_COEFFICIENTS`). Nothing here claims agreement with the
   published bands.
-- **Record predates the SHMR re-transcription.** The deposited SHMR-dependent
-  intermediates carry no `shmr_coefficients` stamp (quantiles, vcirc scatter
-  files) or no `prior_table_provenance` (the `Jeans_satgen_shmr_*` Fermi and
-  contour products), and the drivers now refuse them:
-  `plot_multipanel_systematics`, `plot_powerlaw` (its extra-SHMR fits and
-  `--report`), `plot_fermi_reweighting` and `plot_rmax_vmax` (the
-  SHMR-prior Jeans curves and contours). Recompute from `inputs` (below) or
-  wait for the next record version, which is packed after that recompute.
 - **The `mass_floor_7` prior contours** (`*_unweighted` under
   `results/paper_contours/rho150_mpeak/mass_floor_7/`; the gray contours in
   the ρ₁₅₀–M_peak figures) use a host selection: keep hosts with any
@@ -317,51 +312,80 @@ code elsewhere"):
   reference is 7.3e-5 in J(<0.5 deg), 1.4e-5 in the full J and 5e-4 in theta95
   (relative). The earlier vegas deposit of the halo-position J-factors differed
   from these by a median of +0.01%, 98% within 0.11%, maximum 0.71% over all
-  2.43M halos.
+  2.43M halos. `Jhalopos` also draws each host's observer azimuth from a
+  seeded generator (`config.OBSERVER_SEED`, one azimuth per `mwID`; astropy's
+  default Sun at 8.122 kpc, z_sun 20.8 pc), so the recompute is reproducible
+  and independent of chunking.
 - **`jeans_corner.pdf` is not redrawn from this record.** DwarfJeansAnalysis's
   `scripts/plot_posteriors.py` draws it
   (https://github.com/kailashraman/DwarfJeansAnalysis), and also needs the
   run's `audit.json` and that repository's star catalogs, neither of them in
   this record. To redraw it, fetch the DwarfJeansAnalysis Zenodo record
-  (https://doi.org/10.5281/zenodo.24508809) into a DwarfJeansAnalysis
+  (https://doi.org/10.5281/zenodo.25107568) into a DwarfJeansAnalysis
   checkout (see its `zenodo/README_DATA.md`), set
   `SDI_DJA_RESULTS_DIR` to that checkout's `results/production`, and run
   `python python/fetch_jeans_corner.py` in the `DwarfJeans` environment. This
   overwrites `plots/jeans/jeans_corner.pdf`; `git checkout plots/jeans/`
-  restores it. That record reports a pixel-identical redraw at 100 dpi.
+  restores it. Its version 1 reported a pixel-identical redraw at 100 dpi.
 - Provenance sidecars record the paths on the machine that produced them,
-  and the `git_commit` of the checkout that wrote them. None of the commits
-  recorded in the deposited sidecars is in the public repository;
-  `MANIFEST.json`'s `sdi_git_commit` is the commit to use.
-  `MANIFEST.json`'s `path_remap` table maps the recorded paths to the
-  deposited layout. The fetch checks file checksums, but the pack's check
-  that each deposited file is the one a figure recorded compares sizes only.
+  and the `git_commit` of the checkout that wrote them, with `git_dirty` set
+  when it had uncommitted changes. In this record, deposited sidecars name commits in the public history: the 43
+weights sidecars all name `114dee7` (42 with `git_dirty=True`), and 709 of the
+710 in `sdi_results.tar` do (none dirty). The exceptions are the one
+`paper_massProfile/Diemer/massProfile.npz` sidecar (`4a9b6e2`, dirty) and the 18
+catalog sidecars (`19339a4` or `dff543b`, all dirty), whose commits are not in
+the public history. `MANIFEST.json`'s
+  `sdi_git_commit` is the commit to use. `MANIFEST.json`'s `path_remap` table
+  maps the recorded paths to the deposited layout. The fetch checks file
+  checksums; the pack's check that each deposited file is the one a figure
+  recorded compares size and, where recorded, modification time, not content.
 - Archive members carry no timestamps; the fetch stamps extracted files with
   the extraction time.
 
+## Changes since version 1
+
+Version 1 (doi:10.5281/zenodo.24511712, packed from `53ab7a9`) matches the
+arXiv v1 papers and stays public. Version 2 differs as follows.
+
+- Four SHMRs re-transcribed from their papers (Moster+18 Table 8 centrals,
+  Danieli+23 v2, Behroozi+19, Munshi+21) and the Fattahi+18 kpc/Gyr to km/s
+  unit fix (`bf1777f`, `1c6804f`); every product is stamped with the
+  coefficients it was built from. The unit fix also corrects the z = 0
+  `vmax_quantiles` (2.2% high) and the velocities in the tables. The
+  `fig:systematics` SHMR panel plots the constant-scatter Danieli+23 fit
+  instead of the growing-scatter one (`114dee7`). Stellar-mass evolution is
+  per-halo tidal.
+- Every stage reads the seeded weights; the published (unseeded) weights path
+  is removed (`d74a41c`), and `sdi_halo_weights_published.tar.gz` is dropped.
+  It remains in version 1; to reproduce the arXiv v1 numbers, fetch version 1
+  (`--record 24511712`) into a checkout of `53ab7a9`, the code that reads it.
+- J-factor quadrature fixes: halo-position J-factors recomputed with the
+  deterministic Gauss-Legendre quadrature (`3c0aeb9`). A low bias for compact,
+  distant halos is fixed (`2d4bd78`), which affects every Gauss-Legendre J and
+  theta95 product, including the per-dwarf `Jdwarf` and the quantile J
+  columns (at most 0.77% per halo; dwarf medians at most 6e-4 dex).
+- The mock observer's azimuth is randomized per host, as the papers describe
+  (`84f8e20`); this affects only the halo-position J-factors and the SatGen
+  curve of `Jfactors_all.pdf`.
+- Weighted quantiles return NaN for zero-sum weights (`03b9f69`);
+  `distance_statistics` and `lvdb` figure fixes (`6a69f03`); the first changes
+  a plotted number (the LMC enhancement at 50 kpc, +50-62% before, is about
+  +37% with one M_peak > 10^8 floor for every curve).
+- Figures and tables redrawn; `plots/` basenames use underscores for dwarf
+  names (`e17e0ae`).
+- Archives: `sdi_satgen_catalogs.tar`, `sdi_fermi_legacy.tar.gz` and
+  `sdi_fermi_legacy_update.tar.gz` are byte-identical to version 1;
+  `sdi_halo_weights_seeded.tar.gz`, `sdi_results.tar` and
+  `dja_results_snapshot.tar.gz` are rebuilt. The DwarfJeansAnalysis snapshot
+  was taken at DJA commit `01d45a4` (DJA record version 2,
+  doi:10.5281/zenodo.25107568). The three reused archives keep their
+  version 1 per-archive commit in `MANIFEST.json`, which differs from the
+  top-level `sdi_git_commit`.
+
 ## How this record was checked
 
-This is the check of the v1 record, to be redone for the new version.
-Before publication of v1, from a fresh clone of the repository (with the code of
-commit ad78489; the later fetch hardening, commit 2f7dfc7, was checked by its
-unit tests, not by a rerun on the full record) holding only this record's
-archives (unpacked with `zenodo_fetch.py`) and an environment built
-from `environment.yml`. The figure drivers ran under `strace`, which found no
-successful file open under the authors' data directories, sibling checkouts
-or working conda environment:
-
-- `figures`: every paper figure and table driver ran. 31 of the 33 PDFs
-  render pixel-identically at 100 dpi to the committed `plots/`, and both
-  tables are byte-identical; the other two PDFs are the scaling-relation
-  figures noted above. Pixel identity depends on the LaTeX installation.
-  `jeans_corner.pdf` was not redrawn (see above).
-- `inputs`, for Segue 1 and `Diemer`: `compute_mhalf`, `compute_weights`
-  and `compute_quantiles` reproduced the deposited half-light masses, seeded
-  weights and the non-J quantile arrays bit for bit (that run preceded
-  `Jdwarf`, so J and θ₉₅ quantiles were not compared). Separately, one of
-  Segue 1's twenty `Jdwarf` groups (121,608 halos) reproduced the deposited
-  J-factors bit for bit.
-- The default unit-test tier passes in that environment.
+PENDING(v2-cleanroom): the clean-room check of this version has not been run
+yet.
 
 ## Licence
 
@@ -397,4 +421,4 @@ copy the current wording from their credits pages:
 https://web.stanford.edu/group/gfc/gfcsims/build/html/symphony_credits.html and
 https://web.stanford.edu/group/gfc/gfcsims/build/html/mwest_credits.html.
 
-Cite the two papers above and this record, doi:10.5281/zenodo.24511712.
+Cite the two papers above and this record, doi:10.5281/zenodo.25108013.
