@@ -356,7 +356,7 @@ def draw_thermal_relic(axs):
     y_ext = 10**(slope * np.log10(x_ext) + intercept)
     axs.plot(np.concatenate([x_data, x_ext]), np.concatenate([y_data, y_ext]),
              linestyle='-', c='gray', lw=0.5)
-    axs.text(1.5e3, 2.2e-26, 'Thermal relic', fontsize=10, ha='left', va='bottom')
+    axs.text(1.5e3, 2.2e-26, 'Thermal relic', fontsize=13, ha='left', va='bottom')
     return sigma_thermal
 
 
@@ -380,20 +380,20 @@ def finish_axes(axs, handles, labels, handler_map, fermi_version='legacy',
     paper must include the pair at widths proportional to the PDF widths so
     both panels get the same scale."""
     axs.text(0.97, 0.03, SAMPLE_ANNOTATION[fermi_version], transform=axs.transAxes,
-             fontsize=15, va='bottom', ha='right', ma='center')
+             fontsize=16.5, va='bottom', ha='right', ma='center')
     axs.text(0.03, 0.03, r'$\chi\chi\to b \bar{b}$', transform=axs.transAxes,
-             fontsize=15, va='bottom', ha='left', ma='center')
+             fontsize=16.5, va='bottom', ha='left', ma='center')
 
-    axs.set_xlabel(r'$M_{\chi}$ [GeV]', fontsize=15)
-    axs.set_ylabel(r'$\left<\sigma v\right>$ [cm$^{3}$ s$^{-1}$]', fontsize=15)
+    axs.set_xlabel(r'$M_{\chi}$ [GeV]', fontsize=16.5)
+    axs.set_ylabel(r'$\left<\sigma v\right>$ [cm$^{3}$ s$^{-1}$]', fontsize=16.5)
     axs.set_xlim(7, 1e4)
     axs.set_ylim(1e-28, 1e-22)
-    axs.tick_params(axis='x', labelsize=15)
-    axs.tick_params(axis='y', labelsize=15)
+    axs.tick_params(axis='x', labelsize=16.5)
+    axs.tick_params(axis='y', labelsize=16.5)
     axs.set_xscale('log')
     axs.set_yscale('log')
 
-    kw = dict(loc='upper left', fontsize=14, frameon=False)
+    kw = dict(loc='upper left', fontsize=15.4, frameon=False)
     kw.update(legend_kwargs or {})
     axs.legend(handles, labels, handler_map=handler_map, **kw)
     plt.tight_layout()
@@ -494,7 +494,7 @@ def _cell182(indices, palette_fn, out_name, fermi_version, show_ylabels=True):
                 handler_map={tuple: mpl.legend_handler.HandlerTuple(ndivide=1),
                              Rectangle: HandlerRectangle()},
                 fermi_version=fermi_version,
-                legend_kwargs=dict(fontsize=13, alignment='center'),
+                legend_kwargs=dict(fontsize=14.3, alignment='center'),
                 show_ylabels=show_ylabels)
     save(fig, out_name, used_files + [LITERATURE_DIR / 'sigma_thermal.csv'],
          fermi_version, weight_indices=sorted(indices))
