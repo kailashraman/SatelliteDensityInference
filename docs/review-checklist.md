@@ -2030,3 +2030,23 @@ on their own.
 derived products directly instead of going through this repository's loader.
 Require the producer either to apply the loader's cuts or to state that it
 does not.
+
+## Weighted statistic that returns a finite value for an all-zero weight vector
+
+**Where:** weighted quantile, median and mean helpers, and the products built
+on them, for objects or variants whose conditioning input is missing (a NaN
+dispersion gives a NaN mass, which gives all-zero weights).
+
+**What goes wrong:** with zero total weight the cumulative sum is zero, the
+normalisation divides by zero, and a `searchsorted`-style lookup falls back to
+the first element. The helper then returns an element of the array, often its
+minimum, instead of NaN. The product looks valid, with every quantile equal
+and no error bar, and figures, tables and downstream stages consume it without
+complaint. An exclusion added upstream to hide such an object tends to lose
+its reason over time, and is later "fixed" by restoring the object.
+
+**What to flag:** weighted reductions with no guard on total weight (zero,
+negative or non-finite); quantile products whose quantiles are exactly equal;
+and restoring a previously excluded object without checking that its upstream
+weights are non-degenerate. Prefer exclusions that test the product itself
+over hardcoded name lists.
