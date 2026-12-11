@@ -676,7 +676,7 @@ def build_jfactors_all():
         dict(q=jeans_q['satgen_shmr_fattahi18'], color=extra_colors[1],
              label=r'Jeans analyses - \texttt{SatGen}-informed prior'),
     ]
-    annotation = r'$M_{\rm peak}>10^8$ M$_{\odot}$' + '\n\n' + r'$N_{\rm stars}<10$ dwarfs' + '\n included'
+    annotation = r'$M_{\rm peak}>10^8$ M$_{\odot}$' + '\n' + r'$N_{\rm stars}<10$ dwarfs' + '\n included'
     # cell 80's ax.add_artist(legend0) is commented out in the notebook,
     # unlike cells 87/89/100 -- skip it here so the legend isn't drawn twice.
     path = out_path('jfactors_all')
