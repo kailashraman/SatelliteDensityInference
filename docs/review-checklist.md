@@ -2053,3 +2053,36 @@ over hardcoded name lists, but a data-derived filter must report what it
 drops (otherwise a later degeneracy silently shrinks the figure), and the
 provenance input list must be built from the points actually plotted, not
 from the candidates before filtering.
+
+## Fragment-merge guard narrower than the producer's stamp
+
+**Where:** concatenators and mergers for array-task products, which refuse to
+combine fragments only when one named stamp field (for example the
+integrator) differs.
+
+**What goes wrong:** a new result-affecting parameter (a seed, an observer
+frame, an aperture, a variant flag) is added to the producer's provenance
+stamp but not to the merge guard. A partial rerun then combines fragments
+from two configurations into one array that looks normal, and the figures
+built on it show nothing amiss.
+
+**What to flag:** any diff that adds a stamp field to an array-task producer
+without extending its consumer's guard in the same change; guards that compare
+one named field instead of every result-affecting field; and fragments whose
+stamps lack the new field (old runs) being accepted alongside ones that carry
+it.
+
+## Percentile-threshold count with a member inside its sampling noise
+
+**Where:** docs, tests and paper text that quote "N of M objects below X%"
+from per-object percentiles of a few hundred posterior draws.
+
+**What goes wrong:** an object sitting within the Monte Carlo error of the
+threshold makes the count depend on that particular draw set; an exact pin in
+a test or a sentence makes an artefact look reproducible, and the next
+rethinning flips it.
+
+**What to flag:** quoted counts where some object lies within roughly
+1/sqrt(n_draws) (relative) of the threshold. Require the marginal object to
+be named, or the threshold or the count softened, and keep exact pins only
+for counts with clear margins.
