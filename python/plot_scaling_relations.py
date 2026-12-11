@@ -545,25 +545,45 @@ def build_lvdb_kdsa_rho150():
     lvdb_version = 'lvdb'
 
     # Cell 149: rho150 quantiles (column 0 = mhalf weighting) for every
-    # kd_names dwarf except Leo T/Leo V (no galactocentric quantile products
-    # exist for Leo T; Leo V is excluded upstream too). Cell 148 (a
+    # kd_names dwarf except Leo T (outside the 39-dwarf sample, and no
+    # galactocentric quantile products exist for it); degenerate LVDB products
+    # are dropped in the loop below. Cell 148 (a
     # print-only KDSA-vs-LVDB dispersion diagnostic with no variable read
     # here) is dropped -- see the module docstring.
-    names = [n for n in obs.kd_names if n not in ('Leo T', 'Leo V')]
+    names = [n for n in obs.kd_names if n != 'Leo T']
 
     kd_rho150_list = []
     lvdb_rho150_list = []
     kd_inputs = []
     lvdb_inputs = []
+    kept = []
+    degenerate = []
+    plotted_names = np.concatenate(
+        [dwarf_names[ultrafaint_idcs], dwarf_names[problem_idcs], dwarf_names[classical_idcs]])
     for name in names:
+        # Uncategorized dwarfs are never plotted, so keep them out of the inputs.
+        if name not in plotted_names:
+            continue
         kd_path = _quantiles_path(kd_version, name)
         lvdb_path = _quantiles_path(lvdb_version, name)
+        with np.load(kd_path) as kd_file:
+            kd_q = kd_file['rho150_quantiles'][:, 0]
+        with np.load(lvdb_path) as lvdb_file:
+            lvdb_q = lvdb_file['rho150_quantiles'][:, 0]
+        # A dwarf with no LVDB velocity dispersion (Leo V) has all-zero
+        # mhalf weights, so its LVDB quantiles collapse to one catalog-minimum
+        # value; skip any such degenerate (non-finite or all-equal) product.
+        if not (np.all(np.isfinite(lvdb_q)) and np.all(np.isfinite(kd_q))) \
+                or np.all(lvdb_q == lvdb_q[0]) or np.all(kd_q == kd_q[0]):
+            degenerate.append(name)
+            continue
+        kept.append(name)
         kd_inputs.append(kd_path)
         lvdb_inputs.append(lvdb_path)
-        with np.load(kd_path) as kd_file:
-            kd_rho150_list.append(kd_file['rho150_quantiles'][:, 0])
-        with np.load(lvdb_path) as lvdb_file:
-            lvdb_rho150_list.append(lvdb_file['rho150_quantiles'][:, 0])
+        kd_rho150_list.append(kd_q)
+        lvdb_rho150_list.append(lvdb_q)
+    names = kept
+    print('skipped (degenerate quantiles): ' + ', '.join(degenerate))
 
     kd_rho150quantiles = np.array(kd_rho150_list)
     lvdb_rho150quantiles = np.array(lvdb_rho150_list)

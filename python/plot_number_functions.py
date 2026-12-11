@@ -702,14 +702,17 @@ def build_distance_statistics():
         distance = np.linalg.norm(sats['position'][()], axis=1)
     log_d = np.log10(distance)
 
-    mask_0 = mpeak > 1.2e8
+    mpeak_floor = 1e8  # applied to every curve; matches the annotation below
+    mask_0 = mpeak > mpeak_floor
     lmc_mass_cut = mpeak > 1e11
     lmc_mwIDs_1 = mwID[(distance < 100) & lmc_mass_cut]
     lmc_mwIDs_2 = mwID[(distance < 75) & lmc_mass_cut]
     lmc_mwIDs_3 = mwID[(distance < 50) & lmc_mass_cut]
-    mask_1 = np.isin(mwID, lmc_mwIDs_1)
-    mask_2 = np.isin(mwID, lmc_mwIDs_2)
-    mask_3 = np.isin(mwID, lmc_mwIDs_3)
+    # The same M_peak floor applies to every curve, so the LMC curves are
+    # like-for-like with the "all" curve (and with the sims variant below).
+    mask_1 = np.isin(mwID, lmc_mwIDs_1) & mask_0
+    mask_2 = np.isin(mwID, lmc_mwIDs_2) & mask_0
+    mask_3 = np.isin(mwID, lmc_mwIDs_3) & mask_0
 
     q0 = number_function_quantiles(log_d[mask_0], mwID[mask_0], distance_grid, comparator='less')
     q1 = number_function_quantiles(log_d[mask_1], mwID[mask_1], distance_grid, comparator='less')
@@ -733,7 +736,8 @@ def build_distance_statistics():
            r'$M_{\rm peak}>10^8$ M$_{\odot}$', 'upper left', path,
            annotation_loc=(0.97, 0.03), ha='right', va='bottom', lines_then_bands=True)
     provenance.figure_manifest(path, 'python/plot_number_functions.py', [config.h5_path(version)],
-                               version=version, argv=sys.argv[1:], figure_key='distance_statistics')
+                               version=version, argv=sys.argv[1:], figure_key='distance_statistics',
+                               mpeak_floor=mpeak_floor)
 
 
 def build_distance_statistics_sims():
