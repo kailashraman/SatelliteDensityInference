@@ -226,8 +226,8 @@ def sim_dir_quantiles(base_dir, key, grid):
     N_per_MW = []
     for fname in sorted(os.listdir(base_dir)):
         path = os.path.join(base_dir, fname)
-        if not os.path.isfile(path):
-            continue
+        if not fname.endswith('.npz') or not os.path.isfile(path):
+            continue  # skip *.npz.prov.json sidecars and anything else
         arr = np.load(path)
         logobs = np.log10(arr[key])
         distance = np.linalg.norm(arr['x'], axis=1)
