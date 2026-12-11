@@ -1955,3 +1955,42 @@ edges are unchanged and that the new edges are a subset of the old. Check that
 the array the interpolator actually reads (the centers, not the edges) is
 asserted strictly increasing, and that the binning rule is in the build stamp,
 so tables built under different rules can't be mixed in one summary.
+
+## Angular integral capped at π/2 when the source can enclose the observer
+
+**Where:** whole-sky J-factor, D-factor or flux integrals whose upper angle
+is arcsin(min(R/d, 1)) or a fixed π/2, or whose line of sight is capped at a
+fixed multiple of the distance.
+
+**What goes wrong:** once the truncation or extent radius exceeds the
+distance, the observer is inside the source and the far hemisphere
+(θ > π/2) is silently dropped. D suffers most, because ∫ρ dl weights large
+radii. Grid refinement and self-convergence tests cannot reveal it, because
+they converge the same capped integral. A cap can be a deliberate choice (the
+observer is assumed to sit outside the source). In that case it must be
+stated where the quantity is defined and in its output key docs.
+
+**What to flag:** arcsin-derived angular limits, which saturate at π/2
+without error; "total", "full" or "all-sky" labels on integrals that stop at
+π/2 without saying so; and test references that use the same angular limit as
+production. Require a check against a geometry-independent total, such as the
+radial-shell formula.
+
+## Directory-listing reader that loads every entry
+
+**Where:** readers that enumerate a data directory (`os.listdir`, `glob('*')`,
+`Path.iterdir`) and pass each entry to a loader (`np.load`, `h5py.File`,
+`json.load`), typically ensemble or per-host readers over simulation suites.
+
+**What goes wrong:** the reader works until sidecar, provenance, lock or
+backup files are added beside the data. It then either crashes on a file the
+loader can't parse, or, worse, silently loads something that does parse into
+the ensemble. The step that adds the sidecars usually lives in a different
+module and passes its own tests, so the break shows up only at the next
+figure run.
+
+**What to flag:** unfiltered directory enumerations feeding a loader. Require
+a filter on the data extension or an explicit manifest. Flag reader tests
+whose fixture directories hold only data files, with no sidecars beside them.
+When a change starts writing new files into an existing data directory, check
+that someone has grepped for every reader of that directory.
