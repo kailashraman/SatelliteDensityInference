@@ -387,7 +387,7 @@ def finish_axes(axs, handles, labels, handler_map, fermi_version='legacy',
     axs.set_xlabel(r'$M_{\chi}$ [GeV]', fontsize=15.7)
     axs.set_ylabel(r'$\left<\sigma v\right>$ [cm$^{3}$ s$^{-1}$]', fontsize=15.7)
     axs.set_xlim(7, 1e4)
-    axs.set_ylim(1e-28, 1e-21)
+    axs.set_ylim(1e-28, 1.4e-22)
     axs.tick_params(axis='x', labelsize=15.7)
     axs.tick_params(axis='y', labelsize=15.7)
     axs.set_xscale('log')
@@ -473,7 +473,7 @@ def _cell182(indices, palette_fn, out_name, fermi_version, show_ylabels=True):
     two only in the series filter and the colour lookup."""
     summed_by_index, mass_vec, sigmav_vec, used_files = load_summed(indices, fermi_version)
 
-    fig, axs = plt.subplots(figsize=(6, 7))
+    fig, axs = plt.subplots(figsize=(6, 6.15))
     sigma_thermal = draw_thermal_relic(axs)
 
     handles, labels = [], []
@@ -521,7 +521,7 @@ def fig_prior_envelope(fermi_version):
     summed_by_index, mass_vec, sigmav_vec, used_files = load_summed(
         set(line_indices) | set(band_indices), fermi_version)
 
-    fig, axs = plt.subplots(figsize=(6, 7))
+    fig, axs = plt.subplots(figsize=(6, 6.15))
     sigma_thermal = draw_thermal_relic(axs)
 
     gce_paths = [LITERATURE_DIR / f for f in GCE_FILES_4]
@@ -586,7 +586,7 @@ def fig_mc(fermi_version):
     assert np.array_equal(mass_vec, mc_mass_vec) and \
         np.array_equal(sigmav_vec, mc_sigmav_vec), 'mhalf and F18_MC grids differ'
 
-    fig, axs = plt.subplots(figsize=(6, 7))
+    fig, axs = plt.subplots(figsize=(6, 6.15))
 
     xs_fermi, ulsamp_fermi, comparison_files = load_comparison_limit(fermi_version)
     h1 = axs.plot(xs_fermi, ulsamp_fermi, color='gray', lw=2)[0]
