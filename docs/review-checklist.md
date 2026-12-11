@@ -2013,3 +2013,20 @@ whose margin is not compared with a realization or seed spread (a reseed, or
 at least the width of the theory posterior). Also flag an old→new shift whose
 sign is opposite to what the known fix implies, with no attribution to the
 other changes made in the same rerun.
+
+## Sibling-repo diagnostic quoted without the consumer-side cut
+
+**Where:** prose numbers, or audit checks, taken from a sibling repository's
+diagnostic script that reads its raw posteriors, when this repository applies
+an extra selection on load (a physical-validity cut in the loader, a star-count
+filter, a prior-support mask).
+
+**What goes wrong:** tail statistics computed with and without the cut can
+differ by orders of magnitude, so an audit reports false mismatches, or the
+paper quotes a number the analysis never used. Both versions look plausible
+on their own.
+
+**What to flag:** any prose or audit number whose producer reads the sibling's
+derived products directly instead of going through this repository's loader.
+Require the producer either to apply the loader's cuts or to state that it
+does not.
