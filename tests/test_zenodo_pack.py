@@ -22,6 +22,10 @@ OLD = '/old/place/SatelliteDensityInference'
 OLD_DJA = '/old/DwarfJeansAnalysis/results/production'
 
 
+GOOD_STAMPS = {'weights_shmr_vpeak_units': 'km/s', 'weights_shmr_coefficients': 'c1',
+               'min_bin_ess': 10}
+
+
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
@@ -43,7 +47,7 @@ def world(tmp_path, monkeypatch):
     write(repo / 'results/prod/r.npz.prov.json', b'{}')
     write(dja / 'foo_1/loguniform/derived.npz', b'D')
     write(dja / 'data/satgen_prior/s1/build_summary.json', json.dumps(
-        [{'study_name': 'Foo', 'weights_shmr_vpeak_units': 'km/s'}]).encode())
+        [{'study_name': 'Foo', **GOOD_STAMPS}]).encode())
     manifest = {'inputs': [
         {'path': f'{OLD}/data/additional/cat.h5'},            # remapped
         {'path': f'{OLD}/data/additional/weights_gc/Diemer/Foo Bar.npz'},
@@ -117,10 +121,38 @@ def test_deposit_spec_has_no_published_weights_archive():
                                    {'study_name': 'Foo', 'weights_shmr_vpeak_units': 'kpc/Gyr'}])
 def test_dja_prior_summary_without_km_s_stamp_refuses_to_pack(world, capsys, entry):
     write(world['dja'] / 'data/satgen_prior/s1/build_summary.json',
-          json.dumps([{'study_name': 'Ok', 'weights_shmr_vpeak_units': 'km/s'}, entry]).encode())
+          json.dumps([{'study_name': 'Ok', **GOOD_STAMPS}, entry]).encode())
     assert go(world, world['tmp'] / 'o', dry_run=True) == 1
     assert 'weights_shmr_vpeak_units' in capsys.readouterr().out
     assert go(world, world['tmp'] / 'o') == 1 and not (world['tmp'] / 'o').exists()
+
+
+@pytest.mark.parametrize('key', ['weights_shmr_coefficients', 'min_bin_ess'])
+@pytest.mark.parametrize('how', ['missing', 'mixed_in_table', 'mixed_across_tables'])
+def test_dja_prior_summary_mixed_generation_stamps_refuse_to_pack(world, capsys, key, how):
+    bad = {k: v for k, v in GOOD_STAMPS.items() if k != key} if how == 'missing' \
+        else {**GOOD_STAMPS, key: 'old'}
+    entry = {'study_name': 'Bad', **bad}
+    s1 = world['dja'] / 'data/satgen_prior/s1/build_summary.json'
+    if how == 'mixed_across_tables':
+        write(world['dja'] / 'data/satgen_prior/s2/build_summary.json',
+              json.dumps([entry]).encode())
+    else:
+        write(s1, json.dumps([{'study_name': 'Ok', **GOOD_STAMPS}, entry]).encode())
+    assert go(world, world['tmp'] / 'o', dry_run=True) == 1
+    assert key in capsys.readouterr().out
+
+
+def test_dja_prior_summary_identical_stamps_across_tables_pass(world):
+    write(world['dja'] / 'data/satgen_prior/s2/build_summary.json',
+          json.dumps([{'study_name': 'Other', **GOOD_STAMPS}]).encode())
+    assert zp.check_satgen_prior_units(world['dja']) == []
+
+
+def test_dja_prior_summary_int_vs_float_min_bin_ess_is_mixed(world):
+    write(world['dja'] / 'data/satgen_prior/s2/build_summary.json',
+          json.dumps([{'study_name': 'Other', **GOOD_STAMPS, 'min_bin_ess': 10.0}]).encode())
+    assert any('min_bin_ess differs' in p for p in zp.check_satgen_prior_units(world['dja']))
 
 
 def test_dja_prior_summaries_missing_refuses_to_pack(world, capsys):
@@ -246,6 +278,26 @@ def test_size_mismatch_fails(world, capsys):
     edit_manifest(world, lambda d: d['inputs'][0].update(size=999))   # cat.h5 is 3 bytes
     assert go(world, world['tmp'] / 'o', dry_run=True) == 1
     assert 'size' in capsys.readouterr().out
+
+
+def test_mtime_mismatch_fails(world, capsys):
+    # same size, regenerated since the figure was drawn
+    src = world['repo'] / 'results/prod/r.npz'
+    edit_manifest(world, lambda d: d['inputs'][3].update(
+        size=src.stat().st_size, mtime=src.stat().st_mtime - 1000))
+    assert go(world, world['tmp'] / 'o', dry_run=True) == 1
+    assert 'mtime' in capsys.readouterr().out
+
+
+def test_missing_mtime_is_noted_not_failed(world, capsys):
+    assert go(world, world['tmp'] / 'o', dry_run=True) == 0
+    assert 'have no mtime recorded' in capsys.readouterr().out
+
+
+def test_mtime_match_passes(world):
+    src = world['repo'] / 'results/prod/r.npz'
+    edit_manifest(world, lambda d: d['inputs'][3].update(mtime=src.stat().st_mtime))
+    assert go(world, world['tmp'] / 'o', dry_run=True) == 0
 
 
 def test_size_match_passes(world):

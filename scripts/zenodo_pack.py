@@ -21,13 +21,16 @@ Checks (always, also with --dry-run); any failure is a hard failure:
   - when a DJA snapshot archive is in the spec, every entry of the DJA
     checkout's data/satgen_prior/*/build_summary.json (found at or above the DJA
     results dir) records weights_shmr_vpeak_units == 'km/s', i.e. the satgen_shmr
-    posteriors being packed were built from post-unit-fix weights;
+    posteriors being packed were built from post-unit-fix weights, and carries
+    one common weights_shmr_coefficients and min_bin_ess across all entries of
+    all the tables (present, not mixed generations);
   - every input recorded in every paper-figure manifest (inputs, DJA snapshot
     files, top-level h5_fingerprint) is, after the remap, a member of an
     archive whose tiers include "figures", or a git-tracked file (it ships with
     the code);
-  - each such non-directory input's on-disk size equals the size recorded in
-    the manifest, and each git-tracked input exists and is unmodified vs HEAD.
+  - each such non-directory input's on-disk size and (when recorded) mtime
+    equal those recorded in the manifest (the sidecars record size and mtime,
+    not a hash; stat only, so no extra file reads), and each git-tracked input exists and is unmodified vs HEAD.
 
 The README bytes and DJA git state are read once, right after those checks. After
 the build (also with --only) the SDI/DJA git-state and build-file checks are
@@ -167,22 +170,23 @@ def paper_manifests(repo_root, names=None):
 
 
 def recorded_entries(manifest):
-    """[(path, recorded size or None)] for the inputs, DJA snapshot files and
-    top-level h5_fingerprint of one figure manifest."""
+    """[(path, recorded size or None, recorded mtime or None)] for the inputs,
+    DJA snapshot files and top-level h5_fingerprint of one figure manifest."""
     d = json.loads(Path(manifest).read_text())
-    out = [(i['path'], i.get('size')) for i in d.get('inputs', [])]
+    out = [(i['path'], i.get('size'), i.get('mtime')) for i in d.get('inputs', [])]
     snaps = d.get('dja_snapshot')
     for snap in (snaps if isinstance(snaps, list) else [snaps] if snaps else []):
         for y in snap.get('files', []):
-            out.append((y['path'], y.get('size')) if isinstance(y, dict) else (y, None))
+            out.append((y['path'], y.get('size'), y.get('mtime')) if isinstance(y, dict)
+                       else (y, None, None))
     fp = d.get('h5_fingerprint')
     if isinstance(fp, dict) and fp.get('path'):
-        out.append((fp['path'], fp.get('size')))
+        out.append((fp['path'], fp.get('size'), fp.get('mtime')))
     return out
 
 
 def recorded_paths(manifest):
-    return [p for p, _ in recorded_entries(manifest)]
+    return [p for p, _, _ in recorded_entries(manifest)]
 
 
 def remap(path, repo_root, dja_dir):
@@ -215,13 +219,14 @@ def remap(path, repo_root, dja_dir):
 
 
 def manifest_inputs(repo_root, dja_dir, names=None):
-    """-> ({(kind, rel): sorted figure names}, {(kind, rel): {recorded sizes}}).
+    """-> ({(kind, rel): sorted figure names}, {(kind, rel): {recorded sizes}},
+    {(kind, rel): {recorded mtimes}}).
 
     Directory inputs are expanded to their files (no recorded size).
     """
-    out, sizes = {}, {}
+    out, sizes, mtimes = {}, {}, {}
     for fig, man in paper_manifests(repo_root, names).items():
-        for p, size in recorded_entries(man):
+        for p, size, mtime in recorded_entries(man):
             kind, rel = remap(p, repo_root, dja_dir)
             base = Path(repo_root if kind == 'repo' else dja_dir)
             src = base / rel
@@ -234,7 +239,9 @@ def manifest_inputs(repo_root, dja_dir, names=None):
                 out.setdefault((kind, rel), set()).add(fig)
                 if size is not None:
                     sizes.setdefault((kind, rel), set()).add(size)
-    return {k: sorted(v) for k, v in out.items()}, sizes
+                if mtime is not None:
+                    mtimes.setdefault((kind, rel), set()).add(mtime)
+    return {k: sorted(v) for k, v in out.items()}, sizes, mtimes
 
 
 def resolve_from_manifests(cfg, inputs, repo_root, dja_dir):
@@ -252,9 +259,15 @@ def resolve_from_manifests(cfg, inputs, repo_root, dja_dir):
     return with_sidecars(files)
 
 
+CONSISTENT_PRIOR_STAMPS = ('weights_shmr_coefficients', 'min_bin_ess')
+MTIME_TOL_S = 2
+
+
 def check_satgen_prior_units(dja_dir):
     """Problems with the DJA checkout's satgen_prior build summaries: none found,
-    unreadable, or any entry lacking weights_shmr_vpeak_units == 'km/s'."""
+    unreadable, any entry lacking weights_shmr_vpeak_units == 'km/s', or
+    weights_shmr_coefficients / min_bin_ess missing or not one common value
+    across all entries of all tables (mixed generations)."""
     dja_dir = Path(dja_dir)
     root = next((p / 'data' / 'satgen_prior' for p in [dja_dir, *dja_dir.parents[:4]]
                  if (p / 'data' / 'satgen_prior').is_dir()), None)
@@ -264,7 +277,7 @@ def check_satgen_prior_units(dja_dir):
     summaries = sorted(root.glob('*/build_summary.json'))
     if not summaries:
         return [f'no build_summary.json under {root}']
-    problems = []
+    problems, stamps = [], {k: {} for k in CONSISTENT_PRIOR_STAMPS}
     for path in summaries:
         try:
             entries = json.loads(path.read_text())
@@ -278,12 +291,23 @@ def check_satgen_prior_units(dja_dir):
                 f"{path}: {len(bad)} of {len(entries)} entries lack "
                 f"weights_shmr_vpeak_units == 'km/s' (e.g. {bad[0]!r}); rebuild the "
                 'DJA prior tables and production from the fixed weights')
+        for e in entries:
+            for k in stamps:
+                v = e.get(k) if isinstance(e, dict) else None
+                stamps[k].setdefault(json.dumps(v, sort_keys=True), []).append(str(path))
+    for k, seen in stamps.items():
+        if 'null' in seen:
+            problems.append(f'{k} missing in entries of {sorted(set(seen["null"]))}; '
+                            'rebuild the DJA prior tables')
+        elif len(seen) > 1:
+            problems.append(f'{k} differs across the DJA prior tables (mixed '
+                            f'generations): {sorted(seen)}; rebuild them together')
     return problems
 
 
 def resolve_archives(spec, repo_root, dja_dir, names=None):
-    """-> ({archive: {arcname: src}}, inputs, sizes, [problems])."""
-    inputs, sizes = manifest_inputs(repo_root, dja_dir, names)
+    """-> ({archive: {arcname: src}}, inputs, sizes, mtimes, [problems])."""
+    inputs, sizes, mtimes = manifest_inputs(repo_root, dja_dir, names)
     resolved, problems = {}, []
     for a in spec:
         if 'include' in a:
@@ -301,7 +325,7 @@ def resolve_archives(spec, repo_root, dja_dir, names=None):
             except ValueError as e:
                 problems.append(f"{a['name']}: {e}")
         resolved[a['name']] = files
-    return resolved, inputs, sizes, problems
+    return resolved, inputs, sizes, mtimes, problems
 
 
 def tracked_files(repo_root):
@@ -343,15 +367,16 @@ def modified_tracked(repo_root, paths):
     return bad
 
 
-def check_identity(spec, resolved, inputs, sizes, tracked, repo_root, dja_dir):
+def check_identity(spec, resolved, inputs, sizes, mtimes, tracked, repo_root, dja_dir):
     """Problems for covered/git-tracked inputs whose on-disk identity differs
-    from what the figure manifests recorded: size mismatch, git-tracked file
+    from what the figure manifests recorded: size or mtime mismatch (a regenerated
+    file, even of the same size, has a new mtime), git-tracked file
     missing or modified vs HEAD. Directories are skipped."""
     covered = set()
     for a in spec:
         if 'figures' in a['tiers']:
             covered |= set(resolved[a['name']])
-    problems, git_reliant = [], []
+    problems, git_reliant, no_mtime = [], [], 0
     for (kind, rel) in sorted(inputs):
         if kind == 'other':
             continue
@@ -367,14 +392,25 @@ def check_identity(spec, resolved, inputs, sizes, tracked, repo_root, dja_dir):
             if is_tracked and not in_arc:
                 problems.append(f'git-tracked input missing on disk: {rel}')
             continue                  # archive sources: reported as missing elsewhere
-        st = src.stat().st_size
+        stat = src.stat()
+        no_mtime += (kind, rel) not in mtimes
+        st = stat.st_size
         for rec in sorted(sizes.get((kind, rel), ())):
             if rec != st:
                 problems.append(f'{arc}: on-disk size {st} != size {rec} recorded '
                                 'in a figure manifest')
                 break
+        for rec in sorted(mtimes.get((kind, rel), ())):
+            if abs(rec - stat.st_mtime) > MTIME_TOL_S:
+                problems.append(f'{arc}: on-disk mtime {int(stat.st_mtime)} != mtime '
+                                f'{int(rec)} recorded in a figure manifest '
+                                '(regenerated since the figure was drawn?)')
+                break
         if is_tracked and not in_arc:
             git_reliant.append(rel)
+    if no_mtime:
+        print(f'note: {no_mtime} covered input(s) have no mtime recorded in any '
+              'figure manifest (freshness not checked)')
     if git_reliant:
         problems += [f'git-tracked input modified vs HEAD: {p}'
                      for p in sorted(modified_tracked(repo_root, git_reliant))]
@@ -583,13 +619,13 @@ def run(out_dir, spec_path=SPEC_PATH, repo_root=None, dja_dir=None, names=None,
     readme_bytes = readme_path.read_bytes() if readme_path.is_file() else None
     dja_c, dja_d = git_state(dja_dir)
 
-    resolved, inputs, sizes, problems = resolve_archives(spec, repo_root, dja_dir, names)
+    resolved, inputs, sizes, mtimes, problems = resolve_archives(spec, repo_root, dja_dir, names)
     problems = early + problems
     if any((a.get('from_figure_manifests') or {}).get('source') == 'dja' for a in spec):
         problems += check_satgen_prior_units(dja_dir)
     tracked = tracked_files(repo_root)
     uncovered = check_coverage(spec, resolved, inputs, tracked)
-    problems += check_identity(spec, resolved, inputs, sizes, tracked,
+    problems += check_identity(spec, resolved, inputs, sizes, mtimes, tracked,
                                repo_root, dja_dir)
 
     print(f'{len(inputs)} manifest inputs from paper-figure manifests')
