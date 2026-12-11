@@ -9,7 +9,7 @@ Deliberately NOT a variant of Jdwarf.py: only `green_Js` is written -- no
 theta95, no full_Js. The J-factor itself comes from the same deterministic
 Gauss-Legendre quadrature Jdwarf.py uses (jfactor_quad.compute_J_and_containment),
 with the exact law-of-cosines radius, evaluated at each halo's own distance.
-(The published product used a small-angle radius sqrt((L-d)^2 + (L*theta)^2) and
+(The originally published product used a small-angle radius sqrt((L-d)^2 + (L*theta)^2) and
 unseeded vegas Monte Carlo; both were replaced, see docs/migration-notes.md.)
 
 One hazard, in docs/migration-notes.md:

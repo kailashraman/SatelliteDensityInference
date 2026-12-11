@@ -169,9 +169,12 @@ figure input is missing from the deposit, checking identity by size);
   the scatter drawn in the
   L_vs_Mpeak and L_vs_rho150 figures (about 0.02 dex, unseeded). Redraws of
   those two figures differ slightly from the published ones.
-- **The halo-position J-factors** deposited were computed with vegas; a
-  recompute (now deterministic Gauss-Legendre) differs from them by up to about
-  0.3% (median 0.01%).
+- **The J-factors** (halo-position and per-dwarf) deposited are the
+  deterministic Gauss-Legendre products, and a recompute reproduces them
+  exactly. (The earlier vegas deposit of the halo-position J-factors differed
+  from them by a median of +0.01%, 98% within 0.11%, maximum 0.71% over all 2.43M
+  halos.) The quadrature is accurate to 7.3e-5 in J(<0.5 deg) and 5e-4 in
+  theta95, relative to an independent converged reference.
 - **The power-law posteriors need pinned package versions** as well as their
   seed, because PyMC compiles the log-density; see `docs/pymc-environment.md`.
 

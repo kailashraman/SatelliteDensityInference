@@ -112,7 +112,7 @@ packing and upload tools; a user does not need them.
   `data/halo_weights/`, which `compute_weights.py` regenerates exactly. The
   contour and Fermi stages overwrite their products in place when rerun.
 - **Not everything reproduces bit for bit**: the Fermi Monte Carlo bands and the
-  scatter in two scaling-relation figures are statistical, and the deposited halo-position J-factors were computed with vegas (a recompute, now deterministic Gauss-Legendre, differs by up to about 0.3%, median 0.01%). `zenodo/README_DATA.md` ("Reproducibility notes") lists what
+  scatter in two scaling-relation figures are statistical, and the J-factor quadrature is deterministic Gauss-Legendre, so the deposited J products recompute exactly. `zenodo/README_DATA.md` ("Reproducibility notes") lists what
   does and doesn't, and which supplementary figures can be redrawn.
 - **SatGen is the conda-forge `satgen` package**, not the fork that generated
   the trees. Regenerating the SatGen trees is outside this repository;
