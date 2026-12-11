@@ -405,7 +405,7 @@
   },
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/number_functions/Jfactors_all.pdf",
   "figure_key": "jfactors_all",
-  "git_commit": "88b77f7198c532131825a6bc457b798b03401598",
+  "git_commit": "84f8e20da298422c5d7e9fafafecc996815ae143",
   "git_dirty": true,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
@@ -448,7 +448,7 @@
       "size": 1376624522
     },
     {
-      "mtime": 1796956135,
+      "mtime": 1797027360,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/results/paper_Js/halo_position/Diemer/halo_Js.npz",
       "provenance": {
         "argv": [
@@ -457,7 +457,7 @@
         ],
         "dja_snapshot": null,
         "dwarf": "Diemer",
-        "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+        "git_commit": "84f8e20da298422c5d7e9fafafecc996815ae143",
         "git_dirty": false,
         "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
         "h5_fingerprint": {
@@ -474,9 +474,9 @@
         "script": "python/concat_Js.py",
         "sim_version": "Diemer",
         "tree": "halo_position",
-        "written_utc": "2026-12-11T02:28:53+00:00"
+        "written_utc": "2026-12-11T22:15:58+00:00"
       },
-      "size": 18430356
+      "size": 18434245
     },
     {
       "mtime": 1796952795,
@@ -3059,5 +3059,5 @@
   "script": "python/plot_number_functions.py",
   "seed": 0,
   "sim_version": "Diemer",
-  "written_utc": "2026-12-11T17:09:38+00:00"
+  "written_utc": "2026-12-11T22:21:17+00:00"
 }
