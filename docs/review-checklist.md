@@ -1994,3 +1994,22 @@ a filter on the data extension or an explicit manifest. Flag reader tests
 whose fixture directories hold only data files, with no sidecars beside them.
 When a change starts writing new files into an existing data directory, check
 that someone has grepped for every reader of that directory.
+
+## Ordering verdict from a single realization at a sub-noise margin
+
+**Where:** prose rankings ("most consistent", "largest of the four", "the
+factor at mass Y") read from one seeded weight realization or one sampler
+chain, both when they are first written and when they are re-checked after a
+rerun.
+
+**What goes wrong:** the gap between the ranked items is smaller than the
+spread between realizations or chains. The ranking then flips from noise, or a
+figure appears to change, and the flip is reported as a physics change (or a
+real change is dismissed as noise). A seed that fixes the sampler does not fix
+the weight realization, so a fixed seed does not make the ranking stable.
+
+**What to flag:** any ranking, or any "no longer holds" verdict on one,
+whose margin is not compared with a realization or seed spread (a reseed, or
+at least the width of the theory posterior). Also flag an old→new shift whose
+sign is opposite to what the known fix implies, with no attribution to the
+other changes made in the same rerun.
