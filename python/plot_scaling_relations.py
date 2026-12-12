@@ -99,6 +99,7 @@ config constants reused: config.SATGEN_CATALOGS_DIR, config.PAPER_QUANTILES_DIR,
 config.PLOTS_DIR, config.h5_path. No new config constant was added.
 """
 import sys
+import zlib
 
 import numpy as np
 import matplotlib.gridspec as gridspec
@@ -304,18 +305,29 @@ def build_tidal_stripping():
 # ---------------------------------------------------------------------------
 # L_vs_Mpeak.pdf / L_vs_rho150.pdf (cells 152-155 -> 156)
 # ---------------------------------------------------------------------------
+# Base seed for the SHMR scatter draws in L_vs_Mpeak/L_vs_rho150; halo_weights
+# draws from the global NumPy RNG (same approach as compute_weights.py). The
+# seed used for each catalog is SHMR_SCATTER_SEED ^ zlib.crc32(version) (not
+# hash(), which is salted per process), so the fiducial and high-res calls do
+# not share a stream.
+SHMR_SCATTER_SEED = 20240611
+
+
 def _shmr_fattahi_kim(version, mass_floor):
     """Cells 154/155, trimmed to the two SHMRs (Fattahi+18, Kim+24) that
     actually feed a `logobs_quantiles` array cell 156 plots -- see the module
     docstring for what is dropped and why.
 
-    Draws from unseeded `np.random.normal`/`scipy.stats.norm.rvs` inside
-    `halo_weights.logMstar_Fattahi18`/`logMstar_Kim24` (the scatter term) --
-    NOT reproducible bit-for-bit run-to-run, matching upstream (the notebook
-    never seeded these cells either). This is NOT the dominant source of
+    Draws from the global NumPy RNG (`np.random.normal`/`scipy.stats.norm.rvs`)
+    inside `halo_weights.logMstar_Fattahi18`/`logMstar_Kim24` (the scatter
+    term). The RNG is seeded on entry with
+    `SHMR_SCATTER_SEED ^ zlib.crc32(version.encode())` and the caller's global
+    state is restored on exit, so the figures are bit-reproducible and the
+    two catalogs draw independent streams (the upstream notebook never seeded
+    these cells). The scatter contributes ~0.02 dex to the plotted bands. It
+    is NOT the dominant source of
     L_vs_Mpeak.pdf/L_vs_rho150.pdf's deviation from the published figure,
-    though: the unseeded scatter contributes ~0.02 dex to the plotted bands,
-    while `evolved_Mstar`'s per-halo tidal correction (the corrected infall
+    though: `evolved_Mstar`'s per-halo tidal correction (the corrected infall
     -> z=0 stellar-mass mapping, see docs/migration-notes.md) shifts the
     Fattahi+18 68% band in logM_peak 0.25-0.40 dex HIGHER than the published
     figure, which was made under the old constant +1.2 dex convention -- an
@@ -325,13 +337,18 @@ def _shmr_fattahi_kim(version, mass_floor):
     kpc/Gyr -> km/s input fix, which also moves the F18 band; re-measure
     them after regeneration.
     """
-    logMpeak200 = np.log10(np.load(config.SATGEN_CATALOGS_DIR / f'{version}_Mvir200.npz')['Mvir200'])
-    logrho150 = np.log10(np.load(config.SATGEN_CATALOGS_DIR / f'{version}_rho150.npz')['rho150'])
-    with halo_weights.ResampleMstar(version=version, mass_floor=mass_floor) as weights:
-        logMpeak = weights.logMpeak
-        vpeak = weights.h5['tpeak_v_max'][()]
-        Fattahi18 = weights.evolved_Mstar(halo_weights.logMstar_Fattahi18(vpeak * halo_weights.KPC_PER_GYR_TO_KM_S))
-        Kim24 = weights.evolved_Mstar(halo_weights.logMstar_Kim24(logMpeak200))
+    state = np.random.get_state()
+    np.random.seed(SHMR_SCATTER_SEED ^ zlib.crc32(version.encode()))
+    try:
+        logMpeak200 = np.log10(np.load(config.SATGEN_CATALOGS_DIR / f'{version}_Mvir200.npz')['Mvir200'])
+        logrho150 = np.log10(np.load(config.SATGEN_CATALOGS_DIR / f'{version}_rho150.npz')['rho150'])
+        with halo_weights.ResampleMstar(version=version, mass_floor=mass_floor) as weights:
+            logMpeak = weights.logMpeak
+            vpeak = weights.h5['tpeak_v_max'][()]
+            Fattahi18 = weights.evolved_Mstar(halo_weights.logMstar_Fattahi18(vpeak * halo_weights.KPC_PER_GYR_TO_KM_S))
+            Kim24 = weights.evolved_Mstar(halo_weights.logMstar_Kim24(logMpeak200))
+    finally:
+        np.random.set_state(state)
     return logMpeak, logrho150, Fattahi18, Kim24
 
 
@@ -522,13 +539,15 @@ def build_L_panel(quantity):
         path, 'python/plot_scaling_relations.py', inputs, version=None,
         argv=sys.argv[1:], quantity=quantity, fiducial_version=fiducial_version,
         highres_version=highres_version, mstar_evolution='per_halo_tidal',
+        shmr_scatter_seed=SHMR_SCATTER_SEED,
         note=('deliberately spans two SatGen versions: the scatter points '
               'and low-res SatGen band are from Diemer, the crosshatched '
               'high-res band from mass_floor_7 (a different h5, not an '
               'alias). assert_single_version is called separately on each '
-              'group above, never across both. Fattahi+18/Kim+24 draw from '
-              'unseeded scatter (~0.02 dex on the plotted bands, not '
-              'bit-reproducible run-to-run) -- NOT the dominant source of '
+              'group above, never across both. Fattahi+18/Kim+24 scatter '
+              'is seeded per catalog with shmr_scatter_seed ^ '
+              'crc32(version), so the figure is bit-reproducible (~0.02 '
+              'dex on the plotted bands) -- NOT the dominant source of '
               'deviation from the published figure: evolved_Mstar\'s '
               'per-halo tidal correction shifts the Fattahi+18 68% band in '
               'logM_peak 0.25-0.40 dex higher than the published figure '

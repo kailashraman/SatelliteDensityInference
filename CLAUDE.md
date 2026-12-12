@@ -120,8 +120,8 @@ packing and upload tools; a user does not need them.
 - **One SHMR weight realization.** Every stage reads the seeded
   `data/halo_weights/`, which `compute_weights.py` regenerates exactly. The
   contour and Fermi stages overwrite their products in place when rerun.
-- **Not everything reproduces bit for bit**: the Fermi Monte Carlo bands and the
-  scatter in two scaling-relation figures are statistical, and the J-factor quadrature is deterministic Gauss-Legendre, so the deposited J products recompute exactly. `zenodo/README_DATA.md` ("Reproducibility notes") lists what
+- **Not everything reproduces bit for bit**: the Fermi Monte Carlo bands are
+  statistical (the scaling-relation scatter is seeded), and the J-factor quadrature is deterministic Gauss-Legendre, so the deposited J products recompute exactly. `zenodo/README_DATA.md` ("Reproducibility notes") lists what
   does and doesn't, and which supplementary figures can be redrawn.
 - **SatGen is the conda-forge `satgen` package**, not the fork that generated
   the trees. Regenerating the SatGen trees is outside this repository;

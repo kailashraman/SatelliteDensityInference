@@ -173,10 +173,8 @@ figure input is missing from the deposit, checking identity by size and, where r
 - **The `mass_floor_7` prior contours** in the ρ₁₅₀–M_peak figures use a
   host selection: hosts with a satellite of M_peak > 10¹¹ M☉ within 100 kpc,
   minus each host's most massive satellite (`get_mask(lmc_selection=True)`).
-- **One more step is statistical** besides the Fermi Monte Carlo bands:
-  the scatter drawn in the
-  L_vs_Mpeak and L_vs_rho150 figures (about 0.02 dex, unseeded). Redraws of
-  those two figures differ slightly from the published ones.
+- **L_vs_Mpeak and L_vs_rho150** draw SHMR scatter (about 0.02 dex) from a
+  seeded RNG, so a redraw is bit-reproducible.
 - **The J-factors** (halo-position and per-dwarf) deposited are the
   deterministic Gauss-Legendre products, and a recompute reproduces them
   exactly. (The earlier vegas deposit of the halo-position J-factors differed

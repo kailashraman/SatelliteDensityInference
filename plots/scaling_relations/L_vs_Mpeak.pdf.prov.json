@@ -1,11 +1,11 @@
 {
   "argv": [
-    "all"
+    "L_vs_Mpeak"
   ],
   "dja_snapshot": null,
   "fiducial_version": "Diemer",
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/scaling_relations/L_vs_Mpeak.pdf",
-  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
+  "git_commit": "935360334fa357439db86e3ebee1a1b46c1c5ae9",
   "git_dirty": true,
   "h5_file": null,
   "h5_fingerprint": null,
@@ -1492,10 +1492,11 @@
   "lvdb_version": "v1.0.5",
   "migrated_from": null,
   "mstar_evolution": "per_halo_tidal",
-  "note": "deliberately spans two SatGen versions: the scatter points and low-res SatGen band are from Diemer, the crosshatched high-res band from mass_floor_7 (a different h5, not an alias). assert_single_version is called separately on each group above, never across both. Fattahi+18/Kim+24 draw from unseeded scatter (~0.02 dex on the plotted bands, not bit-reproducible run-to-run) -- NOT the dominant source of deviation from the published figure: evolved_Mstar's per-halo tidal correction shifts the Fattahi+18 68% band in logM_peak 0.25-0.40 dex higher than the published figure (made under the old constant +1.2 dex convention), an order of magnitude larger than the scatter term.",
+  "note": "deliberately spans two SatGen versions: the scatter points and low-res SatGen band are from Diemer, the crosshatched high-res band from mass_floor_7 (a different h5, not an alias). assert_single_version is called separately on each group above, never across both. Fattahi+18/Kim+24 scatter is seeded per catalog with shmr_scatter_seed ^ crc32(version), so the figure is bit-reproducible (~0.02 dex on the plotted bands) -- NOT the dominant source of deviation from the published figure: evolved_Mstar's per-halo tidal correction shifts the Fattahi+18 68% band in logM_peak 0.25-0.40 dex higher than the published figure (made under the old constant +1.2 dex convention), an order of magnitude larger than the scatter term.",
   "quantity": "Mpeak",
   "satgen_version": null,
   "script": "python/plot_scaling_relations.py",
+  "shmr_scatter_seed": 20240611,
   "sim_version": null,
-  "written_utc": "2026-12-11T06:16:47+00:00"
+  "written_utc": "2026-12-12T00:31:09+00:00"
 }
