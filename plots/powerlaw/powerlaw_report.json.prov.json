@@ -28,8 +28,8 @@
     "Leo V"
   ],
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/powerlaw/powerlaw_report.json",
-  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
     "mtime": 1787784460,
@@ -1745,5 +1745,5 @@
   "script": "python/plot_powerlaw.py",
   "sim_version": "Diemer",
   "variant": "fiducial",
-  "written_utc": "2026-12-11T06:22:24+00:00"
+  "written_utc": "2026-12-12T01:46:53+00:00"
 }

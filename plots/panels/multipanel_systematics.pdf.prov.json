@@ -2,8 +2,8 @@
   "argv": [],
   "dja_snapshot": null,
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/panels/multipanel_systematics.pdf",
-  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": null,
   "h5_fingerprint": null,
   "inputs": [
@@ -11375,5 +11375,5 @@
     "lmc_50",
     "mass_floor_7"
   ],
-  "written_utc": "2026-12-11T06:16:15+00:00"
+  "written_utc": "2026-12-12T01:44:10+00:00"
 }

@@ -2,8 +2,8 @@
   "argv": null,
   "dja_snapshot": null,
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/panels/multipanel_Diemer_paper1.pdf",
-  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
     "mtime": 1787784460,
@@ -1431,7 +1431,7 @@
       "size": 11905
     },
     {
-      "mtime": 1785260687,
+      "mtime": 1797038617,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/lvdb/dwarf_all.csv",
       "provenance": null,
       "size": 635645
@@ -1447,5 +1447,5 @@
     4,
     10
   ],
-  "written_utc": "2026-12-11T06:15:54+00:00"
+  "written_utc": "2026-12-12T01:35:23+00:00"
 }
