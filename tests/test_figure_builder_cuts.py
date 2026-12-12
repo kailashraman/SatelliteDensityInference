@@ -54,8 +54,8 @@ def test_distance_statistics_lmc_curves_share_mpeak_floor():
 
 
 def test_lvdb_kdsa_drops_degenerate_product_keeps_normal(tmp_path):
-    """A dwarf whose LVDB or KDSA quantiles are all equal is dropped, along
-    with uncategorized dwarfs; points keep their x(LVDB)/y(KDSA) pairing."""
+    """A dwarf whose LVDB or KDSA quantiles are all equal is dropped from the
+    plot (but its files stay in the inputs), as are uncategorized dwarfs; points keep their x(LVDB)/y(KDSA) pairing."""
     def write(version, name, q):
         d = tmp_path / version
         d.mkdir(exist_ok=True)
@@ -101,6 +101,8 @@ def test_lvdb_kdsa_drops_degenerate_product_keeps_normal(tmp_path):
                   figure_manifest=lambda path, script, inputs, **k: manifest.update(inputs=list(inputs))))
     _load('plot_scaling_relations.py', 'build_lvdb_kdsa_rho150', ns)()
     assert points == [(5e8, 2e8), (7e8, 6e8)]
+    # Every file read is recorded, including the dropped degenerate dwarfs
+    # (Leo V, Flat KD); only the never-opened uncategorized dwarf (Fornax) is not.
     used = {Path(p).stem for p in manifest['inputs']}
-    assert used == {'A', 'B'}
-    assert len(manifest['inputs']) == 4
+    assert used == {'A', 'B', 'Leo V', 'Flat KD'}
+    assert len(manifest['inputs']) == 8

@@ -566,6 +566,10 @@ def build_lvdb_kdsa_rho150():
             continue
         kd_path = _quantiles_path(kd_version, name)
         lvdb_path = _quantiles_path(lvdb_version, name)
+        # Recorded before the degenerate check: a file that is read is an input
+        # even when its dwarf is then dropped (Leo V).
+        kd_inputs.append(kd_path)
+        lvdb_inputs.append(lvdb_path)
         with np.load(kd_path) as kd_file:
             kd_q = kd_file['rho150_quantiles'][:, 0]
         with np.load(lvdb_path) as lvdb_file:
@@ -578,8 +582,6 @@ def build_lvdb_kdsa_rho150():
             degenerate.append(name)
             continue
         kept.append(name)
-        kd_inputs.append(kd_path)
-        lvdb_inputs.append(lvdb_path)
         kd_rho150_list.append(kd_q)
         lvdb_rho150_list.append(lvdb_q)
     names = kept
