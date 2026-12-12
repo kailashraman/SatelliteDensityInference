@@ -1,6 +1,6 @@
 {
   "argv": [
-    "multipanel_jeans_priors"
+    "all"
   ],
   "dja_snapshot": {
     "dir": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/DwarfJeansAnalysis/results/production",
@@ -1383,8 +1383,8 @@
   },
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/panels/multipanel_jeans_priors.pdf",
   "figure_key": "multipanel_jeans_priors",
-  "git_commit": "d784d11f1c8478a1e738279d95517a24f84dfe07",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": null,
   "h5_fingerprint": null,
   "inputs": [],
@@ -1393,5 +1393,5 @@
   "satgen_version": null,
   "script": "python/plot_jfactor_panels.py",
   "sim_version": null,
-  "written_utc": "2026-12-11T16:15:12+00:00"
+  "written_utc": "2026-12-12T01:44:47+00:00"
 }

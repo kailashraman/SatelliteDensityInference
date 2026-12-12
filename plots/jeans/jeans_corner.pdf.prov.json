@@ -1,6 +1,6 @@
 {
   "argv": null,
-  "dja_git_commit": "506ad492256834dbef3654a75a526af66fbe8c84",
+  "dja_git_commit": "01d45a41c73e958b70a9d7000c9b0a88ac0afa83",
   "dja_git_dirty": false,
   "dja_invocation": [
     "/global/home/users/kraman/.conda/envs/DwarfJeans/bin/python",
@@ -32,8 +32,8 @@
   "dja_source_pdf": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/DwarfJeansAnalysis/plots/ursa_major_2/loguniform/jeans_corner.pdf",
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/jeans/jeans_corner.pdf",
   "galaxy_key": "ursa_major_2",
-  "git_commit": "d784d11f1c8478a1e738279d95517a24f84dfe07",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": null,
   "h5_fingerprint": null,
   "inputs": [],
@@ -42,5 +42,5 @@
   "satgen_version": null,
   "script": "python/fetch_jeans_corner.py",
   "sim_version": null,
-  "written_utc": "2026-12-11T16:16:58+00:00"
+  "written_utc": "2026-12-12T01:43:12+00:00"
 }

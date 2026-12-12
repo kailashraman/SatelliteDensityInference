@@ -12,8 +12,8 @@
   "dja_snapshot": null,
   "fermi_version": "update",
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/fermi/fermi_reweighting_prior_envelope.pdf",
-  "git_commit": "f6ddb616c4f316865bb667db46151535ee195f93",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": null,
   "h5_fingerprint": null,
   "inputs": [
@@ -10428,31 +10428,31 @@
       "size": 19027
     },
     {
-      "mtime": 1787784429,
+      "mtime": 1797038617,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/literature/Abazajian2015.csv",
       "provenance": null,
       "size": 1203
     },
     {
-      "mtime": 1787784431,
+      "mtime": 1797038617,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/literature/Daylan2014.csv",
       "provenance": null,
       "size": 377
     },
     {
-      "mtime": 1787784431,
+      "mtime": 1797038617,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/literature/Calore2014.csv",
       "provenance": null,
       "size": 713
     },
     {
-      "mtime": 1787784433,
+      "mtime": 1797038617,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/literature/DiMauro.csv",
       "provenance": null,
       "size": 206
     },
     {
-      "mtime": 1787784427,
+      "mtime": 1797038617,
       "path": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/data/literature/sigma_thermal.csv",
       "provenance": null,
       "size": 3208
@@ -10468,5 +10468,5 @@
   "satgen_version": null,
   "script": "python/plot_fermi_reweighting.py",
   "sim_version": null,
-  "written_utc": "2026-12-11T17:23:59+00:00"
+  "written_utc": "2026-12-12T01:46:07+00:00"
 }

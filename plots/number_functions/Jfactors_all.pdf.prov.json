@@ -1,6 +1,6 @@
 {
   "argv": [
-    "jfactors_all",
+    "all",
     "Diemer",
     "0"
   ],
@@ -405,8 +405,8 @@
   },
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/number_functions/Jfactors_all.pdf",
   "figure_key": "jfactors_all",
-  "git_commit": "84f8e20da298422c5d7e9fafafecc996815ae143",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
     "mtime": 1787784460,
@@ -3059,5 +3059,5 @@
   "script": "python/plot_number_functions.py",
   "seed": 0,
   "sim_version": "Diemer",
-  "written_utc": "2026-12-11T22:21:17+00:00"
+  "written_utc": "2026-12-12T01:46:46+00:00"
 }

@@ -403,8 +403,8 @@
   },
   "figure": "/global/scratch/projects/pc_heptheory/kraman/satgen_inference_project/SatelliteDensityInference/plots/panels/panel_Jfactor_theta95.pdf",
   "figure_key": "panel_Jfactor_theta95",
-  "git_commit": "2d4bd7835093cbc80216a779b621b65fdabf4b70",
-  "git_dirty": true,
+  "git_commit": "723b0ffd7156b79e48114bb25c4d129f60ec9fef",
+  "git_dirty": false,
   "h5_file": "m12res8_10k_Diemer+scatter_sim.h5",
   "h5_fingerprint": {
     "mtime": 1787784460,
@@ -1837,5 +1837,5 @@
   "satgen_version": "Diemer",
   "script": "python/plot_jfactor_panels.py",
   "sim_version": "Diemer",
-  "written_utc": "2026-12-11T06:38:04+00:00"
+  "written_utc": "2026-12-12T01:44:16+00:00"
 }
