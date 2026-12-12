@@ -51,10 +51,13 @@ python scripts/zenodo_fetch.py --record 25108013 --tier figures   # or inputs, o
 export SDI_DJA_RESULTS_DIR="$PWD/data/dja_results"                   # printed by the fetch
 ```
 
-The record was packed from commit `PENDING(v2-pack)` (`sdi_git_commit` in the
-record's `MANIFEST.json`); `git checkout` of it gives an exact match (optional;
-later commits normally change only documentation and tooling). Tier sizes
-above are approximate; exact sizes: PENDING(v2-pack).
+The archives were packed at commit `26890e7` (the weights archive at
+`a97d9cf`; nothing between the two touches the weights code). This README and
+`MANIFEST.json` come from the next commit, which changes only this README and
+which `MANIFEST.json`'s `sdi_git_commit` names; `git checkout` of it gives an
+exact match (optional; later commits normally change only documentation and
+tooling). Exact download sizes (archives only, 1 GB = 10^9 bytes): `figures`
+26.07 GB, `inputs` 12.07 GB, `all` 29.68 GB.
 
 A network fetch checks `MANIFEST.json` and every archive against Zenodo's
 md5, and each archive against `MANIFEST.json`'s sha256, before unpacking it.
@@ -303,9 +306,9 @@ code elsewhere"):
   rerun is a new statistical realization, not a bit-for-bit repeat (and the
   SHMR-weighted bands also differ systematically, as noted above).
 - **`L_vs_Mpeak.pdf` and `L_vs_rho150.pdf`** draw their Fattahi+18 and
-  Kim+24 bands with unseeded random scatter (about 0.02 dex), so a redraw
-  differs slightly from the published figure, as much as two redraws differ
-  from each other.
+  Kim+24 scatter (about 0.02 dex) from a seeded random stream (the seed is in
+  their provenance sidecars), so a redraw is pixel-identical. The arXiv v1
+  versions were unseeded; version 2's are one fixed realization.
 - **The J-factors** (`Jhalopos`, `Jdwarf`): the deposited products use the
   deterministic Gauss-Legendre quadrature (`jfactor_quad`), so a recompute
   reproduces them exactly. Its accuracy against an independent converged
@@ -372,20 +375,41 @@ arXiv v1 papers and stays public. Version 2 differs as follows.
   a plotted number (the LMC enhancement at 50 kpc, +50-62% before, is about
   +37% with one M_peak > 10^8 floor for every curve).
 - Figures and tables redrawn; `plots/` basenames use underscores for dwarf
-  names (`e17e0ae`).
+  names (`e17e0ae`). `L_vs_Mpeak.pdf` and `L_vs_rho150.pdf` now seed their
+  SHMR scatter (`26890e7`). `lvdb_kdsa_rho150.pdf` records the quantile files
+  of the dwarf it drops (Leo V) as inputs, so they are now in `sdi_results.tar`
+  and the figure redraws from the record (`c4010ea`).
 - Archives: `sdi_satgen_catalogs.tar`, `sdi_fermi_legacy.tar.gz` and
   `sdi_fermi_legacy_update.tar.gz` are byte-identical to version 1;
   `sdi_halo_weights_seeded.tar.gz`, `sdi_results.tar` and
   `dja_results_snapshot.tar.gz` are rebuilt. The DwarfJeansAnalysis snapshot
   was taken at DJA commit `01d45a4` (DJA record version 2,
   doi:10.5281/zenodo.25107568). The three reused archives keep their
-  version 1 per-archive commit in `MANIFEST.json`, which differs from the
-  top-level `sdi_git_commit`.
+  version 1 per-archive commit in `MANIFEST.json`, and the weights archive
+  names `a97d9cf`; each differs from the top-level `sdi_git_commit`.
 
 ## How this record was checked
 
-PENDING(v2-cleanroom): the clean-room check of this version has not been run
-yet.
+Before upload, the `figures` tier was unpacked into a fresh clone of the
+packing commit, isolated from the authors' data trees (`SDI_TREES_DIR` set to
+a nonexistent path; the catalogs archive, byte-identical to version 1, was
+linked read-only from the authors' copy instead of re-extracted), and every
+paper figure and table was redrawn with the drivers in `python/`. Every
+unpacked file matched its `MANIFEST.json` sha256, and under strace no driver
+opened a file in the authors' repositories. Both tables and the five
+power-law reports were byte-identical to the committed versions and every
+other paper figure was pixel-identical at 100 dpi, once three problems the
+check found were fixed: `lvdb_kdsa_rho150.pdf` needed a file missing from the
+record, the committed `fermi_limit_comparison.pdf` was stale (`17af014`), and
+the two `L_vs_*` figures were unseeded. The full redraw ran at `a97d9cf`; after
+the fixes, the rebuilt archives were re-extracted at `26890e7` and the three
+affected figures redrew pixel-identical. `jeans_corner.pdf` is drawn from the
+DwarfJeansAnalysis record. Of the supplementary figures, the 10 whose
+contours are deposited redrew pixel-identical; the rest need the `inputs`
+recompute. The provenance sidecars matched apart from paths, timestamps,
+commits and arguments, and the unit tests (`pytest`) pass in the clone. Not
+checked: the network download through `zenodo_fetch.py`, unpacking the
+catalogs archive, and the `inputs`-tier recompute.
 
 ## Licence
 
