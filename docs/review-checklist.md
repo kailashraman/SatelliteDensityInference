@@ -2050,9 +2050,12 @@ negative or non-finite); quantile products whose quantiles are exactly equal;
 and restoring a previously excluded object without checking that its upstream
 weights are non-degenerate. Prefer exclusions that test the product itself
 over hardcoded name lists, but a data-derived filter must report what it
-drops (otherwise a later degeneracy silently shrinks the figure), and the
-provenance input list must be built from the points actually plotted, not
-from the candidates before filtering.
+drops (otherwise a later degeneracy silently shrinks the figure). The
+provenance input list must record every file the builder opened, including
+those of objects the filter then dropped: the drop decision reads them, and
+the Zenodo packer selects record members from the sidecar inputs, so an
+unrecorded file is left out of the record and the figure cannot be redrawn
+from it. Flag an `inputs.append` placed after a data-derived `continue`.
 
 ## Fragment-merge guard narrower than the producer's stamp
 
