@@ -515,29 +515,31 @@ re-stamp in each intermediate that carries it forward. Verify by writing the
 whole record chain and reading the terminal manifest — inspecting the leaf's
 own sidecar proves nothing about what survives the hop.
 
-## Linear ratio applied as a dex offset
+## Per-object quantity replaced by a scalar constant
 
-**Where:** any correction expressed as a ratio ("×1.2", "20% more", "the
-remaining fraction") that is applied to a quantity already held in log10 --
-stellar masses, luminosities, densities, J-factors.
+**Where:** a correction the data carries per object -- a per-halo tidal
+stellar-mass-loss factor, a per-dwarf distance or aperture, a per-sample
+weight -- that a port or refactor replaces with a single literal, often
+because the source array was unavailable in the new setting.
 
-**What goes wrong:** the ratio is added instead of its logarithm, so a factor
-of 1.2 becomes 1.2 dex, a factor of 16. Nothing raises: the units are
-dimensionless on both sides, the array shape and dtype are unchanged, and the
-result stays finite and plausibly ordered. It survives review because the
-constant matches the documented physical value exactly -- the number is right
-and only the space is wrong. Downstream it moves a whole distribution relative
-to a fixed observational target, which reads as a physical shift rather than a
-bug, and can be mistaken for the very effect a figure claims to measure.
+**What goes wrong:** the expression keeps its original form and comment, so it
+still reads correctly, but the slot now holds one number for every object.
+The literal often comes from an unrelated quantity with a familiar value (a
+mass-to-light ratio standing in for a log stripping factor), so it can carry
+the wrong scale, the wrong space (linear vs log10) and the wrong sign at once.
+Nothing raises: broadcasting accepts a scalar, the output stays finite and
+plausibly ordered, and the whole distribution shifts relative to a fixed
+observational target, which reads as a physical effect rather than a bug.
 
-**What to flag:** a bare numeric constant added to a variable whose name begins
-`log`; a comment describing a multiplicative relation next to an additive
-operation; the same physical ratio appearing in two places with `np.log10()`
-in one and not the other -- the correct idiom being present elsewhere in the
-repo is evidence of a slip, not of intent. Check magnitude against the
-quantity's real dynamic range: a correction larger than the spread of the
-thing it corrects is almost never right. For a bounded quantity (a remaining
-fraction, an efficiency), assert the bound rather than trusting it.
+**What to flag:** a bare numeric literal assigned to an attribute or variable
+whose name, comment or upstream origin describes a per-object array; a
+constant added to or multiplied into a `log`-named variable; a comment
+describing a ratio next to an operation that only makes sense for its
+logarithm, or vice versa. Check magnitude and sign against the quantity's real
+range: a correction larger than the spread of the thing it corrects is almost
+never right, and a bounded quantity (a remaining fraction, an efficiency) must
+be asserted against its bound. When code is ported, diff the ported attribute
+against its source definition, not just the call site.
 
 ## Unseeded global RNG inside a stage that advertises a seed
 
