@@ -19,13 +19,21 @@ against. It does not refer to the papers.
 `ResampleMstar.evolved_Mstar` maps a SHMR's infall-epoch stellar mass to z=0
 before comparison with the observed `logMstar`. It previously added a scalar
 `Mstar_ratio = 1.2` to `log10(Mstar)` — a constant **+1.2 dex**, a factor of ~16
-upward. Three faults compounded: a linear ratio applied in log space (in log the
-same ratio is 0.079 dex); a constant standing in for a value the data carries per
-halo (the catalog holds both `stellar_mass` and `tpeak_stellar_mass`, tree-
-building having already applied the Errani+18 tidal track, so the mapping is a
-lookup); and the wrong sign, since the quantity is the fraction of stellar mass
-remaining, bounded above by 1 — the real per-halo ratio runs −0.38 to +0.005 dex
-on Diemer, and to −6.2 dex on `splashback`, which retains disrupted halos.
+upward. Adding in log space was itself correct: the original (Folsom, Feb 2025
+notebook `custom_Mstar-Mhalo.ipynb`) sets `Mstar_ratio = logMstar −
+logMstar_infall`, a per-halo array of the log tidal stellar-mass-loss factor
+(SatGen's Errani+18 tracks), and returns `logMstar_init + Mstar_ratio`. The bug
+was replacing that array with the scalar 1.2, which is wrong in two ways: a
+constant standing in for a value the data carries per halo (the catalog holds
+both `stellar_mass` and `tpeak_stellar_mass`, tree-building having already
+applied the tidal track, so the mapping is a lookup), and the wrong sign, since
+the quantity is the fraction of stellar mass remaining, bounded above by 1 — the
+real per-halo ratio runs −0.38 to +0.005 dex on Diemer, and to −6.2 dex on
+`splashback`, which retains disrupted halos. The origin of 1.2 is not recorded
+(SatGen_Dwarf has no git history); the only 1.2 in this lineage is the stellar
+mass-to-light ratio (Woo+08, `Jdata.py` `ML_ratio`; Folsom+25 Table 1), the likely
+but unconfirmed source. Neither the folsomde/SatGen fork nor the SatGen papers
+have a 1.2 stellar-mass factor or post-infall stellar-mass growth.
 
 **The fix.** A per-halo `logMstar_ratio = log10(stellar_mass) −
 log10(tpeak_stellar_mass)`, clipped at 0 (1–4% of halos carry a positive ratio of

@@ -103,11 +103,13 @@ class ResampleMstar():
         #
         # Upstream (and this repository until now) used a scalar
         # `self.Mstar_ratio = 1.2` here, added directly to log10(Mstar) -- a
-        # constant +1.2 dex, a factor of ~16 upward. Its comment described the
-        # multiplicative ratio below, so the value was a linear ratio applied
-        # in log space, and a constant standing in for a quantity the data
-        # carries per halo. It is upward, while a tidal track can only remove
-        # stellar mass. See docs/migration-notes.md.
+        # constant +1.2 dex, a factor of ~16 upward. The original notebook
+        # (Folsom, Feb 2025) set `Mstar_ratio` to the per-halo array
+        # logMstar - logMstar_infall, so adding in log space was right; the
+        # bug was replacing that array with a constant, where the quantity is
+        # a per-halo value <= 0 (a tidal track only removes stellar mass).
+        # The source of 1.2 is not recorded; the likely, unconfirmed origin
+        # is the stellar mass-to-light ratio. See docs/migration-notes.md.
         #
         # Clipped at 0: 1-4% of halos carry a tiny positive ratio (max
         # +0.006 dex across every catalog), which is numerical noise in the

@@ -2,11 +2,10 @@
 
 Bug this pins: `ResampleMstar.evolved_Mstar` added a scalar
 `self.Mstar_ratio = 1.2` to log10(Mstar) -- a constant +1.2 dex, a factor of
-~16 upward -- where the per-halo Errani+18 remaining-fraction belongs. Three
-faults compounded: a linear ratio applied in log space (its own comment
-described the multiplicative form), a constant standing in for a quantity the
-catalog carries per halo (`stellar_mass` / `tpeak_stellar_mass`), and an
-upward shift where a tidal track can only remove stellar mass.
+~16 upward -- where the per-halo Errani+18 remaining-fraction belongs. Adding
+in log space was correct; the fault was a constant replacing the per-halo array
+(`stellar_mass` / `tpeak_stellar_mass` in the catalog), with the wrong sign,
+since a tidal track can only remove stellar mass.
 
 It was invisible in the products: eight of nine published weights versions
 were built without the offset and `mass_floor_7` with it, and nothing
